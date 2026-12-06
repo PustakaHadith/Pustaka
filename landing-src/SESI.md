@@ -491,3 +491,8 @@ terjemahan dibuat.
   melalui `/cloudflare.md` yang di-cache.
 - Keputusan: benarkan beacon Cloudflare Web Analytics dalam CSP atau
   matikannya di dashboard.
+
+### Sesi seterusnya - 7 Disember 2026
+- [ ] **Latar landing page lebih segar dan profesional** (belum mula).
+  Mulakan dengan brainstorming pilihan visual, kemudian laksana dan uji
+  (desktop + mudah alih, kontras teks, prestasi aset).
