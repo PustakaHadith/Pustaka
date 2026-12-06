@@ -370,7 +370,7 @@ badge hero MS 1 baris)
 
 ## Sesi 41 - 6 Disember 2026 (P0 + P1 landing: fail dalaman, aset, SEO)
 
-**Status: P0 + P1 live di `main`; tinggal purge `/logo.jpg` (bukan sensitif) dan putar token API.**
+**Status: P0 + P1 live di `main`; semua fail lama kini 302 → 404; token API perlu diputar.**
 
 ### Skop P0 sebenar
 1. **Fail dalaman terdedah** — dipindahkan keluar daripada folder deploy.
@@ -436,15 +436,15 @@ terjemahan dibuat.
   (302) yang pulang **404**. Dokumentasi Cloudflare: redirect sentiasa
   diutamakan, termasuk jika aset lama masih ada dalam cache Pages.
 - Live selepas `_redirects` (commit `40f69a9`): **10/11** laluan lama
-  kini 302 → 404. Hanya `/logo.jpg` (logo lama, **bukan sensitif**) masih
-  200 daripada cache zone; `?cb=` mengesahkan redirect sudah betul.
+  kini 302 → 404. `/logo.jpg` masih 200 daripada cache zone ketika itu.
+- Selepas purge URL `/logo.jpg` di dashboard: **11/11** laluan lama
+  kini 302 → 404; `verify_redirects.py` dan `verify_live.py` lulus
+  sepenuhnya (12/12 laluan fail dalaman).
 - Footer dikemas kini (commit `5ea2367`): MS
   `Teks hadis kerjasama daripada hadis.my`, EN
   `Hadith text in collaboration with hadis.my`; live disahkan.
 
 ### Pending
-- Purge URL `https://pustakahadith.my/logo.jpg` sahaja (cache zone) —
-  bukan sensitif, boleh tunggu TTL jika mahu.
 - Putar token API: Zone ID, Account ID dan awalan token pernah tersedia
   melalui `/cloudflare.md` yang di-cache.
 - P2: focus trap modal, alt "Detail hadis", typo biodata, aset PNG tidak digunakan.
