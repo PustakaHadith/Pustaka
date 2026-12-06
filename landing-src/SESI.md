@@ -367,3 +367,47 @@ badge hero MS 1 baris)
   `required`, Arab, kover, tiada mojibake); deploy Cloudflare ~75 saat selepas push
 - Reviewer: 0 Critical; semua isu Important selesai. Minor (focus-trap, fallback
   subjek, petik kunci) ditangguhkan — pariti dengan halaman lama
+
+## Sesi 41 - 6 Disember 2026 (P0 landing: fail dalaman + aset)
+
+**Status: siap di branch `fix/landing-p0`; belum push/deploy (perlu kelulusan).**
+
+### Skop P0 sebenar
+1. **Fail dalaman terdedah** — dipindahkan keluar daripada folder deploy.
+2. **Prestasi aset** — latar 2 MB, logo 255 KB dan OG 1.37 MB dioptimumkan.
+
+**Nota pembetulan:** analisa awal mendakwa 21 kunci EN modal hilang. Semakan
+semula menunjukkan ia **positif palsu** — kunci ditulis dengan petikan berganda
+(`"lic-title"`), manakala pengesah awal hanya mengira petikan tunggal. Ujian
+betul mendapati **179/179 kunci lengkap**. Ujian pelayar mengesahkan modal EN
+memaparkan "Data & Software License" dan "Publisher Profile". Tiada perubahan
+terjemahan dibuat.
+
+### Perubahan
+- Fail dipindah ke `landing-src/`: `SESI.md`, `cloudflare.md`,
+  `BIODATA_PENERBIT.md`, `FACEBOOK_POST.md`, `mockup-pro.html`,
+  `mockup_tambah/`, `logo.jpg`, `logo.png` (master), `bg-globe.png` (master).
+- `landing-page/test_upload.html` (0 bait) dipadam.
+- `cloudflare.md` dikemas: Zone ID, Account ID dan awalan token API dibuang;
+  panduan deploy dikemas; amaran repo awam ditambah.
+- `index.html`: `bg-globe.webp` (2.0 MB → 74 KB), `logo-96.png` (255 KB → 5 KB),
+  OG `og-pustakahadith.jpg` 1200×630 (1.37 MB → 75 KB), preload hero,
+  `fetchpriority`, `width/height`, `decoding=async`, meta OG/Twitter.
+- `manifest.json`: ikon 192/512, `scope`, `lang`, `description`.
+- Rujukan relatif `mockup-pro.html` dan `BIODATA_PENERBIT.md` dikemas.
+- `landing-src/README.md` menerangkan fail dalaman dan peraturan deploy.
+
+### Verifikasi (bukti segar)
+- `verify_p0.ps1`: **17/17 PASS** — tiada fail dalaman, tiada ID/token,
+  WebP, logo <30 KB, OG 1200×630 <300 KB, 179/179 EN, rujukan sah,
+  0 FFFD, 0 ID bertindih, preload, muatan kritikal <500 KB.
+- `node --check` skrip inline: OK; `manifest.json`: JSON sah.
+- Pelayar `localhost:8765`: **0 ralat konsol**; MS lalai, EN berfungsi;
+  modal Lesen/Biodata EN lengkap; `bg-globe.webp` 200 (74 KB),
+  `logo-96.png` 200 (5 KB); jumlah transfer **385 KB**.
+- OG 1200×630 (75 KB) dan logo-96 (4.9 KB) disemak visual.
+
+### Pending
+- Push/deploy ke `main` — perlu kelulusan pengguna.
+- P1: `robots.txt`, `sitemap.xml`, `404.html`, cache/HSTS/CSP, JSON-LD.
+- P2: focus trap modal, alt "Detail hadis", typo biodata, aset PNG tidak digunakan.

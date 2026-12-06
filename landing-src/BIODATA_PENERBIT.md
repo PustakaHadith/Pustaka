@@ -1,6 +1,6 @@
 # Biodata Penerbit — PustakaHadith
 
-<img src="img/penerbit.jpg" alt="Muhamad Khairullah Abd Wahab" width="300">
+<img src="../landing-page/img/penerbit.jpg" alt="Muhamad Khairullah Abd Wahab" width="300">
 
 **Muhamad Khairullah Abd Wahab**
 PUSTAKA HADITH · Selangor, Malaysia
