@@ -368,7 +368,7 @@ badge hero MS 1 baris)
 - Reviewer: 0 Critical; semua isu Important selesai. Minor (focus-trap, fallback
   subjek, petik kunci) ditangguhkan — pariti dengan halaman lama
 
-## Sesi 41 - 6 Disember 2026 (P0 + P1 landing: fail dalaman, aset, SEO)
+## Sesi 41 - 6 Disember 2026 (P0 + P1 + P2 landing: fail dalaman, aset, SEO, aksesibiliti)
 
 **Status: P0 + P1 + P2 live di `main`; semua fail lama/aset tidak digunakan 302 → 404; token API perlu diputar.**
 
