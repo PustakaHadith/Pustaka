@@ -42,6 +42,7 @@ Pustaka/
 │   ├── mockup-pro.html
 │   ├── mockup_tambah/
 │   ├── redirect/          ← .htaccess lama Netlify
+│   ├── img/               ← PNG tangkap layar & aset tidak digunakan
 │   └── logo-master.png, bg-globe-master.png
 └── docs/                  ← spec dan pelan kerja
 ```

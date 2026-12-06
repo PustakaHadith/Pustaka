@@ -370,7 +370,7 @@ badge hero MS 1 baris)
 
 ## Sesi 41 - 6 Disember 2026 (P0 + P1 landing: fail dalaman, aset, SEO)
 
-**Status: P0 + P1 live di `main`; semua fail lama kini 302 → 404; token API perlu diputar.**
+**Status: P0 + P1 + P2 live di `main`; semua fail lama/aset tidak digunakan 302 → 404; token API perlu diputar.**
 
 ### Skop P0 sebenar
 1. **Fail dalaman terdedah** — dipindahkan keluar daripada folder deploy.
@@ -457,7 +457,37 @@ terjemahan dibuat.
 - `verify_p1.py` ditambah semakan `height:auto` + `aspect-ratio` untuk
   kedua-dua pemilih (**65/65 PASS**): regresi ini tidak akan berulang.
 
+### P2 - aksesibiliti, kandungan dan aset (commit `992215f`)
+- **Focus trap modal** Lesen/Biodata: senarai `FOCUSABLE` dinamik,
+  Tab/Shift+Tab berpusing dalam modal, Escape menutup, fokus dipulihkan
+  ke pautan pembuka, `aria-hidden` dikemas kini.
+- Modal kini boleh difokus serta-merta: `visibility` bertukar tanpa
+  kelewatan semasa buka (`transition: visibility 0s linear 0s`), fade
+  opacity kekal; reflow `.lic-card` sebelum fokus. Sebelum ini fokus
+  gagal kerana modal masih `visibility:hidden` pada tick yang sama.
+- **Alt** tangkap layar detail: `Detail hadis` →
+  `Paparan detail hadis: teks Arab, transliterasi, terjemahan dan darjat`.
+- **Typo biodata Melayu** dibetulkan: `jurutera kejuruteraan`→
+  `jurutera pengeluaran`, ruang sebelum `(1989)`, `menerbit`→`menerbitkan`,
+  `teks Hadis`→`teks hadis`, `Malaysia Pertama`→`pertama Malaysia`,
+  koma selepas `hidup`, `daripada ... hingga`, `Muka surat`→`Halaman`,
+  `projek :`→`projek:`, `Bermula` selepas titik bertindih.
+- **Aset tidak digunakan** dipindah ke `landing-src/img/`: 5 PNG tangkap
+  layar, `bukh-ro.png`, `muslim-ro.png`, `esrb-everyone.svg`
+  (jimat ~7.1 MB daripada deploy). `_redirects` menghantar lapan laluan
+  lama ke `/tiada-halaman` (302 → 404).
+- Ujian: `verify_p2.py` **51/51 PASS**; focus trap diuji dengan kunci
+  pelayar sebenar pada live (buka → fokus butang tutup; Shift+Tab dan
+  Tab berpusing dalam modal; Escape menutup dan memulihkan fokus).
+  `verify_p0.ps1` 17/17, `verify_p1.py` 65/65, `verify_live.py` 28/28,
+  `verify_redirects.py` 19/19.
+- Nota: konsol live menunjukkan **1 ralat sedia ada** — beacon
+  `static.cloudflareinsights.com` disekat CSP (`script-src`). Bukan
+  daripada P2; perlu keputusan sama ada benarkan domain itu atau
+  matikan Web Analytics.
+
 ### Pending
 - Putar token API: Zone ID, Account ID dan awalan token pernah tersedia
   melalui `/cloudflare.md` yang di-cache.
-- P2: focus trap modal, alt "Detail hadis", typo biodata, aset PNG tidak digunakan.
+- Keputusan: benarkan beacon Cloudflare Web Analytics dalam CSP atau
+  matikannya di dashboard.
