@@ -368,9 +368,9 @@ badge hero MS 1 baris)
 - Reviewer: 0 Critical; semua isu Important selesai. Minor (focus-trap, fallback
   subjek, petik kunci) ditangguhkan — pariti dengan halaman lama
 
-## Sesi 41 - 6 Disember 2026 (P0 landing: fail dalaman + aset)
+## Sesi 41 - 6 Disember 2026 (P0 + P1 landing: fail dalaman, aset, SEO)
 
-**Status: siap di branch `fix/landing-p0`; belum push/deploy (perlu kelulusan).**
+**Status: P0 + P1 siap di branch `fix/landing-p0`; belum push/deploy (perlu kelulusan).**
 
 ### Skop P0 sebenar
 1. **Fail dalaman terdedah** — dipindahkan keluar daripada folder deploy.
@@ -407,7 +407,22 @@ terjemahan dibuat.
   `logo-96.png` 200 (5 KB); jumlah transfer **385 KB**.
 - OG 1200×630 (75 KB) dan logo-96 (4.9 KB) disemak visual.
 
+### P1 - SEO, keselamatan dan 404 (siap di branch yang sama)
+- `robots.txt`: benarkan crawl, rujuk `sitemap.xml`.
+- `sitemap.xml`: satu URL utama, `lastmod` 2026-12-06.
+- `404.html`: halaman jenama (MS/EN), `noindex`, laluan mutlak, paut ke `/`
+  dan `/#muat-turun`. `404.html` di peringkat akar mematikan fallback SPA
+  Cloudflare Pages — betul untuk tapak satu halaman ini.
+- `_headers`: CSP (`'self'` + Google Fonts + `'unsafe-inline'` untuk style/script
+  sebaris), HSTS 1 tahun, `X-Frame-Options: DENY`, `nosniff`,
+  `Referrer-Policy`, `Permissions-Policy`, cache imej 1 hari, dan `noindex`
+  untuk URL `*.pages.dev`.
+- `index.html`: JSON-LD `SoftwareApplication` (62,169 hadis, 9 kitab, 4 bahasa,
+  percuma, Windows x64, v1.2.0) + `meta theme-color`.
+- Ujian: `verify_p1.py` **45/45 PASS**; pelayan ujian dengan header CSP:
+  **0 ralat konsol**, fon 200, JSON-LD sah, borang `mailto:` betul,
+  11/11 laluan fail dalaman pulang **404**, halaman 404 disemak visual.
+
 ### Pending
-- Push/deploy ke `main` — perlu kelulusan pengguna.
-- P1: `robots.txt`, `sitemap.xml`, `404.html`, cache/HSTS/CSP, JSON-LD.
+- Push/deploy ke `main` — perlu kelulusan pengguna (P0 + P1).
 - P2: focus trap modal, alt "Detail hadis", typo biodata, aset PNG tidak digunakan.

@@ -28,6 +28,10 @@ Pustaka/
 │   ├── manifest.json
 │   ├── favicon.ico
 │   ├── apple-touch-icon.png
+│   ├── _headers
+│   ├── robots.txt
+│   ├── sitemap.xml
+│   ├── 404.html
 │   └── img/
 ├── landing-src/           ← fail dalaman, TIDAK diterbitkan
 │   ├── SESI.md
@@ -77,8 +81,10 @@ deployment di dashboard dan minta arahan.
 ## Cache dan header
 
 - HTML: `public, max-age=0, must-revalidate` (Cloudflare default)
-- Imej: kini `max-age=14400` (4 jam)
-- Cadangan P1: tambah `_headers` untuk cache imej 7 hari, HSTS dan CSP asas.
+- Imej: `public, max-age=86400` (1 hari) melalui `_headers`
+- `_headers` menetapkan CSP, HSTS 1 tahun, `X-Frame-Options: DENY`,
+  `nosniff`, `Referrer-Policy` dan `Permissions-Policy`; URL `*.pages.dev`
+  di-`noindex`.
 
 ## Senarai semak deploy
 
@@ -86,7 +92,8 @@ deployment di dashboard dan minta arahan.
 - [ ] Tukar MS ↔ EN; modal Lesen dan Biodata diterjemah
 - [ ] Semua rujukan tempatan wujud
 - [ ] Tiada fail dalaman dalam `landing-page/`
-- [ ] `robots.txt`, `sitemap.xml`, `404.html` disemak (P1)
+- [ ] `robots.txt`, `sitemap.xml`, `404.html`, `_headers` disemak
+- [ ] CSP/HSTS aktif tanpa ralat konsol di live
 - [ ] Live disahkan dengan penanda unik
 - [ ] Mobile 360/390/414 px disemak
 
