@@ -16,3 +16,13 @@
 /redirect /tiada-halaman 302
 /redirect/ /tiada-halaman 302
 /redirect/* /tiada-halaman 302
+
+# Aset PNG/SVG tidak digunakan (dipindah ke landing-src/img).
+/img/app-home.png /tiada-halaman 302
+/img/app-9kitab.png /tiada-halaman 302
+/img/app-senarai.png /tiada-halaman 302
+/img/app-carian.png /tiada-halaman 302
+/img/app-detail.png /tiada-halaman 302
+/img/bukh-ro.png /tiada-halaman 302
+/img/muslim-ro.png /tiada-halaman 302
+/img/esrb-everyone.svg /tiada-halaman 302

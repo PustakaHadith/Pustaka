@@ -478,8 +478,8 @@ footer{border-top:1px solid var(--line);padding:var(--s-6) 0 var(--s-4);margin-t
 .rv.in{opacity:1;transform:none}
 
 /* ---------- 19. MODAL LESEN DATA & BIODATA PENERBIT ---------- */
-.lic-modal{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(4,10,16,.72);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
-.lic-modal.open{opacity:1;visibility:visible}
+.lic-modal{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(4,10,16,.72);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s linear .25s}
+.lic-modal.open{opacity:1;visibility:visible;transition:opacity .25s,visibility 0s linear 0s}
 .lic-card{position:relative;width:100%;max-width:520px;max-height:85vh;overflow-y:auto;background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r);padding:28px 26px 24px;transform:translateY(14px);transition:transform .25s}
 .lic-modal.open .lic-card{transform:none}
 .lic-card .kicker{font-size:.72rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--brand);margin-bottom:6px}
@@ -784,7 +784,7 @@ footer{border-top:1px solid var(--line);padding:var(--s-6) 0 var(--s-4);margin-t
       <figure class="pane" id="p2"><div class="frame"><img loading="lazy" decoding="async" width="1366" height="768" src="img/app-9kitab.webp" alt="Rak 9 kitab"></div><figcaption data-i18n="c2"><b>Rak Digital Interaktif</b> — jelajah semua 9 kitab seperti rak buku sebenar</figcaption></figure>
       <figure class="pane" id="p3"><div class="frame"><img loading="lazy" decoding="async" width="1366" height="768" src="img/app-senarai.webp" alt="Senarai hadis"></div><figcaption data-i18n="c3"><b>Senarai Hadis</b> — navigasi bab, nombor hadis dan penanda buku</figcaption></figure>
       <figure class="pane" id="p4"><div class="frame"><img loading="lazy" decoding="async" width="1366" height="768" src="img/app-carian.webp" alt="Hasil carian"></div><figcaption data-i18n="c4"><b>Kata Kunci + Makna AI</b> — dua enjin mencari serentak, jawapan draf di atas</figcaption></figure>
-      <figure class="pane" id="p5"><div class="frame"><img loading="lazy" decoding="async" width="1366" height="768" src="img/app-detail.webp" alt="Detail hadis"></div><figcaption data-i18n="c5"><b>Detail lengkap</b> — Arab · transliterasi · 3 bahasa · darjat · syarah</figcaption></figure>
+      <figure class="pane" id="p5"><div class="frame"><img loading="lazy" decoding="async" width="1366" height="768" src="img/app-detail.webp" alt="Paparan detail hadis: teks Arab, transliterasi, terjemahan dan darjat"></div><figcaption data-i18n="c5"><b>Detail lengkap</b> — Arab · transliterasi · 3 bahasa · darjat · syarah</figcaption></figure>
     </div>
   </div>
 </section>
@@ -1191,10 +1191,10 @@ footer{border-top:1px solid var(--line);padding:var(--s-6) 0 var(--s-4);margin-t
       </div>
     </div>
     <div class="lic-rows">
-      <div class="lic-row bio-row"><b data-i18n="bio1-k">Ringkasan</b><div data-i18n="bio1-v"><p>Lahir di Singapura pada 1969, membesar dan belajar di Malaysia. Lebih <b>37 tahun</b> berpengalaman dan berkecimpung dalam kejuruteraan, teknologi dan pengurusan projek :</p><p>bermula sebagai jurutera kejuruteraan pengeluaran di <b>Canon Opto Malaysia</b>(1989), jurutera pembangunan RnD <b>Reverse Sensor</b> syarikat pembekal <b>Proton</b>, menjadi pakar <b>SCADA dan instrumen</b> bagi loji rawatan air, pernah memimpin beberapa syarikat sebagai Pengarah Urusan dan Pengarah Kumpulan, <b>COO</b> sebuah syarikat perisian (2013). Pernah terlibat dengan Syarikat Perisian Keselamatan 'Antivirus' <b>1 Machine</b> yang mengeluarkan perisian 'Antivirus' Malaysia Pertama <b>PERISAI</b>.</p><p>Setelah mengharungi jatuh bangun dalam hidup kini menghabiskan masa di atas katil pesakit setelah dikurniakan ujian. Ketika banyak mencari dan membaca teks Hadis maka timbullah idea untuk menerbit secara <b>Percuma</b> — <b>PustakaHadith</b>: perpustakaan digital <b>62,169 hadis</b> daripada <b>9 kitab</b> (Kutub al-Tis'ah), teks Arab penuh, terjemahan <b>4 bahasa</b>, darjat ulama, huraian ringkas dan carian makna AI — <b>semuanya berjalan tanpa internet</b>.</p></div></div>
-      <div class="lic-row bio-row"><b data-i18n="bio2-k">Sejarah Pembikinan PustakaHadith</b><div data-i18n="bio2-v"><p>PustakaHadith lahir daripada penyelidikan peribadi yang dijalankan bertahun-tahun. Aplikasi desktop ini pula mula dibangunkan pada <b>Mei 2026</b> dan sampai ke <b>versi 1.0.3 di Microsoft Store</b> pada awal <b>Oktober 2026</b> — lebih kurang lima bulan dari kod pertama kepada edaran awam.</p><p>Dibina dengan <b>Python + PyQt5</b> untuk antara muka desktop Windows, dengan data disimpan setempat dalam <b>SQLite + FTS5</b> (indeks teks penuh) dan indeks vektor <b>FAISS + e5-small</b> untuk carian makna. Ringkasnya:</p><table class="bio-stats"><tr><td>62,169 hadis</td><td>9 kitab Kutub al-Tis'ah, teks Arab + terjemahan BM/Indonesia/Inggeris</td></tr><tr><td>63,930 rekod darjat</td><td>Sahih / Hasan / Da'if mengikut penilaian ulama</td></tr><tr><td>31,322 pembahagian bab</td><td>navigasi tema</td></tr><tr><td>4,237 huraian</td><td>daripada SemakHadis.com (dengan atribusi)</td></tr><tr><td>2 lapis carian</td><td>kata kunci (FTS5) <b>dan</b> maksud (AI) berjalan serentak</td></tr><tr><td>0 kebergantungan internet</td><td>selepas pemasangan, semuanya berjalan luar talian</td></tr></table><p>Kualiti tidak diserahkan kepada nasib: setiap edaran melalui <b>381 semakan automatik</b> dalam <b>semak.py</b> (15 bahagian) — kiraan hadis, konsistensi peta data, ujian susun atur skrin, ujian regresi visual, hinggalah semakan bahasa supaya dokumentasi kekal dalam Bahasa Melayu Malaysia.</p></div></div>
+      <div class="lic-row bio-row"><b data-i18n="bio1-k">Ringkasan</b><div data-i18n="bio1-v"><p>Lahir di Singapura pada 1969, membesar dan belajar di Malaysia. Lebih <b>37 tahun</b> berpengalaman dan berkecimpung dalam kejuruteraan, teknologi dan pengurusan projek:</p><p>Bermula sebagai jurutera pengeluaran di <b>Canon Opto Malaysia</b> (1989), jurutera pembangunan R&amp;D <b>Reverse Sensor</b> di syarikat pembekal <b>Proton</b>, menjadi pakar <b>SCADA dan instrumen</b> bagi loji rawatan air, pernah memimpin beberapa syarikat sebagai Pengarah Urusan dan Pengarah Kumpulan, <b>COO</b> sebuah syarikat perisian (2013). Pernah terlibat dengan syarikat perisian keselamatan 'antivirus' <b>1 Machine</b> yang mengeluarkan perisian antivirus pertama Malaysia, <b>PERISAI</b>.</p><p>Setelah mengharungi jatuh bangun dalam hidup, kini menghabiskan masa di atas katil pesakit setelah dikurniakan ujian. Ketika banyak mencari dan membaca teks hadis, timbullah idea untuk menerbitkan secara <b>percuma</b> — <b>PustakaHadith</b>: perpustakaan digital <b>62,169 hadis</b> daripada <b>9 kitab</b> (Kutub al-Tis'ah), teks Arab penuh, terjemahan <b>4 bahasa</b>, darjat ulama, huraian ringkas dan carian makna AI — <b>semuanya berjalan tanpa internet</b>.</p></div></div>
+      <div class="lic-row bio-row"><b data-i18n="bio2-k">Sejarah Pembikinan PustakaHadith</b><div data-i18n="bio2-v"><p>PustakaHadith lahir daripada penyelidikan peribadi yang dijalankan bertahun-tahun. Aplikasi desktop ini pula mula dibangunkan pada <b>Mei 2026</b> dan sampai ke <b>versi 1.0.3 di Microsoft Store</b> pada awal <b>Oktober 2026</b> — lebih kurang lima bulan daripada kod pertama hingga edaran awam.</p><p>Dibina dengan <b>Python + PyQt5</b> untuk antara muka desktop Windows, dengan data disimpan setempat dalam <b>SQLite + FTS5</b> (indeks teks penuh) dan indeks vektor <b>FAISS + e5-small</b> untuk carian makna. Ringkasnya:</p><table class="bio-stats"><tr><td>62,169 hadis</td><td>9 kitab Kutub al-Tis'ah, teks Arab + terjemahan BM/Indonesia/Inggeris</td></tr><tr><td>63,930 rekod darjat</td><td>Sahih / Hasan / Da'if mengikut penilaian ulama</td></tr><tr><td>31,322 pembahagian bab</td><td>navigasi tema</td></tr><tr><td>4,237 huraian</td><td>daripada SemakHadis.com (dengan atribusi)</td></tr><tr><td>2 lapis carian</td><td>kata kunci (FTS5) <b>dan</b> maksud (AI) berjalan serentak</td></tr><tr><td>0 kebergantungan internet</td><td>selepas pemasangan, semuanya berjalan luar talian</td></tr></table><p>Kualiti tidak diserahkan kepada nasib: setiap edaran melalui <b>381 semakan automatik</b> dalam <b>semak.py</b> (15 bahagian) — kiraan hadis, konsistensi peta data, ujian susun atur skrin, ujian regresi visual, hinggalah semakan bahasa supaya dokumentasi kekal dalam Bahasa Melayu Malaysia.</p></div></div>
     </div>
-    <p class="lic-note" data-i18n="bio-note">Muka surat ini disusun daripada profil LinkedIn penerbit dan sejarah pembangunan repo <b>PustakaHadith/PustakaHadith</b> (SESI.md, README.md).</p>
+    <p class="lic-note" data-i18n="bio-note">Halaman ini disusun daripada profil LinkedIn penerbit dan sejarah pembangunan repo <b>PustakaHadith/PustakaHadith</b> (SESI.md, README.md).</p>
   </div>
 </div>
 
@@ -1362,9 +1362,21 @@ window.buildMailto=function(form){
 
 /* ---------- modal Lesen Data & Biodata Penerbit ---------- */
 (function(){
+  const FOCUSABLE='a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
   const lic=document.getElementById('licModal'),bio=document.getElementById('bioModal');
-  const open=m=>{m.classList.add('open');m.setAttribute('aria-hidden','false');m.querySelector('.lic-x').focus()};
-  const close=m=>{m.classList.remove('open');m.setAttribute('aria-hidden','true')};
+  let lastFocus=null;
+  const items=m=>[...m.querySelectorAll(FOCUSABLE)].filter(el=>el.getClientRects().length>0||el===document.activeElement);
+  const open=m=>{
+    lastFocus=document.activeElement;
+    m.classList.add('open');m.setAttribute('aria-hidden','false');
+    void m.offsetHeight; /* pastikan visibility:visible dikira sebelum fokus */
+    (items(m)[0]||m).focus();
+  };
+  const close=m=>{
+    m.classList.remove('open');m.setAttribute('aria-hidden','true');
+    if(lastFocus&&typeof lastFocus.focus==='function')lastFocus.focus();
+    lastFocus=null;
+  };
   const wire=(id,modal)=>{
     const link=document.getElementById(id);
     if(!link||!modal)return;
@@ -1374,9 +1386,15 @@ window.buildMailto=function(form){
   };
   wire('licLink',lic); wire('bioLink',bio);
   document.addEventListener('keydown',e=>{
-    if(e.key!=='Escape')return;
-    if(lic&&lic.classList.contains('open'))close(lic);
-    if(bio&&bio.classList.contains('open'))close(bio);
+    const active=[lic,bio].find(m=>m&&m.classList.contains('open'));
+    if(!active)return;
+    if(e.key==='Escape'){e.preventDefault();close(active);return;}
+    if(e.key!=='Tab')return;
+    const f=items(active);
+    if(!f.length)return;
+    const first=f[0],last=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
   });
 })();
 

@@ -20,6 +20,9 @@ di sini sengaja diletakkan **di luar** folder itu.
 | `logo-master.png` | Logo sumber 1123×1135 |
 | `bg-globe-master.png` | Latar sumber (PNG 2 MB) |
 | `logo.jpg` | Aset logo lama |
+| `img/app-*.png` | Tangkap layar sumber 1366×768 (versi WebP yang dideploy) |
+| `img/bukh-ro.png`, `img/muslim-ro.png` | Kover alternatif yang tidak digunakan |
+| `img/esrb-everyone.svg` | Lencana ESRB yang tidak digunakan |
 
 ## Peraturan
 
