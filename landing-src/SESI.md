@@ -444,6 +444,19 @@ terjemahan dibuat.
   `Teks hadis kerjasama daripada hadis.my`, EN
   `Hadith text in collaboration with hadis.my`; live disahkan.
 
+### Regresi nisbah tangkap layar (commit `868f777`)
+- Atribut `width="1366" height="768"` yang ditambah pada tangkap layar hero
+  dan panel showcase menjadi `height:768px` (presentational hint) kerana CSS
+  tidak menetapkan `height:auto`. Ini mengatasi `aspect-ratio`, jadi hero
+  dirender **544×768 (0.70, hampir menegak)** dan panel **935×768 (1.22)**
+  — bukan 16:9.
+- Fix: tambah `height:auto` pada `.win img` dan `.pane img`. Atribut
+  `width/height` dikekalkan untuk mengelakkan CLS.
+- Live selepas deploy: hero **542.7×305.3 = 1.778 (tepat 16:9)**;
+  panel **935×561 = 1.667 (16:9.6, reka bentuk asal)**.
+- `verify_p1.py` ditambah semakan `height:auto` + `aspect-ratio` untuk
+  kedua-dua pemilih (**65/65 PASS**): regresi ini tidak akan berulang.
+
 ### Pending
 - Putar token API: Zone ID, Account ID dan awalan token pernah tersedia
   melalui `/cloudflare.md` yang di-cache.
