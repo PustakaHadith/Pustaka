@@ -29,6 +29,7 @@ Pustaka/
 │   ├── favicon.ico
 │   ├── apple-touch-icon.png
 │   ├── _headers
+│   ├── _redirects
 │   ├── robots.txt
 │   ├── sitemap.xml
 │   ├── 404.html
@@ -85,6 +86,10 @@ deployment di dashboard dan minta arahan.
 - `_headers` menetapkan CSP, HSTS 1 tahun, `X-Frame-Options: DENY`,
   `nosniff`, `Referrer-Policy` dan `Permissions-Policy`; URL `*.pages.dev`
   di-`noindex`.
+- `_redirects` menang atas aset/cache: semua laluan fail dalaman lama
+  dihantar 302 ke `/tiada-halaman` (404). Ini perlu kerana cache dalaman
+  Pages boleh menyajikan aset yang telah dipadam sehingga seminggu selepas
+  deploy; purge zone sahaja tidak semestinya membersihkannya.
 
 ## Senarai semak deploy
 
@@ -92,7 +97,9 @@ deployment di dashboard dan minta arahan.
 - [ ] Tukar MS ↔ EN; modal Lesen dan Biodata diterjemah
 - [ ] Semua rujukan tempatan wujud
 - [ ] Tiada fail dalaman dalam `landing-page/`
-- [ ] `robots.txt`, `sitemap.xml`, `404.html`, `_headers` disemak
+- [ ] `robots.txt`, `sitemap.xml`, `404.html`, `_headers`, `_redirects` disemak
+- [ ] Laluan lama (`.md`, `.htaccess`) pulang 404/redirect selepas deploy
+- [ ] Purge cache zone jika fail lama masih disajikan
 - [ ] CSP/HSTS aktif tanpa ralat konsol di live
 - [ ] Live disahkan dengan penanda unik
 - [ ] Mobile 360/390/414 px disemak

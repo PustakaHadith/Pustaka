@@ -370,7 +370,7 @@ badge hero MS 1 baris)
 
 ## Sesi 41 - 6 Disember 2026 (P0 + P1 landing: fail dalaman, aset, SEO)
 
-**Status: P0 + P1 siap di branch `fix/landing-p0`; belum push/deploy (perlu kelulusan).**
+**Status: P0 + P1 live di `main`; tinggal purge `/logo.jpg` (bukan sensitif) dan putar token API.**
 
 ### Skop P0 sebenar
 1. **Fail dalaman terdedah** — dipindahkan keluar daripada folder deploy.
@@ -419,10 +419,32 @@ terjemahan dibuat.
   untuk URL `*.pages.dev`.
 - `index.html`: JSON-LD `SoftwareApplication` (62,169 hadis, 9 kitab, 4 bahasa,
   percuma, Windows x64, v1.2.0) + `meta theme-color`.
-- Ujian: `verify_p1.py` **45/45 PASS**; pelayan ujian dengan header CSP:
+- Ujian: `verify_p1.py` **61/61 PASS**; pelayan ujian dengan header CSP:
   **0 ralat konsol**, fon 200, JSON-LD sah, borang `mailto:` betul,
   11/11 laluan fail dalaman pulang **404**, halaman 404 disemak visual.
 
+### Deploy live, cache Pages dan footer
+- Deploy P0 + P1 ke `main` (commit `ca00941`) dan live disahkan: header CSP,
+  HSTS, aset WebP/logo/OG baru, `robots.txt`, `sitemap.xml`, JSON-LD dan
+  halaman 404.
+- Purge zone pertama tidak membersihkan cache dalaman Pages untuk
+  `.md`/`.htaccess` (nilai `Age` lama kekal; `?cb=` baharu pulang 404).
+  Ini selari dengan dokumentasi Pages: aset lama boleh kekal sehingga
+  seminggu selepas deploy, dan purge zone sahaja tidak semestinya
+  membersihkannya.
+- Fix: `_redirects` menghantar semua laluan lama ke `/tiada-halaman`
+  (302) yang pulang **404**. Dokumentasi Cloudflare: redirect sentiasa
+  diutamakan, termasuk jika aset lama masih ada dalam cache Pages.
+- Live selepas `_redirects` (commit `40f69a9`): **10/11** laluan lama
+  kini 302 → 404. Hanya `/logo.jpg` (logo lama, **bukan sensitif**) masih
+  200 daripada cache zone; `?cb=` mengesahkan redirect sudah betul.
+- Footer dikemas kini (commit `5ea2367`): MS
+  `Teks hadis kerjasama daripada hadis.my`, EN
+  `Hadith text in collaboration with hadis.my`; live disahkan.
+
 ### Pending
-- Push/deploy ke `main` — perlu kelulusan pengguna (P0 + P1).
+- Purge URL `https://pustakahadith.my/logo.jpg` sahaja (cache zone) —
+  bukan sensitif, boleh tunggu TTL jika mahu.
+- Putar token API: Zone ID, Account ID dan awalan token pernah tersedia
+  melalui `/cloudflare.md` yang di-cache.
 - P2: focus trap modal, alt "Detail hadis", typo biodata, aset PNG tidak digunakan.
