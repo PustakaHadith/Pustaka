@@ -1,0 +1,18 @@
+# Laluan fail dalaman lama — jangan disajikan.
+# Redirect sentiasa diutamakan oleh Cloudflare Pages, termasuk jika aset lama
+# masih berada dalam cache dalaman Pages selepas deploy.
+/cloudflare.md /tiada-halaman 302
+/SESI.md /tiada-halaman 302
+/BIODATA_PENERBIT.md /tiada-halaman 302
+/FACEBOOK_POST.md /tiada-halaman 302
+/mockup-pro.html /tiada-halaman 302
+/test_upload.html /tiada-halaman 302
+/logo.jpg /tiada-halaman 302
+/img/logo.png /tiada-halaman 302
+/img/bg-globe.png /tiada-halaman 302
+/mockup_tambah /tiada-halaman 302
+/mockup_tambah/ /tiada-halaman 302
+/mockup_tambah/* /tiada-halaman 302
+/redirect /tiada-halaman 302
+/redirect/ /tiada-halaman 302
+/redirect/* /tiada-halaman 302
