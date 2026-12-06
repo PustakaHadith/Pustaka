@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>404 — Halaman tidak dijumpai | PustakaHadith</title>
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<style>
+:root{
+  --bg:#060C11; --surface:#0C1720; --line:rgba(255,255,255,.10);
+  --txt:#E9F2F5; --txt-2:#A9C0CB; --brand:#3EC9B0; --brand-hi:#7FE3D0;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; background:var(--bg); color:var(--txt);
+  font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  display:grid; place-items:center; padding:24px;
+  background-image:
+    radial-gradient(60rem 60rem at 50% -20%,rgba(62,201,176,.14),transparent 60%),
+    radial-gradient(40rem 40rem at 90% 110%,rgba(220,182,115,.08),transparent 60%);
+}
+main{width:100%; max-width:560px; text-align:center}
+.brand{
+  display:inline-flex; align-items:center; gap:12px; text-decoration:none;
+  color:var(--txt); margin-bottom:40px;
+}
+.brand img{width:44px; height:44px; border-radius:11px; display:block}
+.brand span{font-size:1.2rem; font-weight:700; letter-spacing:-.01em}
+.brand b{color:var(--brand-hi); font-weight:400}
+.code{
+  margin:0; font-size:clamp(6rem,22vw,9rem); line-height:.9; font-weight:800;
+  letter-spacing:-.04em;
+  background:linear-gradient(135deg,var(--brand-hi),var(--brand));
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+h1{font-size:clamp(1.4rem,4.5vw,1.9rem); margin:18px 0 10px}
+p{margin:0 0 6px; color:var(--txt-2); line-height:1.6}
+p.en{font-size:.92rem; opacity:.8}
+nav{display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:32px}
+.btn{
+  display:inline-block; padding:12px 22px; border-radius:999px; text-decoration:none;
+  font-weight:600; font-size:.95rem; border:1px solid var(--line); color:var(--txt);
+  background:rgba(255,255,255,.03); transition:transform .18s ease,border-color .18s ease,background .18s ease;
+}
+.btn:hover{transform:translateY(-2px); border-color:rgba(62,201,176,.45)}
+.btn.primary{background:var(--brand); color:#04120E; border-color:transparent}
+.btn.primary:hover{background:var(--brand-hi)}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+<main>
+  <a class="brand" href="/"><img src="/img/logo-96.png" alt="PustakaHadith" width="44" height="44"><span>Pustaka<b>Hadith</b></span></a>
+  <p class="code">404</p>
+  <h1>Halaman tidak dijumpai</h1>
+  <p>Maaf, halaman yang anda cari tidak wujud atau telah dipindahkan.</p>
+  <p class="en">Sorry, the page you are looking for does not exist or has been moved.</p>
+  <nav>
+    <a class="btn primary" href="/">Kembali ke Laman Utama</a>
+    <a class="btn" href="/#muat-turun">Muat Turun</a>
+  </nav>
+</main>
+</body>
+</html>
