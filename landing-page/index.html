@@ -14,13 +14,21 @@
 <meta property="og:url" content="https://pustakahadith.my">
 <meta property="og:title" content="PustakaHadith — 62,169 Hadis dari 9 Kitab Utama">
 <meta property="og:description" content="Perpustakaan digital hadis percuma: 62,169 hadis, 9 kitab, carian makna AI, terjemahan 4 bahasa, darjat ulama dan syarah — semua offline.">
-<meta property="og:image" content="https://pustakahadith.my/img/app-home.png">
+<meta property="og:image" content="https://pustakahadith.my/img/og-pustakahadith.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PustakaHadith — 62,169 hadis daripada 9 kitab, berfungsi tanpa internet">
 <meta property="og:locale" content="ms_MY">
 <meta property="og:site_name" content="PustakaHadith">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PustakaHadith — Perpustakaan Digital Hadis">
+<meta name="twitter:description" content="62,169 hadis, 9 kitab, 4 bahasa — berfungsi sepenuhnya tanpa internet.">
+<meta name="twitter:image" content="https://pustakahadith.my/img/og-pustakahadith.jpg">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/app-home.webp" fetchpriority="high">
 
 <style>
 /* ============================================================
@@ -89,7 +97,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 /* bola dunia — asas, paling bawah */
 .bg-globe{
   z-index:-5;
-  background:url('img/bg-globe.png') center top/cover no-repeat;
+  background:url('img/bg-globe.webp') center top/cover no-repeat;
   opacity:.70;
   filter:saturate(.82) contrast(1.03);
   -webkit-mask-image:radial-gradient(125% 95% at 74% 26%,#000 0%,rgba(0,0,0,.92) 42%,rgba(0,0,0,.55) 72%,transparent 100%);
@@ -601,7 +609,7 @@ footer{border-top:1px solid var(--line);padding:var(--s-6) 0 var(--s-4);margin-t
 <nav id="nav">
   <div class="wrap nav-in">
     <a class="brand" href="#">
-      <img src="img/logo.png" alt="PustakaHadith">
+      <img src="img/logo-96.png" alt="PustakaHadith">
       <b>Pustaka<i>Hadith</i></b>
     </a>
     <div class="links">
@@ -670,7 +678,7 @@ footer{border-top:1px solid var(--line);padding:var(--s-6) 0 var(--s-4);margin-t
     <div class="shot-wrap rv">
       <div class="win">
         <div class="win-bar"><i></i><i></i><i></i><em>PustakaHadith · Halaman Utama</em></div>
-        <img src="img/app-home.webp" alt="Antaramuka PustakaHadith — halaman utama">
+        <img src="img/app-home.webp" alt="Antaramuka PustakaHadith — halaman utama" fetchpriority="high" width="1366" height="768">
       </div>
       <div class="chip a"><i></i><span data-i18n="chip1">Carian makna AI</span> <b>FAISS</b></div>
       <div class="chip b"><i></i><span data-i18n="chip2">Syarah &amp; darjat</span> <b>4,237</b></div>
@@ -737,11 +745,11 @@ footer{border-top:1px solid var(--line);padding:var(--s-6) 0 var(--s-4);margin-t
     </div>
 
     <div class="stage">
-      <figure class="pane on" id="p1"><div class="frame"><img loading="lazy" src="img/app-home.webp" alt="Halaman utama"></div><figcaption data-i18n="c1"><b>Split Command Center</b> — carian di tengah, jalan pantas & rak kitab di sisi</figcaption></figure>
-      <figure class="pane" id="p2"><div class="frame"><img loading="lazy" src="img/app-9kitab.webp" alt="Rak 9 kitab"></div><figcaption data-i18n="c2"><b>Rak Digital Interaktif</b> — jelajah semua 9 kitab seperti rak buku sebenar</figcaption></figure>
-      <figure class="pane" id="p3"><div class="frame"><img loading="lazy" src="img/app-senarai.webp" alt="Senarai hadis"></div><figcaption data-i18n="c3"><b>Senarai Hadis</b> — navigasi bab, nombor hadis dan penanda buku</figcaption></figure>
-      <figure class="pane" id="p4"><div class="frame"><img loading="lazy" src="img/app-carian.webp" alt="Hasil carian"></div><figcaption data-i18n="c4"><b>Kata Kunci + Makna AI</b> — dua enjin mencari serentak, jawapan draf di atas</figcaption></figure>
-      <figure class="pane" id="p5"><div class="frame"><img loading="lazy" src="img/app-detail.webp" alt="Detail hadis"></div><figcaption data-i18n="c5"><b>Detail lengkap</b> — Arab · transliterasi · 3 bahasa · darjat · syarah</figcaption></figure>
+      <figure class="pane on" id="p1"><div class="frame"><img loading="lazy" decoding="async" width="1366" height="768" src="img/app-home.webp" alt="Halaman utama"></div><figcaption data-i18n="c1"><b>Split Command Center</b> — carian di tengah, jalan pantas & rak kitab di sisi</figcaption></figure>
+      <figure class="pane" id="p2"><div class="frame"><img loading="lazy" decoding="async" width="1366" height="768" src="img/app-9kitab.webp" alt="Rak 9 kitab"></div><figcaption data-i18n="c2"><b>Rak Digital Interaktif</b> — jelajah semua 9 kitab seperti rak buku sebenar</figcaption></figure>
+      <figure class="pane" id="p3"><div class="frame"><img loading="lazy" decoding="async" width="1366" height="768" src="img/app-senarai.webp" alt="Senarai hadis"></div><figcaption data-i18n="c3"><b>Senarai Hadis</b> — navigasi bab, nombor hadis dan penanda buku</figcaption></figure>
+      <figure class="pane" id="p4"><div class="frame"><img loading="lazy" decoding="async" width="1366" height="768" src="img/app-carian.webp" alt="Hasil carian"></div><figcaption data-i18n="c4"><b>Kata Kunci + Makna AI</b> — dua enjin mencari serentak, jawapan draf di atas</figcaption></figure>
+      <figure class="pane" id="p5"><div class="frame"><img loading="lazy" decoding="async" width="1366" height="768" src="img/app-detail.webp" alt="Detail hadis"></div><figcaption data-i18n="c5"><b>Detail lengkap</b> — Arab · transliterasi · 3 bahasa · darjat · syarah</figcaption></figure>
     </div>
   </div>
 </section>
@@ -1060,7 +1068,7 @@ footer{border-top:1px solid var(--line);padding:var(--s-6) 0 var(--s-4);margin-t
   <div class="wrap">
     <div class="foot">
       <div class="foot-brand">
-        <img src="img/logo.png" alt="PustakaHadith">
+        <img src="img/logo-96.png" alt="PustakaHadith">
         <b style="font-size:1.05rem">Pustaka<i style="font-style:normal;font-weight:400;color:var(--brand-hi)">Hadith</i></b>
         <p data-i18n="ft1">Aplikasi desktop percuma yang berjalan sepenuhnya tanpa internet. Dibina atas data terbuka dengan atribusi.</p>
       </div>
