@@ -594,6 +594,183 @@ footer{border-top:1px solid var(--line);padding:var(--s-6) 0 var(--s-4);margin-t
 @keyframes heroIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .bg-glow{animation:glowDrift 18s ease-in-out infinite alternate}
 @keyframes glowDrift{from{transform:scale(1.05) translate3d(-1.2%,-.8%,0)}to{transform:scale(1.05) translate3d(1.2%,.8%,0)}}
+
+/* MOCKUP I - Obsidian: hitam arang + emas + foto Masjid an-Nabawi. */
+:root{
+ --bg:#08090B; --bg-2:#101216;
+ --surface:#111318; --surface-2:#181B21;
+ --glass:rgba(255,255,255,.045); --glass-2:rgba(255,255,255,.07);
+ --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.18);
+ --txt:#F2F4F6; --txt-2:#AEB6BF; --txt-3:#7C858F;
+ --gold:#E7C37B; --gold-line:rgba(231,195,123,.30);
+}
+body{background:var(--bg)!important}
+.bg-globe{
+ background-image:url('img/nabawi.webp')!important;
+ background-size:1056px auto!important;
+ background-position:left 312px top -182px!important;
+ background-repeat:no-repeat!important;
+ background-color:#8A6A3A!important;
+ background-blend-mode:luminosity;
+ opacity:.95;
+ filter:contrast(1.22) saturate(.92) brightness(1.02);
+ -webkit-mask-image:radial-gradient(100% 95% at 84% 24%,#000 0%,rgba(0,0,0,.72) 46%,rgba(0,0,0,.28) 68%,transparent 84%)!important;
+ mask-image:radial-gradient(100% 95% at 84% 24%,#000 0%,rgba(0,0,0,.72) 46%,rgba(0,0,0,.28) 68%,transparent 84%)!important;
+ animation:photoZoom 46s ease-in-out infinite alternate!important}
+
+.bg-veil{background:
+ linear-gradient(180deg, rgba(8,9,11,0) 0%, rgba(8,9,11,0) 42%, var(--bg) 58%),
+ linear-gradient(180deg, rgba(8,9,11,.70) 0px, rgba(8,9,11,.16) 130px, rgba(8,9,11,0) 230px),
+ linear-gradient(90deg, rgba(8,9,11,.96) 0%, rgba(8,9,11,.88) 30%, rgba(8,9,11,.60) 46%, rgba(8,9,11,.20) 60%, rgba(8,9,11,.06) 76%, rgba(8,9,11,.12) 100%)!important}
+.bg-glow{background:
+ radial-gradient(920px 640px at 82% 6%, rgba(231,195,123,.18), transparent 62%),
+ radial-gradient(760px 560px at 6% -8%, rgba(62,201,176,.08), transparent 64%),
+ radial-gradient(1000px 700px at 50% 112%, rgba(231,195,123,.05), transparent 72%)!important}
+
+.bg-grid{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'120'%20height%3D'120'%20viewBox%3D'0%200%20120%20120'%3E%0A%3Cg%20fill%3D'none'%20stroke%3D'%23EBC77F'%20stroke-opacity%3D'.20'%20stroke-width%3D'1'%3E%0A%3Cpath%20d%3D'M60%204%20116%2060%2060%20116%204%2060Z'%2F%3E%0A%3Cpath%20d%3D'M22%2022H98V98H22Z'%2F%3E%0A%3Ccircle%20cx%3D'60'%20cy%3D'60'%20r%3D'20'%2F%3E%0A%3C%2Fg%3E%0A%3Cg%20fill%3D'none'%20stroke%3D'%233EC9B0'%20stroke-opacity%3D'.08'%20stroke-width%3D'1'%3E%0A%3Cpath%20d%3D'M60%200v120M0%2060h120'%2F%3E%0A%3C%2Fg%3E%3C%2Fsvg%3E")!important;background-size:120px 120px!important;background-position:0 0!important;
+ opacity:.85;
+ -webkit-mask-image:radial-gradient(115% 100% at 18% 0%,#000 0%,rgba(0,0,0,.65) 48%,transparent 82%)!important;
+ mask-image:radial-gradient(115% 100% at 18% 0%,#000 0%,rgba(0,0,0,.65) 48%,transparent 82%)!important;
+ animation:girihPan 96s linear infinite!important}
+@keyframes girihPan{to{background-position:120px 120px}}
+@keyframes photoZoom{from{transform:scale(1.01)}to{transform:scale(1.06)}}
+@media (prefers-reduced-motion: reduce){.bg-grid,.bg-globe,.bg-glow{animation:none!important}}
+.bg-noise{opacity:.18!important}
+/* Kad #ciri: gelapkan latar kad supaya teks kekal jelas di atas foto Nabawi yang terang. */
+#ciri .feat{
+ background:linear-gradient(180deg, rgba(9,10,13,.87), rgba(9,10,13,.70))!important;
+ border-color:rgba(255,255,255,.10)!important;
+ backdrop-filter:blur(10px) saturate(115%);
+ box-shadow:0 22px 44px -26px rgba(0,0,0,.92);
+}
+#ciri .feat:hover{
+ background:linear-gradient(180deg, rgba(9,10,13,.91), rgba(9,10,13,.76))!important;
+ border-color:rgba(62,201,176,.40)!important;
+}
+@media (max-width:900px){
+ .bg-globe{
+  opacity:.5!important;
+  background-size:840px auto!important;
+  background-position:right -120px top -160px!important;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 26%,rgba(0,0,0,.55) 42%,transparent 58%)!important;
+  mask-image:linear-gradient(180deg,#000 0%,#000 26%,rgba(0,0,0,.55) 42%,transparent 58%)!important;
+ }
+ .bg-veil{background:
+  linear-gradient(180deg, rgba(8,9,11,.55) 0px, rgba(8,9,11,.22) 120px, rgba(8,9,11,.05) 220px),
+  linear-gradient(90deg, rgba(8,9,11,.92) 0%, rgba(8,9,11,.78) 38%, rgba(8,9,11,.52) 66%, rgba(8,9,11,.40) 100%),
+  linear-gradient(180deg, rgba(8,9,11,0) 0%, rgba(8,9,11,.45) 62%, rgba(8,9,11,.92) 100%)!important}
+ .feat,.book,.dl-card{background:linear-gradient(180deg,rgba(10,11,14,.80),rgba(10,11,14,.64))!important;border-color:rgba(255,255,255,.12)!important;backdrop-filter:blur(8px)}
+}
+
+
+/* ---- Mod 9 Kitab: latar perpustakaan Islam lama ---- */
+/* ---- Mod 9 Kitab → Muat Turun: latar perpustakaan Islam lama ---- */
+.bg-lib{
+ position:fixed;inset:0;z-index:-2;pointer-events:none;
+ background:url('img/qarawiyyin-library.webp') center 42%/cover no-repeat;
+ background-color:#4A3418;background-blend-mode:luminosity;
+ opacity:0;filter:contrast(1.06) brightness(.92);
+ transition:opacity 1.1s ease;
+}
+.bg-lib::after{
+ content:'';position:absolute;inset:0;
+ background:
+  linear-gradient(180deg, rgba(8,9,11,.72) 0%, rgba(8,9,11,.54) 26%, rgba(8,9,11,.58) 62%, rgba(8,9,11,.94) 100%),
+  linear-gradient(90deg, rgba(8,9,11,.55) 0%, rgba(8,9,11,.22) 42%, rgba(8,9,11,.12) 68%, rgba(8,9,11,.45) 100%),
+  radial-gradient(95% 75% at 74% 30%, rgba(231,195,123,.10), transparent 62%);
+}
+body.kitab-zone .book,
+body.kitab-zone .card,
+body.kitab-zone .dl-card,
+body.kitab-zone .rel-side{
+ background:linear-gradient(180deg, rgba(10,11,14,.76), rgba(10,11,14,.60))!important;
+ border-color:rgba(231,195,123,.20)!important;
+ backdrop-filter:blur(8px) saturate(120%);
+}
+.bg-globe{transition:opacity 1.1s ease}
+.bg-grid{transition:opacity 1.1s ease}
+body.kitab-zone .bg-lib{opacity:.9}
+body.kitab-zone .bg-globe{opacity:0!important}
+body.kitab-zone .bg-grid{opacity:.25!important}
+body.kitab-zone .bg-glow{opacity:.45}
+@media (prefers-reduced-motion: reduce){.bg-lib,.bg-globe,.bg-grid{transition:none!important}}
+
+/* ---- Mod senja: Masjid Uthmani (Bosphorus) ---- */
+.bg-mosque{
+ position:fixed;inset:0;z-index:-2;pointer-events:none;
+ background:url('img/masjid-samar.webp') center 54%/cover no-repeat;
+ background-color:#3B2510;background-blend-mode:luminosity;
+ opacity:0;filter:contrast(1.06) saturate(.95) brightness(.94);
+ transition:opacity 1.4s ease;
+}
+.bg-mosque::after{
+ content:'';position:absolute;inset:0;
+ background:
+  linear-gradient(180deg, rgba(8,9,11,.44) 0%, rgba(8,9,11,.10) 30%, rgba(8,9,11,.22) 64%, rgba(8,9,11,.90) 100%),
+  radial-gradient(92% 74% at 58% 16%, rgba(231,195,123,.12), transparent 62%);
+}
+body.dusk-zone .bg-mosque{opacity:.95}
+body.dusk-zone .bg-lib{opacity:0}
+body.dusk-zone .bg-globe{opacity:0!important}
+body.dusk-zone .bg-grid{opacity:.20!important}
+body.dusk-zone .bg-glow{opacity:.42}
+body.dusk-zone .faq details{
+ background:rgba(10,11,14,.72);
+ border-color:rgba(231,195,123,.22);
+ backdrop-filter:blur(9px) saturate(120%);
+}
+body.dusk-zone .faq details[open]{
+ background:rgba(14,13,12,.82);
+ border-color:rgba(231,195,123,.42);
+}
+body.dusk-zone .ct-card{
+ background:linear-gradient(180deg,rgba(10,11,14,.80),rgba(10,11,14,.66))!important;
+ border-color:rgba(231,195,123,.20)!important;
+ backdrop-filter:blur(9px) saturate(120%);
+}
+body.dusk-zone footer{
+ background:linear-gradient(180deg,rgba(8,9,11,0) 0%,rgba(8,9,11,.55) 18%,rgba(8,9,11,.86) 60%,rgba(8,9,11,.94) 100%)!important;
+}
+/* Telefon: guna potret Sultan Ahmet (fotografer sama) supaya siluet kelihatan di atas kad. */
+@media (max-width:640px){
+ .bg-mosque{
+  background-image:url('img/masjid-samar-mobile.webp');
+  background-size:auto 130%;
+  background-position:56% 100%;
+  filter:contrast(1.06) saturate(.95) brightness(1.02);
+ }
+ .bg-mosque::after{background:
+  linear-gradient(180deg, rgba(8,9,11,.36) 0%, rgba(8,9,11,.06) 20%, rgba(8,9,11,.20) 48%, rgba(8,9,11,.92) 100%),
+  radial-gradient(80% 50% at 60% 18%, rgba(231,195,123,.10), transparent 62%)}
+}
+@media (prefers-reduced-motion: reduce){.bg-mosque{transition:none!important}}
+
+
+/* ---- Muka depan kitab inline (v7) ---- */
+.book svg.cover{
+ display:block;width:74%;height:auto;margin:0 auto 16px;border-radius:8px;overflow:hidden;
+ aspect-ratio:3/4.2;
+ box-shadow:0 14px 30px -14px rgba(0,0,0,.95), 0 0 0 1px rgba(231,195,123,.18);
+ transition:transform .4s var(--ease), box-shadow .4s, filter .4s;
+}
+.book:hover svg.cover{
+ transform:translateY(-3px);filter:brightness(1.03);
+ box-shadow:0 20px 38px -16px rgba(0,0,0,.95), 0 0 0 1px rgba(231,195,123,.30);
+}
+.book svg.cover .ar-t,.book svg.cover .lt-t{filter:drop-shadow(0 2px 5px rgba(0,0,0,.5))}
+.book svg.cover .shine{opacity:0}
+@keyframes cover-shine{
+ 0%{opacity:0;transform:translateX(-420px)}
+ 18%{opacity:.15}
+ 65%{opacity:.15}
+ 100%{opacity:0;transform:translateX(780px)}
+}
+.book:hover svg.cover .shine{animation:cover-shine 1.15s ease-out}
+@media (prefers-reduced-motion: reduce){
+ .book:hover svg.cover{transform:none;filter:none}
+ .book:hover svg.cover .shine{animation:none;opacity:0!important}
+}
+
 </style>
 <meta name="theme-color" content="#3EC9B0">
 <script type="application/ld+json">
@@ -630,6 +807,51 @@ footer{border-top:1px solid var(--line);padding:var(--s-6) 0 var(--s-4);margin-t
   }
 }
 </script>
+<script>if(location.search.includes('static')){document.write('<style>.hero .badge,.hero h1,.hero .lead,.hero .cta,.hero .stats{animation:none!important;opacity:1!important;transform:none!important}.bg-glow,.bg-grid,.bg-globe{animation:none!important}.rv{opacity:1!important;transform:none!important}.hero .win{transform:none!important}</style>')}</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const kitab = document.getElementById('kitab');
+  if (!kitab) return;
+  // Zon berakhir selepas #muat-turun — iaitu apabila #soalan (Soalan Lazim) bermula.
+  const end = document.getElementById('soalan');
+  let queued = false;
+
+  const update = () => {
+    queued = false;
+    const vh = window.innerHeight || 800;
+    const k = kitab.getBoundingClientRect();
+    const e = end ? end.getBoundingClientRect() : null;
+    const on = k.top < vh * 0.45 && (!e || e.top > vh * 0.45);
+    document.body.classList.toggle('kitab-zone', on);
+    // Zon senja: bermula apabila #soalan hampir tiba, kekal hingga footer.
+    document.body.classList.toggle('dusk-zone', !!e && e.top < vh * 0.45);
+  };
+  const request = () => {
+    if (!queued) { queued = true; requestAnimationFrame(update); }
+  };
+  addEventListener('scroll', request, { passive: true });
+  addEventListener('resize', request, { passive: true });
+  update();
+
+  if (location.search.includes('state=soalan') && end) {
+    document.documentElement.style.scrollBehavior = 'auto';
+    requestAnimationFrame(() => {
+      const y = end.getBoundingClientRect().top + window.scrollY - (window.innerHeight * 0.10);
+      window.scrollTo(0, Math.max(0, y));
+      update();
+    });
+  }
+
+  if (location.search.includes('state=kitab')) {
+    document.body.classList.add('kitab-zone');
+    document.documentElement.style.scrollBehavior = 'auto';
+    requestAnimationFrame(() => {
+      window.scrollTo(0, kitab.getBoundingClientRect().top + window.scrollY);
+    });
+  }
+});
+</script>
 </head>
 
 <body>
@@ -638,6 +860,8 @@ footer{border-top:1px solid var(--line);padding:var(--s-6) 0 var(--s-4);margin-t
 <div class="bg bg-grid"></div>
 <div class="bg bg-glow"></div>
 <div class="bg bg-noise"></div>
+<div class="bg bg-lib"></div>
+<div class="bg bg-mosque"></div>
 <div class="progress" id="bar"></div>
 
 <!-- ============ NAV ============ -->
@@ -861,15 +1085,906 @@ footer{border-top:1px solid var(--line);padding:var(--s-6) 0 var(--s-4);margin-t
       <p data-i18n="p4">Seluruh himpunan Kutub al-Tis'ah — daripada Sahih al-Bukhari hingga Muwatta' Malik, boleh dijelajah ikut bab.</p>
     </div>
     <div class="rak">
-      <article class="book rv"><img src="img/bukh-flat.png" alt="Sahih Bukhari"><h4>Sahih Bukhari</h4><div class="ar">صحيح البخاري</div><p>Imam al-Bukhari</p><span class="n num">7,008</span></article>
-      <article class="book rv"><img src="img/muslim-flat.png" alt="Sahih Muslim"><h4>Sahih Muslim</h4><div class="ar">صحيح مسلم</div><p>Imam Muslim</p><span class="n num">5,362</span></article>
-      <article class="book rv"><img src="img/abudaud-ro.png" alt="Sunan Abu Daud"><h4>Sunan Abu Daud</h4><div class="ar">سنن أبي داود</div><p>Imam Abu Daud</p><span class="n num">4,590</span></article>
-      <article class="book rv"><img src="img/tirmizi-ro.png" alt="Jami' at-Tirmidzi"><h4>Jami' at-Tirmidzi</h4><div class="ar">جامع الترمذي</div><p>Imam at-Tirmidzi</p><span class="n num">3,891</span></article>
-      <article class="book rv"><img src="img/nasai-ro.png" alt="Sunan an-Nasa'i"><h4>Sunan an-Nasa'i</h4><div class="ar">سنن النسائي</div><p>Imam an-Nasa'i</p><span class="n num">5,662</span></article>
-      <article class="book rv"><img src="img/iibn-majah-ro.png" alt="Sunan Ibn Majah"><h4>Sunan Ibn Majah</h4><div class="ar">سنن ابن ماجه</div><p>Imam Ibn Majah</p><span class="n num">4,332</span></article>
-      <article class="book rv"><img src="img/ahmad-ro.png" alt="Musnad Ahmad"><h4>Musnad Ahmad</h4><div class="ar">مسند أحمد</div><p>Imam Ahmad</p><span class="n num">26,363</span></article>
-      <article class="book rv"><img src="img/darimi-ro.png" alt="Sunan ad-Darimi"><h4>Sunan ad-Darimi</h4><div class="ar">سنن الدارمي</div><p>Imam ad-Darimi</p><span class="n num">3,367</span></article>
-      <article class="book rv"><img src="img/malik-ro.png" alt="Muwatta' Malik"><h4>Muwatta' Malik</h4><div class="ar">موطأ مالك</div><p>Imam Malik</p><span class="n num">1,594</span></article>
+      <article class="book rv"><svg class="cover" viewBox="0 0 600 840" width="600" height="840" role="img" aria-label="Sahih Bukhari">
+  <defs>
+    <linearGradient id="bg-bukhari" x1="0" y1="0" x2="0.25" y2="1">
+      <stop offset="0" stop-color="#76b74a"/><stop offset="0.55" stop-color="#5F8F3F"/><stop offset="1" stop-color="#223217"/>
+    </linearGradient>
+    <linearGradient id="gold-bukhari" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6E2B6"/><stop offset="0.42" stop-color="#DFBB74"/><stop offset="0.78" stop-color="#C1964B"/><stop offset="1" stop-color="#9C7130"/>
+    </linearGradient>
+    <linearGradient id="spine-bukhari" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0f170a"/><stop offset="1" stop-color="#5F8F3F" stop-opacity="0.15"/>
+    </linearGradient>
+    <linearGradient id="hl-bukhari" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.14"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sh-bukhari" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#06101A" stop-opacity="0"/><stop offset="1" stop-color="#06101A" stop-opacity="0.26"/>
+    </linearGradient>
+    <radialGradient id="focus-bukhari" cx="50%" cy="43%" r="66%">
+      <stop offset="0" stop-color="#08121A" stop-opacity="0.42"/><stop offset="0.66" stop-color="#08121A" stop-opacity="0.12"/><stop offset="1" stop-color="#08121A" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="girih-bukhari" width="120" height="120" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="#F7EDDA" stroke-width="1">
+        <path d="M60 6 L114 60 L60 114 L6 60 Z"/><path d="M60 24 L96 60 L60 96 L24 60 Z"/>
+        <path d="M6 60 H114 M60 6 V114"/><circle cx="60" cy="60" r="27"/>
+      </g>
+    </pattern>
+    <clipPath id="clip-bukhari"><rect width="600" height="840" rx="10"/></clipPath>
+  </defs>
+
+  <rect width="600" height="840" fill="url(#bg-bukhari)"/>
+  <rect width="600" height="840" fill="url(#girih-bukhari)" opacity="0.12"/>
+  <rect width="600" height="840" fill="url(#focus-bukhari)"/>
+  <rect width="600" height="300" fill="url(#hl-bukhari)"/>
+  <rect y="590" width="600" height="250" fill="url(#sh-bukhari)"/>
+
+  <rect x="0" y="0" width="30" height="840" fill="url(#spine-bukhari)"/>
+  <path d="M26 0 V840" stroke="#06101A" stroke-width="3" opacity="0.38"/>
+  <path d="M31 0 V840" stroke="#F6E2B6" stroke-width="1.6" opacity="0.22"/>
+  <path d="M14 0 V840" stroke="#06101A" stroke-width="1" opacity="0.30"/>
+
+  <rect x="18" y="18" width="564" height="804" rx="12" fill="none" stroke="url(#gold-bukhari)" stroke-width="3.2"/>
+  <rect x="31" y="31" width="538" height="778" rx="8" fill="none" stroke="url(#gold-bukhari)" stroke-width="1.2" opacity="0.7"/>
+
+  <g transform="translate(46 46) scale(1 1)" fill="none" stroke="url(#gold-bukhari)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-bukhari)" stroke="none"/>
+  </g> <g transform="translate(554 46) scale(-1 1)" fill="none" stroke="url(#gold-bukhari)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-bukhari)" stroke="none"/>
+  </g> <g transform="translate(46 794) scale(1 -1)" fill="none" stroke="url(#gold-bukhari)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-bukhari)" stroke="none"/>
+  </g> <g transform="translate(554 794) scale(-1 -1)" fill="none" stroke="url(#gold-bukhari)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-bukhari)" stroke="none"/>
+  </g>
+
+  <g transform="translate(300 108)" fill="none" stroke="url(#gold-bukhari)" stroke-width="1.5">
+    <line x1="-100" y1="0" x2="-38" y2="0"/><line x1="38" y1="0" x2="100" y2="0"/>
+    <path d="M0 -22 L13 -9 13 9 0 22 -13 9 -13 -9 Z"/>
+    <path d="M0 -13 L8 -5 8 5 0 13 -8 5 -8 -5 Z" fill="url(#gold-bukhari)" stroke="none"/>
+    <circle cx="-110" cy="0" r="2.8" fill="url(#gold-bukhari)" stroke="none"/>
+    <circle cx="110" cy="0" r="2.8" fill="url(#gold-bukhari)" stroke="none"/>
+  </g>
+
+  <text class="ar-t" x="300" y="392" text-anchor="middle" direction="rtl" unicode-bidi="isolate"
+        font-family="Amiri, 'Traditional Arabic', 'Segoe UI', 'Times New Roman', serif"
+        font-size="92" font-weight="700" fill="#FFF8EA">صحيح البخاري</text>
+
+  <text class="lt-t" x="300" y="462" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif"
+        font-size="46" font-weight="700" letter-spacing="0.6" fill="#FFF8EA">Sahih Bukhari</text>
+
+  <g stroke="url(#gold-bukhari)" stroke-width="1.3">
+    <line x1="206" y1="500" x2="394" y2="500" opacity="0.92"/>
+    <path d="M300 492 l8 8 -8 8 -8 -8 z" fill="url(#gold-bukhari)" stroke="none"/>
+  </g>
+
+  <g transform="translate(300 572)" fill="none" stroke="url(#gold-bukhari)" stroke-width="1.2" opacity="0.8">
+    <line x1="0" y1="-44" x2="0" y2="44"/>
+    <path d="M0 -9 L9 0 0 9 -9 0 Z" fill="url(#gold-bukhari)" stroke="none"/>
+    <circle cx="0" cy="-52" r="2.5" fill="url(#gold-bukhari)" stroke="none"/>
+    <circle cx="0" cy="52" r="2.5" fill="url(#gold-bukhari)" stroke="none"/>
+  </g>
+
+  <g transform="translate(300 696)">
+    <path d="M0 -42 L38 -25 V14 C38 33 18 46 0 54 C-18 46 -38 33 -38 14 V-25 Z" fill="url(#gold-bukhari)" stroke="#7A5621" stroke-width="1.4"/>
+    <path d="M0 -34 L30 -20 V12 C30 27 14 38 0 45 C-14 38 -30 27 -30 12 V-20 Z" fill="none" stroke="#7A5621" stroke-width="0.9" opacity="0.6"/>
+    <text x="0" y="18" text-anchor="middle" font-family="Georgia, serif" font-size="28" font-weight="700" fill="#1A2733">1/9</text>
+  </g>
+
+  <g transform="translate(300 790)" fill="none" stroke="url(#gold-bukhari)" stroke-width="1.4">
+    <circle r="13"/><circle r="6" opacity="0.7"/>
+    <path d="M0 -20 L4 -6 18 0 4 6 0 20 -4 6 -18 0 -4 -6 Z" fill="url(#gold-bukhari)" stroke="none" opacity="0.9"/>
+  </g>
+
+  <g transform="rotate(14 300 420)" clip-path="url(#clip-bukhari)">
+    <rect class="shine" x="-280" y="-80" width="160" height="1000" fill="#FFFFFF" opacity="0"/>
+  </g>
+  <text class="ph-seal" x="300" y="822" text-anchor="middle" font-family="Georgia, serif" font-size="0" fill="none">Sahih Bukhari</text>
+</svg><h4>Sahih Bukhari</h4><div class="ar">صحيح البخاري</div><p>Imam al-Bukhari</p><span class="n num">7,008</span></article>
+      <article class="book rv"><svg class="cover" viewBox="0 0 600 840" width="600" height="840" role="img" aria-label="Sahih Muslim">
+  <defs>
+    <linearGradient id="bg-muslim" x1="0" y1="0" x2="0.25" y2="1">
+      <stop offset="0" stop-color="#b74554"/><stop offset="0.55" stop-color="#8E3B46"/><stop offset="1" stop-color="#301518"/>
+    </linearGradient>
+    <linearGradient id="gold-muslim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6E2B6"/><stop offset="0.42" stop-color="#DFBB74"/><stop offset="0.78" stop-color="#C1964B"/><stop offset="1" stop-color="#9C7130"/>
+    </linearGradient>
+    <linearGradient id="spine-muslim" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#13080a"/><stop offset="1" stop-color="#8E3B46" stop-opacity="0.15"/>
+    </linearGradient>
+    <linearGradient id="hl-muslim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.14"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sh-muslim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#06101A" stop-opacity="0"/><stop offset="1" stop-color="#06101A" stop-opacity="0.26"/>
+    </linearGradient>
+    <radialGradient id="focus-muslim" cx="50%" cy="43%" r="66%">
+      <stop offset="0" stop-color="#08121A" stop-opacity="0.42"/><stop offset="0.66" stop-color="#08121A" stop-opacity="0.12"/><stop offset="1" stop-color="#08121A" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="girih-muslim" width="120" height="120" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="#F7EDDA" stroke-width="1">
+        <path d="M60 6 L114 60 L60 114 L6 60 Z"/><path d="M60 24 L96 60 L60 96 L24 60 Z"/>
+        <path d="M6 60 H114 M60 6 V114"/><circle cx="60" cy="60" r="27"/>
+      </g>
+    </pattern>
+    <clipPath id="clip-muslim"><rect width="600" height="840" rx="10"/></clipPath>
+  </defs>
+
+  <rect width="600" height="840" fill="url(#bg-muslim)"/>
+  <rect width="600" height="840" fill="url(#girih-muslim)" opacity="0.12"/>
+  <rect width="600" height="840" fill="url(#focus-muslim)"/>
+  <rect width="600" height="300" fill="url(#hl-muslim)"/>
+  <rect y="590" width="600" height="250" fill="url(#sh-muslim)"/>
+
+  <rect x="0" y="0" width="30" height="840" fill="url(#spine-muslim)"/>
+  <path d="M26 0 V840" stroke="#06101A" stroke-width="3" opacity="0.38"/>
+  <path d="M31 0 V840" stroke="#F6E2B6" stroke-width="1.6" opacity="0.22"/>
+  <path d="M14 0 V840" stroke="#06101A" stroke-width="1" opacity="0.30"/>
+
+  <rect x="18" y="18" width="564" height="804" rx="12" fill="none" stroke="url(#gold-muslim)" stroke-width="3.2"/>
+  <rect x="31" y="31" width="538" height="778" rx="8" fill="none" stroke="url(#gold-muslim)" stroke-width="1.2" opacity="0.7"/>
+
+  <g transform="translate(46 46) scale(1 1)" fill="none" stroke="url(#gold-muslim)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-muslim)" stroke="none"/>
+  </g> <g transform="translate(554 46) scale(-1 1)" fill="none" stroke="url(#gold-muslim)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-muslim)" stroke="none"/>
+  </g> <g transform="translate(46 794) scale(1 -1)" fill="none" stroke="url(#gold-muslim)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-muslim)" stroke="none"/>
+  </g> <g transform="translate(554 794) scale(-1 -1)" fill="none" stroke="url(#gold-muslim)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-muslim)" stroke="none"/>
+  </g>
+
+  <g transform="translate(300 108)" fill="none" stroke="url(#gold-muslim)" stroke-width="1.5">
+    <line x1="-100" y1="0" x2="-38" y2="0"/><line x1="38" y1="0" x2="100" y2="0"/>
+    <path d="M0 -22 L13 -9 13 9 0 22 -13 9 -13 -9 Z"/>
+    <path d="M0 -13 L8 -5 8 5 0 13 -8 5 -8 -5 Z" fill="url(#gold-muslim)" stroke="none"/>
+    <circle cx="-110" cy="0" r="2.8" fill="url(#gold-muslim)" stroke="none"/>
+    <circle cx="110" cy="0" r="2.8" fill="url(#gold-muslim)" stroke="none"/>
+  </g>
+
+  <text class="ar-t" x="300" y="392" text-anchor="middle" direction="rtl" unicode-bidi="isolate"
+        font-family="Amiri, 'Traditional Arabic', 'Segoe UI', 'Times New Roman', serif"
+        font-size="92" font-weight="700" fill="#FFF8EA">صحيح مسلم</text>
+
+  <text class="lt-t" x="300" y="462" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif"
+        font-size="46" font-weight="700" letter-spacing="0.6" fill="#FFF8EA">Sahih Muslim</text>
+
+  <g stroke="url(#gold-muslim)" stroke-width="1.3">
+    <line x1="206" y1="500" x2="394" y2="500" opacity="0.92"/>
+    <path d="M300 492 l8 8 -8 8 -8 -8 z" fill="url(#gold-muslim)" stroke="none"/>
+  </g>
+
+  <g transform="translate(300 572)" fill="none" stroke="url(#gold-muslim)" stroke-width="1.2" opacity="0.8">
+    <line x1="0" y1="-44" x2="0" y2="44"/>
+    <path d="M0 -9 L9 0 0 9 -9 0 Z" fill="url(#gold-muslim)" stroke="none"/>
+    <circle cx="0" cy="-52" r="2.5" fill="url(#gold-muslim)" stroke="none"/>
+    <circle cx="0" cy="52" r="2.5" fill="url(#gold-muslim)" stroke="none"/>
+  </g>
+
+  <g transform="translate(300 696)">
+    <path d="M0 -42 L38 -25 V14 C38 33 18 46 0 54 C-18 46 -38 33 -38 14 V-25 Z" fill="url(#gold-muslim)" stroke="#7A5621" stroke-width="1.4"/>
+    <path d="M0 -34 L30 -20 V12 C30 27 14 38 0 45 C-14 38 -30 27 -30 12 V-20 Z" fill="none" stroke="#7A5621" stroke-width="0.9" opacity="0.6"/>
+    <text x="0" y="18" text-anchor="middle" font-family="Georgia, serif" font-size="28" font-weight="700" fill="#1A2733">2/9</text>
+  </g>
+
+  <g transform="translate(300 790)" fill="none" stroke="url(#gold-muslim)" stroke-width="1.4">
+    <circle r="13"/><circle r="6" opacity="0.7"/>
+    <path d="M0 -20 L4 -6 18 0 4 6 0 20 -4 6 -18 0 -4 -6 Z" fill="url(#gold-muslim)" stroke="none" opacity="0.9"/>
+  </g>
+
+  <g transform="rotate(14 300 420)" clip-path="url(#clip-muslim)">
+    <rect class="shine" x="-280" y="-80" width="160" height="1000" fill="#FFFFFF" opacity="0"/>
+  </g>
+  <text class="ph-seal" x="300" y="822" text-anchor="middle" font-family="Georgia, serif" font-size="0" fill="none">Sahih Muslim</text>
+</svg><h4>Sahih Muslim</h4><div class="ar">صحيح مسلم</div><p>Imam Muslim</p><span class="n num">5,362</span></article>
+      <article class="book rv"><svg class="cover" viewBox="0 0 600 840" width="600" height="840" role="img" aria-label="Sunan Abu Daud">
+  <defs>
+    <linearGradient id="bg-abudaud" x1="0" y1="0" x2="0.25" y2="1">
+      <stop offset="0" stop-color="#e28725"/><stop offset="0.55" stop-color="#B76D1D"/><stop offset="1" stop-color="#44290c"/>
+    </linearGradient>
+    <linearGradient id="gold-abudaud" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6E2B6"/><stop offset="0.42" stop-color="#DFBB74"/><stop offset="0.78" stop-color="#C1964B"/><stop offset="1" stop-color="#9C7130"/>
+    </linearGradient>
+    <linearGradient id="spine-abudaud" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#211405"/><stop offset="1" stop-color="#B76D1D" stop-opacity="0.15"/>
+    </linearGradient>
+    <linearGradient id="hl-abudaud" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.14"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sh-abudaud" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#06101A" stop-opacity="0"/><stop offset="1" stop-color="#06101A" stop-opacity="0.26"/>
+    </linearGradient>
+    <radialGradient id="focus-abudaud" cx="50%" cy="43%" r="66%">
+      <stop offset="0" stop-color="#08121A" stop-opacity="0.42"/><stop offset="0.66" stop-color="#08121A" stop-opacity="0.12"/><stop offset="1" stop-color="#08121A" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="girih-abudaud" width="120" height="120" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="#F7EDDA" stroke-width="1">
+        <path d="M60 6 L114 60 L60 114 L6 60 Z"/><path d="M60 24 L96 60 L60 96 L24 60 Z"/>
+        <path d="M6 60 H114 M60 6 V114"/><circle cx="60" cy="60" r="27"/>
+      </g>
+    </pattern>
+    <clipPath id="clip-abudaud"><rect width="600" height="840" rx="10"/></clipPath>
+  </defs>
+
+  <rect width="600" height="840" fill="url(#bg-abudaud)"/>
+  <rect width="600" height="840" fill="url(#girih-abudaud)" opacity="0.12"/>
+  <rect width="600" height="840" fill="url(#focus-abudaud)"/>
+  <rect width="600" height="300" fill="url(#hl-abudaud)"/>
+  <rect y="590" width="600" height="250" fill="url(#sh-abudaud)"/>
+
+  <rect x="0" y="0" width="30" height="840" fill="url(#spine-abudaud)"/>
+  <path d="M26 0 V840" stroke="#06101A" stroke-width="3" opacity="0.38"/>
+  <path d="M31 0 V840" stroke="#F6E2B6" stroke-width="1.6" opacity="0.22"/>
+  <path d="M14 0 V840" stroke="#06101A" stroke-width="1" opacity="0.30"/>
+
+  <rect x="18" y="18" width="564" height="804" rx="12" fill="none" stroke="url(#gold-abudaud)" stroke-width="3.2"/>
+  <rect x="31" y="31" width="538" height="778" rx="8" fill="none" stroke="url(#gold-abudaud)" stroke-width="1.2" opacity="0.7"/>
+
+  <g transform="translate(46 46) scale(1 1)" fill="none" stroke="url(#gold-abudaud)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-abudaud)" stroke="none"/>
+  </g> <g transform="translate(554 46) scale(-1 1)" fill="none" stroke="url(#gold-abudaud)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-abudaud)" stroke="none"/>
+  </g> <g transform="translate(46 794) scale(1 -1)" fill="none" stroke="url(#gold-abudaud)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-abudaud)" stroke="none"/>
+  </g> <g transform="translate(554 794) scale(-1 -1)" fill="none" stroke="url(#gold-abudaud)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-abudaud)" stroke="none"/>
+  </g>
+
+  <g transform="translate(300 108)" fill="none" stroke="url(#gold-abudaud)" stroke-width="1.5">
+    <line x1="-100" y1="0" x2="-38" y2="0"/><line x1="38" y1="0" x2="100" y2="0"/>
+    <path d="M0 -22 L13 -9 13 9 0 22 -13 9 -13 -9 Z"/>
+    <path d="M0 -13 L8 -5 8 5 0 13 -8 5 -8 -5 Z" fill="url(#gold-abudaud)" stroke="none"/>
+    <circle cx="-110" cy="0" r="2.8" fill="url(#gold-abudaud)" stroke="none"/>
+    <circle cx="110" cy="0" r="2.8" fill="url(#gold-abudaud)" stroke="none"/>
+  </g>
+
+  <text class="ar-t" x="300" y="392" text-anchor="middle" direction="rtl" unicode-bidi="isolate"
+        font-family="Amiri, 'Traditional Arabic', 'Segoe UI', 'Times New Roman', serif"
+        font-size="92" font-weight="700" fill="#FFF8EA">سنن أبي داود</text>
+
+  <text class="lt-t" x="300" y="462" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif"
+        font-size="46" font-weight="700" letter-spacing="0.6" fill="#FFF8EA">Sunan Abu Daud</text>
+
+  <g stroke="url(#gold-abudaud)" stroke-width="1.3">
+    <line x1="206" y1="500" x2="394" y2="500" opacity="0.92"/>
+    <path d="M300 492 l8 8 -8 8 -8 -8 z" fill="url(#gold-abudaud)" stroke="none"/>
+  </g>
+
+  <g transform="translate(300 572)" fill="none" stroke="url(#gold-abudaud)" stroke-width="1.2" opacity="0.8">
+    <line x1="0" y1="-44" x2="0" y2="44"/>
+    <path d="M0 -9 L9 0 0 9 -9 0 Z" fill="url(#gold-abudaud)" stroke="none"/>
+    <circle cx="0" cy="-52" r="2.5" fill="url(#gold-abudaud)" stroke="none"/>
+    <circle cx="0" cy="52" r="2.5" fill="url(#gold-abudaud)" stroke="none"/>
+  </g>
+
+  <g transform="translate(300 696)">
+    <path d="M0 -42 L38 -25 V14 C38 33 18 46 0 54 C-18 46 -38 33 -38 14 V-25 Z" fill="url(#gold-abudaud)" stroke="#7A5621" stroke-width="1.4"/>
+    <path d="M0 -34 L30 -20 V12 C30 27 14 38 0 45 C-14 38 -30 27 -30 12 V-20 Z" fill="none" stroke="#7A5621" stroke-width="0.9" opacity="0.6"/>
+    <text x="0" y="18" text-anchor="middle" font-family="Georgia, serif" font-size="28" font-weight="700" fill="#1A2733">3/9</text>
+  </g>
+
+  <g transform="translate(300 790)" fill="none" stroke="url(#gold-abudaud)" stroke-width="1.4">
+    <circle r="13"/><circle r="6" opacity="0.7"/>
+    <path d="M0 -20 L4 -6 18 0 4 6 0 20 -4 6 -18 0 -4 -6 Z" fill="url(#gold-abudaud)" stroke="none" opacity="0.9"/>
+  </g>
+
+  <g transform="rotate(14 300 420)" clip-path="url(#clip-abudaud)">
+    <rect class="shine" x="-280" y="-80" width="160" height="1000" fill="#FFFFFF" opacity="0"/>
+  </g>
+  <text class="ph-seal" x="300" y="822" text-anchor="middle" font-family="Georgia, serif" font-size="0" fill="none">Sunan Abu Daud</text>
+</svg><h4>Sunan Abu Daud</h4><div class="ar">سنن أبي داود</div><p>Imam Abu Daud</p><span class="n num">4,590</span></article>
+      <article class="book rv"><svg class="cover" viewBox="0 0 600 840" width="600" height="840" role="img" aria-label="Jami’ at-Tirmidzi">
+  <defs>
+    <linearGradient id="bg-tirmizi" x1="0" y1="0" x2="0.25" y2="1">
+      <stop offset="0" stop-color="#31a786"/><stop offset="0.55" stop-color="#297C65"/><stop offset="1" stop-color="#081814"/>
+    </linearGradient>
+    <linearGradient id="gold-tirmizi" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6E2B6"/><stop offset="0.42" stop-color="#DFBB74"/><stop offset="0.78" stop-color="#C1964B"/><stop offset="1" stop-color="#9C7130"/>
+    </linearGradient>
+    <linearGradient id="spine-tirmizi" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#000000"/><stop offset="1" stop-color="#297C65" stop-opacity="0.15"/>
+    </linearGradient>
+    <linearGradient id="hl-tirmizi" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.14"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sh-tirmizi" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#06101A" stop-opacity="0"/><stop offset="1" stop-color="#06101A" stop-opacity="0.26"/>
+    </linearGradient>
+    <radialGradient id="focus-tirmizi" cx="50%" cy="43%" r="66%">
+      <stop offset="0" stop-color="#08121A" stop-opacity="0.42"/><stop offset="0.66" stop-color="#08121A" stop-opacity="0.12"/><stop offset="1" stop-color="#08121A" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="girih-tirmizi" width="120" height="120" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="#F7EDDA" stroke-width="1">
+        <path d="M60 6 L114 60 L60 114 L6 60 Z"/><path d="M60 24 L96 60 L60 96 L24 60 Z"/>
+        <path d="M6 60 H114 M60 6 V114"/><circle cx="60" cy="60" r="27"/>
+      </g>
+    </pattern>
+    <clipPath id="clip-tirmizi"><rect width="600" height="840" rx="10"/></clipPath>
+  </defs>
+
+  <rect width="600" height="840" fill="url(#bg-tirmizi)"/>
+  <rect width="600" height="840" fill="url(#girih-tirmizi)" opacity="0.12"/>
+  <rect width="600" height="840" fill="url(#focus-tirmizi)"/>
+  <rect width="600" height="300" fill="url(#hl-tirmizi)"/>
+  <rect y="590" width="600" height="250" fill="url(#sh-tirmizi)"/>
+
+  <rect x="0" y="0" width="30" height="840" fill="url(#spine-tirmizi)"/>
+  <path d="M26 0 V840" stroke="#06101A" stroke-width="3" opacity="0.38"/>
+  <path d="M31 0 V840" stroke="#F6E2B6" stroke-width="1.6" opacity="0.22"/>
+  <path d="M14 0 V840" stroke="#06101A" stroke-width="1" opacity="0.30"/>
+
+  <rect x="18" y="18" width="564" height="804" rx="12" fill="none" stroke="url(#gold-tirmizi)" stroke-width="3.2"/>
+  <rect x="31" y="31" width="538" height="778" rx="8" fill="none" stroke="url(#gold-tirmizi)" stroke-width="1.2" opacity="0.7"/>
+
+  <g transform="translate(46 46) scale(1 1)" fill="none" stroke="url(#gold-tirmizi)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-tirmizi)" stroke="none"/>
+  </g> <g transform="translate(554 46) scale(-1 1)" fill="none" stroke="url(#gold-tirmizi)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-tirmizi)" stroke="none"/>
+  </g> <g transform="translate(46 794) scale(1 -1)" fill="none" stroke="url(#gold-tirmizi)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-tirmizi)" stroke="none"/>
+  </g> <g transform="translate(554 794) scale(-1 -1)" fill="none" stroke="url(#gold-tirmizi)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-tirmizi)" stroke="none"/>
+  </g>
+
+  <g transform="translate(300 108)" fill="none" stroke="url(#gold-tirmizi)" stroke-width="1.5">
+    <line x1="-100" y1="0" x2="-38" y2="0"/><line x1="38" y1="0" x2="100" y2="0"/>
+    <path d="M0 -22 L13 -9 13 9 0 22 -13 9 -13 -9 Z"/>
+    <path d="M0 -13 L8 -5 8 5 0 13 -8 5 -8 -5 Z" fill="url(#gold-tirmizi)" stroke="none"/>
+    <circle cx="-110" cy="0" r="2.8" fill="url(#gold-tirmizi)" stroke="none"/>
+    <circle cx="110" cy="0" r="2.8" fill="url(#gold-tirmizi)" stroke="none"/>
+  </g>
+
+  <text class="ar-t" x="300" y="392" text-anchor="middle" direction="rtl" unicode-bidi="isolate"
+        font-family="Amiri, 'Traditional Arabic', 'Segoe UI', 'Times New Roman', serif"
+        font-size="92" font-weight="700" fill="#FFF8EA">جامع الترمذي</text>
+
+  <text class="lt-t" x="300" y="462" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif"
+        font-size="46" font-weight="700" letter-spacing="0.6" fill="#FFF8EA">Jami’ at-Tirmidzi</text>
+
+  <g stroke="url(#gold-tirmizi)" stroke-width="1.3">
+    <line x1="206" y1="500" x2="394" y2="500" opacity="0.92"/>
+    <path d="M300 492 l8 8 -8 8 -8 -8 z" fill="url(#gold-tirmizi)" stroke="none"/>
+  </g>
+
+  <g transform="translate(300 572)" fill="none" stroke="url(#gold-tirmizi)" stroke-width="1.2" opacity="0.8">
+    <line x1="0" y1="-44" x2="0" y2="44"/>
+    <path d="M0 -9 L9 0 0 9 -9 0 Z" fill="url(#gold-tirmizi)" stroke="none"/>
+    <circle cx="0" cy="-52" r="2.5" fill="url(#gold-tirmizi)" stroke="none"/>
+    <circle cx="0" cy="52" r="2.5" fill="url(#gold-tirmizi)" stroke="none"/>
+  </g>
+
+  <g transform="translate(300 696)">
+    <path d="M0 -42 L38 -25 V14 C38 33 18 46 0 54 C-18 46 -38 33 -38 14 V-25 Z" fill="url(#gold-tirmizi)" stroke="#7A5621" stroke-width="1.4"/>
+    <path d="M0 -34 L30 -20 V12 C30 27 14 38 0 45 C-14 38 -30 27 -30 12 V-20 Z" fill="none" stroke="#7A5621" stroke-width="0.9" opacity="0.6"/>
+    <text x="0" y="18" text-anchor="middle" font-family="Georgia, serif" font-size="28" font-weight="700" fill="#1A2733">4/9</text>
+  </g>
+
+  <g transform="translate(300 790)" fill="none" stroke="url(#gold-tirmizi)" stroke-width="1.4">
+    <circle r="13"/><circle r="6" opacity="0.7"/>
+    <path d="M0 -20 L4 -6 18 0 4 6 0 20 -4 6 -18 0 -4 -6 Z" fill="url(#gold-tirmizi)" stroke="none" opacity="0.9"/>
+  </g>
+
+  <g transform="rotate(14 300 420)" clip-path="url(#clip-tirmizi)">
+    <rect class="shine" x="-280" y="-80" width="160" height="1000" fill="#FFFFFF" opacity="0"/>
+  </g>
+  <text class="ph-seal" x="300" y="822" text-anchor="middle" font-family="Georgia, serif" font-size="0" fill="none">Jami’ at-Tirmidzi</text>
+</svg><h4>Jami' at-Tirmidzi</h4><div class="ar">جامع الترمذي</div><p>Imam at-Tirmidzi</p><span class="n num">3,891</span></article>
+      <article class="book rv"><svg class="cover" viewBox="0 0 600 840" width="600" height="840" role="img" aria-label="Sunan an-Nasa’i">
+  <defs>
+    <linearGradient id="bg-nasai" x1="0" y1="0" x2="0.25" y2="1">
+      <stop offset="0" stop-color="#7059a3"/><stop offset="0.55" stop-color="#5B4B7E"/><stop offset="1" stop-color="#1f1a2a"/>
+    </linearGradient>
+    <linearGradient id="gold-nasai" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6E2B6"/><stop offset="0.42" stop-color="#DFBB74"/><stop offset="0.78" stop-color="#C1964B"/><stop offset="1" stop-color="#9C7130"/>
+    </linearGradient>
+    <linearGradient id="spine-nasai" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0c0a11"/><stop offset="1" stop-color="#5B4B7E" stop-opacity="0.15"/>
+    </linearGradient>
+    <linearGradient id="hl-nasai" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.14"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sh-nasai" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#06101A" stop-opacity="0"/><stop offset="1" stop-color="#06101A" stop-opacity="0.26"/>
+    </linearGradient>
+    <radialGradient id="focus-nasai" cx="50%" cy="43%" r="66%">
+      <stop offset="0" stop-color="#08121A" stop-opacity="0.42"/><stop offset="0.66" stop-color="#08121A" stop-opacity="0.12"/><stop offset="1" stop-color="#08121A" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="girih-nasai" width="120" height="120" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="#F7EDDA" stroke-width="1">
+        <path d="M60 6 L114 60 L60 114 L6 60 Z"/><path d="M60 24 L96 60 L60 96 L24 60 Z"/>
+        <path d="M6 60 H114 M60 6 V114"/><circle cx="60" cy="60" r="27"/>
+      </g>
+    </pattern>
+    <clipPath id="clip-nasai"><rect width="600" height="840" rx="10"/></clipPath>
+  </defs>
+
+  <rect width="600" height="840" fill="url(#bg-nasai)"/>
+  <rect width="600" height="840" fill="url(#girih-nasai)" opacity="0.12"/>
+  <rect width="600" height="840" fill="url(#focus-nasai)"/>
+  <rect width="600" height="300" fill="url(#hl-nasai)"/>
+  <rect y="590" width="600" height="250" fill="url(#sh-nasai)"/>
+
+  <rect x="0" y="0" width="30" height="840" fill="url(#spine-nasai)"/>
+  <path d="M26 0 V840" stroke="#06101A" stroke-width="3" opacity="0.38"/>
+  <path d="M31 0 V840" stroke="#F6E2B6" stroke-width="1.6" opacity="0.22"/>
+  <path d="M14 0 V840" stroke="#06101A" stroke-width="1" opacity="0.30"/>
+
+  <rect x="18" y="18" width="564" height="804" rx="12" fill="none" stroke="url(#gold-nasai)" stroke-width="3.2"/>
+  <rect x="31" y="31" width="538" height="778" rx="8" fill="none" stroke="url(#gold-nasai)" stroke-width="1.2" opacity="0.7"/>
+
+  <g transform="translate(46 46) scale(1 1)" fill="none" stroke="url(#gold-nasai)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-nasai)" stroke="none"/>
+  </g> <g transform="translate(554 46) scale(-1 1)" fill="none" stroke="url(#gold-nasai)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-nasai)" stroke="none"/>
+  </g> <g transform="translate(46 794) scale(1 -1)" fill="none" stroke="url(#gold-nasai)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-nasai)" stroke="none"/>
+  </g> <g transform="translate(554 794) scale(-1 -1)" fill="none" stroke="url(#gold-nasai)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-nasai)" stroke="none"/>
+  </g>
+
+  <g transform="translate(300 108)" fill="none" stroke="url(#gold-nasai)" stroke-width="1.5">
+    <line x1="-100" y1="0" x2="-38" y2="0"/><line x1="38" y1="0" x2="100" y2="0"/>
+    <path d="M0 -22 L13 -9 13 9 0 22 -13 9 -13 -9 Z"/>
+    <path d="M0 -13 L8 -5 8 5 0 13 -8 5 -8 -5 Z" fill="url(#gold-nasai)" stroke="none"/>
+    <circle cx="-110" cy="0" r="2.8" fill="url(#gold-nasai)" stroke="none"/>
+    <circle cx="110" cy="0" r="2.8" fill="url(#gold-nasai)" stroke="none"/>
+  </g>
+
+  <text class="ar-t" x="300" y="392" text-anchor="middle" direction="rtl" unicode-bidi="isolate"
+        font-family="Amiri, 'Traditional Arabic', 'Segoe UI', 'Times New Roman', serif"
+        font-size="92" font-weight="700" fill="#FFF8EA">سنن النسائي</text>
+
+  <text class="lt-t" x="300" y="462" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif"
+        font-size="46" font-weight="700" letter-spacing="0.6" fill="#FFF8EA">Sunan an-Nasa’i</text>
+
+  <g stroke="url(#gold-nasai)" stroke-width="1.3">
+    <line x1="206" y1="500" x2="394" y2="500" opacity="0.92"/>
+    <path d="M300 492 l8 8 -8 8 -8 -8 z" fill="url(#gold-nasai)" stroke="none"/>
+  </g>
+
+  <g transform="translate(300 572)" fill="none" stroke="url(#gold-nasai)" stroke-width="1.2" opacity="0.8">
+    <line x1="0" y1="-44" x2="0" y2="44"/>
+    <path d="M0 -9 L9 0 0 9 -9 0 Z" fill="url(#gold-nasai)" stroke="none"/>
+    <circle cx="0" cy="-52" r="2.5" fill="url(#gold-nasai)" stroke="none"/>
+    <circle cx="0" cy="52" r="2.5" fill="url(#gold-nasai)" stroke="none"/>
+  </g>
+
+  <g transform="translate(300 696)">
+    <path d="M0 -42 L38 -25 V14 C38 33 18 46 0 54 C-18 46 -38 33 -38 14 V-25 Z" fill="url(#gold-nasai)" stroke="#7A5621" stroke-width="1.4"/>
+    <path d="M0 -34 L30 -20 V12 C30 27 14 38 0 45 C-14 38 -30 27 -30 12 V-20 Z" fill="none" stroke="#7A5621" stroke-width="0.9" opacity="0.6"/>
+    <text x="0" y="18" text-anchor="middle" font-family="Georgia, serif" font-size="28" font-weight="700" fill="#1A2733">5/9</text>
+  </g>
+
+  <g transform="translate(300 790)" fill="none" stroke="url(#gold-nasai)" stroke-width="1.4">
+    <circle r="13"/><circle r="6" opacity="0.7"/>
+    <path d="M0 -20 L4 -6 18 0 4 6 0 20 -4 6 -18 0 -4 -6 Z" fill="url(#gold-nasai)" stroke="none" opacity="0.9"/>
+  </g>
+
+  <g transform="rotate(14 300 420)" clip-path="url(#clip-nasai)">
+    <rect class="shine" x="-280" y="-80" width="160" height="1000" fill="#FFFFFF" opacity="0"/>
+  </g>
+  <text class="ph-seal" x="300" y="822" text-anchor="middle" font-family="Georgia, serif" font-size="0" fill="none">Sunan an-Nasa’i</text>
+</svg><h4>Sunan an-Nasa'i</h4><div class="ar">سنن النسائي</div><p>Imam an-Nasa'i</p><span class="n num">5,662</span></article>
+      <article class="book rv"><svg class="cover" viewBox="0 0 600 840" width="600" height="840" role="img" aria-label="Sunan Ibn Majah">
+  <defs>
+    <linearGradient id="bg-ibnmajah" x1="0" y1="0" x2="0.25" y2="1">
+      <stop offset="0" stop-color="#be537f"/><stop offset="0.55" stop-color="#9D4167"/><stop offset="1" stop-color="#3e1b2a"/>
+    </linearGradient>
+    <linearGradient id="gold-ibnmajah" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6E2B6"/><stop offset="0.42" stop-color="#DFBB74"/><stop offset="0.78" stop-color="#C1964B"/><stop offset="1" stop-color="#9C7130"/>
+    </linearGradient>
+    <linearGradient id="spine-ibnmajah" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#220e17"/><stop offset="1" stop-color="#9D4167" stop-opacity="0.15"/>
+    </linearGradient>
+    <linearGradient id="hl-ibnmajah" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.14"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sh-ibnmajah" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#06101A" stop-opacity="0"/><stop offset="1" stop-color="#06101A" stop-opacity="0.26"/>
+    </linearGradient>
+    <radialGradient id="focus-ibnmajah" cx="50%" cy="43%" r="66%">
+      <stop offset="0" stop-color="#08121A" stop-opacity="0.42"/><stop offset="0.66" stop-color="#08121A" stop-opacity="0.12"/><stop offset="1" stop-color="#08121A" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="girih-ibnmajah" width="120" height="120" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="#F7EDDA" stroke-width="1">
+        <path d="M60 6 L114 60 L60 114 L6 60 Z"/><path d="M60 24 L96 60 L60 96 L24 60 Z"/>
+        <path d="M6 60 H114 M60 6 V114"/><circle cx="60" cy="60" r="27"/>
+      </g>
+    </pattern>
+    <clipPath id="clip-ibnmajah"><rect width="600" height="840" rx="10"/></clipPath>
+  </defs>
+
+  <rect width="600" height="840" fill="url(#bg-ibnmajah)"/>
+  <rect width="600" height="840" fill="url(#girih-ibnmajah)" opacity="0.12"/>
+  <rect width="600" height="840" fill="url(#focus-ibnmajah)"/>
+  <rect width="600" height="300" fill="url(#hl-ibnmajah)"/>
+  <rect y="590" width="600" height="250" fill="url(#sh-ibnmajah)"/>
+
+  <rect x="0" y="0" width="30" height="840" fill="url(#spine-ibnmajah)"/>
+  <path d="M26 0 V840" stroke="#06101A" stroke-width="3" opacity="0.38"/>
+  <path d="M31 0 V840" stroke="#F6E2B6" stroke-width="1.6" opacity="0.22"/>
+  <path d="M14 0 V840" stroke="#06101A" stroke-width="1" opacity="0.30"/>
+
+  <rect x="18" y="18" width="564" height="804" rx="12" fill="none" stroke="url(#gold-ibnmajah)" stroke-width="3.2"/>
+  <rect x="31" y="31" width="538" height="778" rx="8" fill="none" stroke="url(#gold-ibnmajah)" stroke-width="1.2" opacity="0.7"/>
+
+  <g transform="translate(46 46) scale(1 1)" fill="none" stroke="url(#gold-ibnmajah)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-ibnmajah)" stroke="none"/>
+  </g> <g transform="translate(554 46) scale(-1 1)" fill="none" stroke="url(#gold-ibnmajah)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-ibnmajah)" stroke="none"/>
+  </g> <g transform="translate(46 794) scale(1 -1)" fill="none" stroke="url(#gold-ibnmajah)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-ibnmajah)" stroke="none"/>
+  </g> <g transform="translate(554 794) scale(-1 -1)" fill="none" stroke="url(#gold-ibnmajah)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-ibnmajah)" stroke="none"/>
+  </g>
+
+  <g transform="translate(300 108)" fill="none" stroke="url(#gold-ibnmajah)" stroke-width="1.5">
+    <line x1="-100" y1="0" x2="-38" y2="0"/><line x1="38" y1="0" x2="100" y2="0"/>
+    <path d="M0 -22 L13 -9 13 9 0 22 -13 9 -13 -9 Z"/>
+    <path d="M0 -13 L8 -5 8 5 0 13 -8 5 -8 -5 Z" fill="url(#gold-ibnmajah)" stroke="none"/>
+    <circle cx="-110" cy="0" r="2.8" fill="url(#gold-ibnmajah)" stroke="none"/>
+    <circle cx="110" cy="0" r="2.8" fill="url(#gold-ibnmajah)" stroke="none"/>
+  </g>
+
+  <text class="ar-t" x="300" y="392" text-anchor="middle" direction="rtl" unicode-bidi="isolate"
+        font-family="Amiri, 'Traditional Arabic', 'Segoe UI', 'Times New Roman', serif"
+        font-size="92" font-weight="700" fill="#FFF8EA">سنن ابن ماجه</text>
+
+  <text class="lt-t" x="300" y="462" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif"
+        font-size="46" font-weight="700" letter-spacing="0.6" fill="#FFF8EA">Sunan Ibn Majah</text>
+
+  <g stroke="url(#gold-ibnmajah)" stroke-width="1.3">
+    <line x1="206" y1="500" x2="394" y2="500" opacity="0.92"/>
+    <path d="M300 492 l8 8 -8 8 -8 -8 z" fill="url(#gold-ibnmajah)" stroke="none"/>
+  </g>
+
+  <g transform="translate(300 572)" fill="none" stroke="url(#gold-ibnmajah)" stroke-width="1.2" opacity="0.8">
+    <line x1="0" y1="-44" x2="0" y2="44"/>
+    <path d="M0 -9 L9 0 0 9 -9 0 Z" fill="url(#gold-ibnmajah)" stroke="none"/>
+    <circle cx="0" cy="-52" r="2.5" fill="url(#gold-ibnmajah)" stroke="none"/>
+    <circle cx="0" cy="52" r="2.5" fill="url(#gold-ibnmajah)" stroke="none"/>
+  </g>
+
+  <g transform="translate(300 696)">
+    <path d="M0 -42 L38 -25 V14 C38 33 18 46 0 54 C-18 46 -38 33 -38 14 V-25 Z" fill="url(#gold-ibnmajah)" stroke="#7A5621" stroke-width="1.4"/>
+    <path d="M0 -34 L30 -20 V12 C30 27 14 38 0 45 C-14 38 -30 27 -30 12 V-20 Z" fill="none" stroke="#7A5621" stroke-width="0.9" opacity="0.6"/>
+    <text x="0" y="18" text-anchor="middle" font-family="Georgia, serif" font-size="28" font-weight="700" fill="#1A2733">6/9</text>
+  </g>
+
+  <g transform="translate(300 790)" fill="none" stroke="url(#gold-ibnmajah)" stroke-width="1.4">
+    <circle r="13"/><circle r="6" opacity="0.7"/>
+    <path d="M0 -20 L4 -6 18 0 4 6 0 20 -4 6 -18 0 -4 -6 Z" fill="url(#gold-ibnmajah)" stroke="none" opacity="0.9"/>
+  </g>
+
+  <g transform="rotate(14 300 420)" clip-path="url(#clip-ibnmajah)">
+    <rect class="shine" x="-280" y="-80" width="160" height="1000" fill="#FFFFFF" opacity="0"/>
+  </g>
+  <text class="ph-seal" x="300" y="822" text-anchor="middle" font-family="Georgia, serif" font-size="0" fill="none">Sunan Ibn Majah</text>
+</svg><h4>Sunan Ibn Majah</h4><div class="ar">سنن ابن ماجه</div><p>Imam Ibn Majah</p><span class="n num">4,332</span></article>
+      <article class="book rv"><svg class="cover" viewBox="0 0 600 840" width="600" height="840" role="img" aria-label="Musnad Ahmad">
+  <defs>
+    <linearGradient id="bg-ahmad" x1="0" y1="0" x2="0.25" y2="1">
+      <stop offset="0" stop-color="#139d8a"/><stop offset="0.55" stop-color="#106D60"/><stop offset="1" stop-color="#000000"/>
+    </linearGradient>
+    <linearGradient id="gold-ahmad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6E2B6"/><stop offset="0.42" stop-color="#DFBB74"/><stop offset="0.78" stop-color="#C1964B"/><stop offset="1" stop-color="#9C7130"/>
+    </linearGradient>
+    <linearGradient id="spine-ahmad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#000000"/><stop offset="1" stop-color="#106D60" stop-opacity="0.15"/>
+    </linearGradient>
+    <linearGradient id="hl-ahmad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.14"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sh-ahmad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#06101A" stop-opacity="0"/><stop offset="1" stop-color="#06101A" stop-opacity="0.26"/>
+    </linearGradient>
+    <radialGradient id="focus-ahmad" cx="50%" cy="43%" r="66%">
+      <stop offset="0" stop-color="#08121A" stop-opacity="0.42"/><stop offset="0.66" stop-color="#08121A" stop-opacity="0.12"/><stop offset="1" stop-color="#08121A" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="girih-ahmad" width="120" height="120" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="#F7EDDA" stroke-width="1">
+        <path d="M60 6 L114 60 L60 114 L6 60 Z"/><path d="M60 24 L96 60 L60 96 L24 60 Z"/>
+        <path d="M6 60 H114 M60 6 V114"/><circle cx="60" cy="60" r="27"/>
+      </g>
+    </pattern>
+    <clipPath id="clip-ahmad"><rect width="600" height="840" rx="10"/></clipPath>
+  </defs>
+
+  <rect width="600" height="840" fill="url(#bg-ahmad)"/>
+  <rect width="600" height="840" fill="url(#girih-ahmad)" opacity="0.12"/>
+  <rect width="600" height="840" fill="url(#focus-ahmad)"/>
+  <rect width="600" height="300" fill="url(#hl-ahmad)"/>
+  <rect y="590" width="600" height="250" fill="url(#sh-ahmad)"/>
+
+  <rect x="0" y="0" width="30" height="840" fill="url(#spine-ahmad)"/>
+  <path d="M26 0 V840" stroke="#06101A" stroke-width="3" opacity="0.38"/>
+  <path d="M31 0 V840" stroke="#F6E2B6" stroke-width="1.6" opacity="0.22"/>
+  <path d="M14 0 V840" stroke="#06101A" stroke-width="1" opacity="0.30"/>
+
+  <rect x="18" y="18" width="564" height="804" rx="12" fill="none" stroke="url(#gold-ahmad)" stroke-width="3.2"/>
+  <rect x="31" y="31" width="538" height="778" rx="8" fill="none" stroke="url(#gold-ahmad)" stroke-width="1.2" opacity="0.7"/>
+
+  <g transform="translate(46 46) scale(1 1)" fill="none" stroke="url(#gold-ahmad)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-ahmad)" stroke="none"/>
+  </g> <g transform="translate(554 46) scale(-1 1)" fill="none" stroke="url(#gold-ahmad)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-ahmad)" stroke="none"/>
+  </g> <g transform="translate(46 794) scale(1 -1)" fill="none" stroke="url(#gold-ahmad)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-ahmad)" stroke="none"/>
+  </g> <g transform="translate(554 794) scale(-1 -1)" fill="none" stroke="url(#gold-ahmad)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-ahmad)" stroke="none"/>
+  </g>
+
+  <g transform="translate(300 108)" fill="none" stroke="url(#gold-ahmad)" stroke-width="1.5">
+    <line x1="-100" y1="0" x2="-38" y2="0"/><line x1="38" y1="0" x2="100" y2="0"/>
+    <path d="M0 -22 L13 -9 13 9 0 22 -13 9 -13 -9 Z"/>
+    <path d="M0 -13 L8 -5 8 5 0 13 -8 5 -8 -5 Z" fill="url(#gold-ahmad)" stroke="none"/>
+    <circle cx="-110" cy="0" r="2.8" fill="url(#gold-ahmad)" stroke="none"/>
+    <circle cx="110" cy="0" r="2.8" fill="url(#gold-ahmad)" stroke="none"/>
+  </g>
+
+  <text class="ar-t" x="300" y="392" text-anchor="middle" direction="rtl" unicode-bidi="isolate"
+        font-family="Amiri, 'Traditional Arabic', 'Segoe UI', 'Times New Roman', serif"
+        font-size="92" font-weight="700" fill="#FFF8EA">مسند أحمد</text>
+
+  <text class="lt-t" x="300" y="462" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif"
+        font-size="46" font-weight="700" letter-spacing="0.6" fill="#FFF8EA">Musnad Ahmad</text>
+
+  <g stroke="url(#gold-ahmad)" stroke-width="1.3">
+    <line x1="206" y1="500" x2="394" y2="500" opacity="0.92"/>
+    <path d="M300 492 l8 8 -8 8 -8 -8 z" fill="url(#gold-ahmad)" stroke="none"/>
+  </g>
+
+  <g transform="translate(300 572)" fill="none" stroke="url(#gold-ahmad)" stroke-width="1.2" opacity="0.8">
+    <line x1="0" y1="-44" x2="0" y2="44"/>
+    <path d="M0 -9 L9 0 0 9 -9 0 Z" fill="url(#gold-ahmad)" stroke="none"/>
+    <circle cx="0" cy="-52" r="2.5" fill="url(#gold-ahmad)" stroke="none"/>
+    <circle cx="0" cy="52" r="2.5" fill="url(#gold-ahmad)" stroke="none"/>
+  </g>
+
+  <g transform="translate(300 696)">
+    <path d="M0 -42 L38 -25 V14 C38 33 18 46 0 54 C-18 46 -38 33 -38 14 V-25 Z" fill="url(#gold-ahmad)" stroke="#7A5621" stroke-width="1.4"/>
+    <path d="M0 -34 L30 -20 V12 C30 27 14 38 0 45 C-14 38 -30 27 -30 12 V-20 Z" fill="none" stroke="#7A5621" stroke-width="0.9" opacity="0.6"/>
+    <text x="0" y="18" text-anchor="middle" font-family="Georgia, serif" font-size="28" font-weight="700" fill="#1A2733">7/9</text>
+  </g>
+
+  <g transform="translate(300 790)" fill="none" stroke="url(#gold-ahmad)" stroke-width="1.4">
+    <circle r="13"/><circle r="6" opacity="0.7"/>
+    <path d="M0 -20 L4 -6 18 0 4 6 0 20 -4 6 -18 0 -4 -6 Z" fill="url(#gold-ahmad)" stroke="none" opacity="0.9"/>
+  </g>
+
+  <g transform="rotate(14 300 420)" clip-path="url(#clip-ahmad)">
+    <rect class="shine" x="-280" y="-80" width="160" height="1000" fill="#FFFFFF" opacity="0"/>
+  </g>
+  <text class="ph-seal" x="300" y="822" text-anchor="middle" font-family="Georgia, serif" font-size="0" fill="none">Musnad Ahmad</text>
+</svg><h4>Musnad Ahmad</h4><div class="ar">مسند أحمد</div><p>Imam Ahmad</p><span class="n num">26,363</span></article>
+      <article class="book rv"><svg class="cover" viewBox="0 0 600 840" width="600" height="840" role="img" aria-label="Sunan ad-Darimi">
+  <defs>
+    <linearGradient id="bg-darimi" x1="0" y1="0" x2="0.25" y2="1">
+      <stop offset="0" stop-color="#3b62a2"/><stop offset="0.55" stop-color="#314C79"/><stop offset="1" stop-color="#0b111a"/>
+    </linearGradient>
+    <linearGradient id="gold-darimi" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6E2B6"/><stop offset="0.42" stop-color="#DFBB74"/><stop offset="0.78" stop-color="#C1964B"/><stop offset="1" stop-color="#9C7130"/>
+    </linearGradient>
+    <linearGradient id="spine-darimi" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#000000"/><stop offset="1" stop-color="#314C79" stop-opacity="0.15"/>
+    </linearGradient>
+    <linearGradient id="hl-darimi" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.14"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sh-darimi" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#06101A" stop-opacity="0"/><stop offset="1" stop-color="#06101A" stop-opacity="0.26"/>
+    </linearGradient>
+    <radialGradient id="focus-darimi" cx="50%" cy="43%" r="66%">
+      <stop offset="0" stop-color="#08121A" stop-opacity="0.42"/><stop offset="0.66" stop-color="#08121A" stop-opacity="0.12"/><stop offset="1" stop-color="#08121A" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="girih-darimi" width="120" height="120" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="#F7EDDA" stroke-width="1">
+        <path d="M60 6 L114 60 L60 114 L6 60 Z"/><path d="M60 24 L96 60 L60 96 L24 60 Z"/>
+        <path d="M6 60 H114 M60 6 V114"/><circle cx="60" cy="60" r="27"/>
+      </g>
+    </pattern>
+    <clipPath id="clip-darimi"><rect width="600" height="840" rx="10"/></clipPath>
+  </defs>
+
+  <rect width="600" height="840" fill="url(#bg-darimi)"/>
+  <rect width="600" height="840" fill="url(#girih-darimi)" opacity="0.12"/>
+  <rect width="600" height="840" fill="url(#focus-darimi)"/>
+  <rect width="600" height="300" fill="url(#hl-darimi)"/>
+  <rect y="590" width="600" height="250" fill="url(#sh-darimi)"/>
+
+  <rect x="0" y="0" width="30" height="840" fill="url(#spine-darimi)"/>
+  <path d="M26 0 V840" stroke="#06101A" stroke-width="3" opacity="0.38"/>
+  <path d="M31 0 V840" stroke="#F6E2B6" stroke-width="1.6" opacity="0.22"/>
+  <path d="M14 0 V840" stroke="#06101A" stroke-width="1" opacity="0.30"/>
+
+  <rect x="18" y="18" width="564" height="804" rx="12" fill="none" stroke="url(#gold-darimi)" stroke-width="3.2"/>
+  <rect x="31" y="31" width="538" height="778" rx="8" fill="none" stroke="url(#gold-darimi)" stroke-width="1.2" opacity="0.7"/>
+
+  <g transform="translate(46 46) scale(1 1)" fill="none" stroke="url(#gold-darimi)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-darimi)" stroke="none"/>
+  </g> <g transform="translate(554 46) scale(-1 1)" fill="none" stroke="url(#gold-darimi)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-darimi)" stroke="none"/>
+  </g> <g transform="translate(46 794) scale(1 -1)" fill="none" stroke="url(#gold-darimi)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-darimi)" stroke="none"/>
+  </g> <g transform="translate(554 794) scale(-1 -1)" fill="none" stroke="url(#gold-darimi)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-darimi)" stroke="none"/>
+  </g>
+
+  <g transform="translate(300 108)" fill="none" stroke="url(#gold-darimi)" stroke-width="1.5">
+    <line x1="-100" y1="0" x2="-38" y2="0"/><line x1="38" y1="0" x2="100" y2="0"/>
+    <path d="M0 -22 L13 -9 13 9 0 22 -13 9 -13 -9 Z"/>
+    <path d="M0 -13 L8 -5 8 5 0 13 -8 5 -8 -5 Z" fill="url(#gold-darimi)" stroke="none"/>
+    <circle cx="-110" cy="0" r="2.8" fill="url(#gold-darimi)" stroke="none"/>
+    <circle cx="110" cy="0" r="2.8" fill="url(#gold-darimi)" stroke="none"/>
+  </g>
+
+  <text class="ar-t" x="300" y="392" text-anchor="middle" direction="rtl" unicode-bidi="isolate"
+        font-family="Amiri, 'Traditional Arabic', 'Segoe UI', 'Times New Roman', serif"
+        font-size="92" font-weight="700" fill="#FFF8EA">سنن الدارمي</text>
+
+  <text class="lt-t" x="300" y="462" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif"
+        font-size="46" font-weight="700" letter-spacing="0.6" fill="#FFF8EA">Sunan ad-Darimi</text>
+
+  <g stroke="url(#gold-darimi)" stroke-width="1.3">
+    <line x1="206" y1="500" x2="394" y2="500" opacity="0.92"/>
+    <path d="M300 492 l8 8 -8 8 -8 -8 z" fill="url(#gold-darimi)" stroke="none"/>
+  </g>
+
+  <g transform="translate(300 572)" fill="none" stroke="url(#gold-darimi)" stroke-width="1.2" opacity="0.8">
+    <line x1="0" y1="-44" x2="0" y2="44"/>
+    <path d="M0 -9 L9 0 0 9 -9 0 Z" fill="url(#gold-darimi)" stroke="none"/>
+    <circle cx="0" cy="-52" r="2.5" fill="url(#gold-darimi)" stroke="none"/>
+    <circle cx="0" cy="52" r="2.5" fill="url(#gold-darimi)" stroke="none"/>
+  </g>
+
+  <g transform="translate(300 696)">
+    <path d="M0 -42 L38 -25 V14 C38 33 18 46 0 54 C-18 46 -38 33 -38 14 V-25 Z" fill="url(#gold-darimi)" stroke="#7A5621" stroke-width="1.4"/>
+    <path d="M0 -34 L30 -20 V12 C30 27 14 38 0 45 C-14 38 -30 27 -30 12 V-20 Z" fill="none" stroke="#7A5621" stroke-width="0.9" opacity="0.6"/>
+    <text x="0" y="18" text-anchor="middle" font-family="Georgia, serif" font-size="28" font-weight="700" fill="#1A2733">8/9</text>
+  </g>
+
+  <g transform="translate(300 790)" fill="none" stroke="url(#gold-darimi)" stroke-width="1.4">
+    <circle r="13"/><circle r="6" opacity="0.7"/>
+    <path d="M0 -20 L4 -6 18 0 4 6 0 20 -4 6 -18 0 -4 -6 Z" fill="url(#gold-darimi)" stroke="none" opacity="0.9"/>
+  </g>
+
+  <g transform="rotate(14 300 420)" clip-path="url(#clip-darimi)">
+    <rect class="shine" x="-280" y="-80" width="160" height="1000" fill="#FFFFFF" opacity="0"/>
+  </g>
+  <text class="ph-seal" x="300" y="822" text-anchor="middle" font-family="Georgia, serif" font-size="0" fill="none">Sunan ad-Darimi</text>
+</svg><h4>Sunan ad-Darimi</h4><div class="ar">سنن الدارمي</div><p>Imam ad-Darimi</p><span class="n num">3,367</span></article>
+      <article class="book rv"><svg class="cover" viewBox="0 0 600 840" width="600" height="840" role="img" aria-label="Muwatta’ Malik">
+  <defs>
+    <linearGradient id="bg-malik" x1="0" y1="0" x2="0.25" y2="1">
+      <stop offset="0" stop-color="#977b50"/><stop offset="0.55" stop-color="#725F42"/><stop offset="1" stop-color="#1e1912"/>
+    </linearGradient>
+    <linearGradient id="gold-malik" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6E2B6"/><stop offset="0.42" stop-color="#DFBB74"/><stop offset="0.78" stop-color="#C1964B"/><stop offset="1" stop-color="#9C7130"/>
+    </linearGradient>
+    <linearGradient id="spine-malik" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#040302"/><stop offset="1" stop-color="#725F42" stop-opacity="0.15"/>
+    </linearGradient>
+    <linearGradient id="hl-malik" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.14"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sh-malik" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#06101A" stop-opacity="0"/><stop offset="1" stop-color="#06101A" stop-opacity="0.26"/>
+    </linearGradient>
+    <radialGradient id="focus-malik" cx="50%" cy="43%" r="66%">
+      <stop offset="0" stop-color="#08121A" stop-opacity="0.42"/><stop offset="0.66" stop-color="#08121A" stop-opacity="0.12"/><stop offset="1" stop-color="#08121A" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="girih-malik" width="120" height="120" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="#F7EDDA" stroke-width="1">
+        <path d="M60 6 L114 60 L60 114 L6 60 Z"/><path d="M60 24 L96 60 L60 96 L24 60 Z"/>
+        <path d="M6 60 H114 M60 6 V114"/><circle cx="60" cy="60" r="27"/>
+      </g>
+    </pattern>
+    <clipPath id="clip-malik"><rect width="600" height="840" rx="10"/></clipPath>
+  </defs>
+
+  <rect width="600" height="840" fill="url(#bg-malik)"/>
+  <rect width="600" height="840" fill="url(#girih-malik)" opacity="0.12"/>
+  <rect width="600" height="840" fill="url(#focus-malik)"/>
+  <rect width="600" height="300" fill="url(#hl-malik)"/>
+  <rect y="590" width="600" height="250" fill="url(#sh-malik)"/>
+
+  <rect x="0" y="0" width="30" height="840" fill="url(#spine-malik)"/>
+  <path d="M26 0 V840" stroke="#06101A" stroke-width="3" opacity="0.38"/>
+  <path d="M31 0 V840" stroke="#F6E2B6" stroke-width="1.6" opacity="0.22"/>
+  <path d="M14 0 V840" stroke="#06101A" stroke-width="1" opacity="0.30"/>
+
+  <rect x="18" y="18" width="564" height="804" rx="12" fill="none" stroke="url(#gold-malik)" stroke-width="3.2"/>
+  <rect x="31" y="31" width="538" height="778" rx="8" fill="none" stroke="url(#gold-malik)" stroke-width="1.2" opacity="0.7"/>
+
+  <g transform="translate(46 46) scale(1 1)" fill="none" stroke="url(#gold-malik)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-malik)" stroke="none"/>
+  </g> <g transform="translate(554 46) scale(-1 1)" fill="none" stroke="url(#gold-malik)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-malik)" stroke="none"/>
+  </g> <g transform="translate(46 794) scale(1 -1)" fill="none" stroke="url(#gold-malik)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-malik)" stroke="none"/>
+  </g> <g transform="translate(554 794) scale(-1 -1)" fill="none" stroke="url(#gold-malik)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-malik)" stroke="none"/>
+  </g>
+
+  <g transform="translate(300 108)" fill="none" stroke="url(#gold-malik)" stroke-width="1.5">
+    <line x1="-100" y1="0" x2="-38" y2="0"/><line x1="38" y1="0" x2="100" y2="0"/>
+    <path d="M0 -22 L13 -9 13 9 0 22 -13 9 -13 -9 Z"/>
+    <path d="M0 -13 L8 -5 8 5 0 13 -8 5 -8 -5 Z" fill="url(#gold-malik)" stroke="none"/>
+    <circle cx="-110" cy="0" r="2.8" fill="url(#gold-malik)" stroke="none"/>
+    <circle cx="110" cy="0" r="2.8" fill="url(#gold-malik)" stroke="none"/>
+  </g>
+
+  <text class="ar-t" x="300" y="392" text-anchor="middle" direction="rtl" unicode-bidi="isolate"
+        font-family="Amiri, 'Traditional Arabic', 'Segoe UI', 'Times New Roman', serif"
+        font-size="92" font-weight="700" fill="#FFF8EA">موطأ مالك</text>
+
+  <text class="lt-t" x="300" y="462" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif"
+        font-size="46" font-weight="700" letter-spacing="0.6" fill="#FFF8EA">Muwatta’ Malik</text>
+
+  <g stroke="url(#gold-malik)" stroke-width="1.3">
+    <line x1="206" y1="500" x2="394" y2="500" opacity="0.92"/>
+    <path d="M300 492 l8 8 -8 8 -8 -8 z" fill="url(#gold-malik)" stroke="none"/>
+  </g>
+
+  <g transform="translate(300 572)" fill="none" stroke="url(#gold-malik)" stroke-width="1.2" opacity="0.8">
+    <line x1="0" y1="-44" x2="0" y2="44"/>
+    <path d="M0 -9 L9 0 0 9 -9 0 Z" fill="url(#gold-malik)" stroke="none"/>
+    <circle cx="0" cy="-52" r="2.5" fill="url(#gold-malik)" stroke="none"/>
+    <circle cx="0" cy="52" r="2.5" fill="url(#gold-malik)" stroke="none"/>
+  </g>
+
+  <g transform="translate(300 696)">
+    <path d="M0 -42 L38 -25 V14 C38 33 18 46 0 54 C-18 46 -38 33 -38 14 V-25 Z" fill="url(#gold-malik)" stroke="#7A5621" stroke-width="1.4"/>
+    <path d="M0 -34 L30 -20 V12 C30 27 14 38 0 45 C-14 38 -30 27 -30 12 V-20 Z" fill="none" stroke="#7A5621" stroke-width="0.9" opacity="0.6"/>
+    <text x="0" y="18" text-anchor="middle" font-family="Georgia, serif" font-size="28" font-weight="700" fill="#1A2733">9/9</text>
+  </g>
+
+  <g transform="translate(300 790)" fill="none" stroke="url(#gold-malik)" stroke-width="1.4">
+    <circle r="13"/><circle r="6" opacity="0.7"/>
+    <path d="M0 -20 L4 -6 18 0 4 6 0 20 -4 6 -18 0 -4 -6 Z" fill="url(#gold-malik)" stroke="none" opacity="0.9"/>
+  </g>
+
+  <g transform="rotate(14 300 420)" clip-path="url(#clip-malik)">
+    <rect class="shine" x="-280" y="-80" width="160" height="1000" fill="#FFFFFF" opacity="0"/>
+  </g>
+  <text class="ph-seal" x="300" y="822" text-anchor="middle" font-family="Georgia, serif" font-size="0" fill="none">Muwatta’ Malik</text>
+</svg><h4>Muwatta' Malik</h4><div class="ar">موطأ مالك</div><p>Imam Malik</p><span class="n num">1,594</span></article>
       <article class="book rv" style="display:grid;place-items:center;border-style:dashed">
         <div style="text-align:center">
           <div class="n num" style="font-size:1.5rem;margin:0">62,169</div>
