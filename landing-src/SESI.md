@@ -496,3 +496,14 @@ terjemahan dibuat.
 - [ ] **Latar landing page lebih segar dan profesional** (belum mula).
   Mulakan dengan brainstorming pilihan visual, kemudian laksana dan uji
   (desktop + mudah alih, kontras teks, prestasi aset).
+### Sesi 42 - 8 Disember 2026 (landing v8 fix + Hubungi)
+- **Punca 404 imej/menu (deploy v8)**: `bc74b5c` menambah `<base href="/landing-page/">` pada `landing-page/index.html`. Tapak dihidang di root (`https://pustakahadith.my/`, output `landing-page/`) jadi semua laluan relatif jadi `/landing-page/...` -> imej/menu 404 (HTML 200, WebP 200). Disahkan: `/landing-page/img/nabawi.webp` 404, `/img/nabawi.webp` 200.
+- **Fix v8 + deploy**: bina semula v8 dari `bc74b5c` tanpa baris `base` (tiada rujukan `/landing-page/`), sahkan tiada BOM/base, `dusk-zone/bg-mosque/masjid-samar` kekal. Commit `09dd53d` push `main` (auto-deploy Cloudflare).
+- **Borang Hubungi**: tambah medan `Emel` wajib (`type="email"`, `nama@contoh.com`) selepas Nama; `buildMailto()` sertakan `Nama + Emel + Mesej`; label EN `f-e: Email` ditambah. Commit `dd3acb3` push `main`.
+- **Imej penerbit (Hubungi sahaja, Biodata kekal)**: kad Hubungi guna `landing-page/img/penerbit-hubungi.jpg` (imej lampiran baru). Modal Biodata guna `landing-page/img/penerbit-bio.jpg` (imej asal, nama fail berasingan untuk elak cache `/img/*` max-age 1 hari); `img/penerbit.jpg` dipulihkan ke asal. Commit `61f2d91` push `main`.
+- **Nota**: Cloudflare CDN/browser cache boleh kekalkan versi lama (perlu Ctrl+F5/incognito/purge). Revert sementara semalam: `50f1f5b`. Fail untracked lain dalam repo tidak disentuh.
+
+### Sesi seterusnya
+- [ ] Sahkan live selepas propagasi cache: menu hash + imej v8 + borang Emel + imej Hubungi/Biodata betul.
+- [ ] Keputusan: benarkan beacon `static.cloudflareinsights.com` dalam CSP atau matikan Web Analytics.
+- [ ] Putar token API jika masih belum (rujuk nota keselamatan `landing-src/cloudflare.md`).
