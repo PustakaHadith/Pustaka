@@ -2205,6 +2205,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       <form class="card ct-card rv" onsubmit="event.preventDefault();window.location.href=buildMailto(this)">
         <label><span data-i18n="f-n">Nama</span><input type="text" name="name" required placeholder="Nama penuh"></label>
+        <label><span data-i18n="f-e">Emel</span><input type="email" name="email" required placeholder="nama@contoh.com"></label>
         <label><span data-i18n="f-s">Tajuk</span><input type="text" name="subject" required placeholder="Tajuk mesej"></label>
         <label><span data-i18n="f-m">Mesej</span><textarea name="message" rows="5" required placeholder="Tulis mesej anda…"></textarea></label>
         <button class="btn btn-p" style="align-self:flex-start" type="submit" data-i18n="f-b">Hantar Mesej</button>
@@ -2407,7 +2408,7 @@ const I18N={
     'q1':'Is it really free?','q1a':'Yes — <b>100% free</b>, no ads, no account, no subscription. All 62,169 hadith, translations and features unlock the moment you install.','q2':'Do I need internet after install?','q2a':'No. All data is stored locally (SQLite). AI search, translations, grades and commentary <b>work fully offline</b>.','q3':'How big, and what are the requirements?','q3a':'Download is <b>± 0.8–1.1 GB</b> (full dataset). Requires <b>Windows 10/11 (64-bit)</b> and <b>4 GB RAM minimum</b>. No dedicated GPU needed.','q4':'Which books are included?','q4a':'<b>Kutub al-Tis\'ah</b> — Sahih Bukhari, Sahih Muslim, Abu Dawud, Tirmidhi, Nasa\'i, Ibn Majah, Musnad Ahmad, Sunan Darimi and Muwatta\' Malik. With <b>31,322 chapters</b>.','q5':'What is the difference between Store, EXE and ZIP?','q5a':'<b>Store</b> — automatic updates. <b>EXE</b> — manual installer. <b>ZIP</b> — portable, no installation (delete the folder to remove). All contain the same data.','q6':'Does it give fatwas or rulings?','q6a':'No. It is a <b>text reference only</b> — hadith text, translations, grades and short commentary as in the sources. For fiqh decisions, consult qualified scholars.',
     'k9':'Contact','h9':'Questions, suggestions or issues?','p9':'We are happy to help. All code on GitHub — fork, contribute and use it.',
     'pt1':'Pustaka Hadith · Selangor, Malaysia','pt2':'“Trust in Allah, trust in yourself, and never stop.”','ct1':'Email','ct2':'GitHub','ct3':'Open Source','ct3t':'MIT licensed — use, modify and redistribute with attribution',
-    'f-n':'Name','f-s':'Subject','f-m':'Message','f-b':'Send Message',
+    'f-n':'Name','f-e':'Email','f-s':'Subject','f-m':'Message','f-b':'Send Message',
     'ft1':'A free desktop app that runs fully without internet. Built on open data with attribution.','ft2':'Product','ft3':'Highlights','ft4':'Sources','ft5':'Documentation','ft6':'Updates','lg1':'MIT software','lg2':'Hadith text in collaboration with hadis.my','lg3':'· English translations &amp; grading from public domain collections · Brief commentary from authoritative sources with attribution · For commercial distribution permission, contact <a href="mailto:info2@pustakahadith.my">info2@pustakahadith.my</a>',
     "lic-kicker":"License",
     "lic-title":"Data &amp; Software License",
@@ -2470,8 +2471,8 @@ document.getElementById('yr').textContent=new Date().getFullYear();
 /* ---------- borang hubungi → mailto ---------- */
 window.buildMailto=function(form){
   const val=n=>(form.elements[n]?.value||'').trim();
-  const name=val('name'),subject=val('subject'),message=val('message');
-  const body='Nama: '+name+'\n\n'+message;
+  const name=val('name'),email=val('email'),subject=val('subject'),message=val('message');
+  const body='Nama: '+name+'\nEmel: '+email+'\n\n'+message;
   return 'mailto:info2@pustakahadith.my?subject='+encodeURIComponent(subject||'PustakaHadith')+'&body='+encodeURIComponent(body);
 };
 
