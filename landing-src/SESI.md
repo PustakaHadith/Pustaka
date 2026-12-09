@@ -512,3 +512,8 @@ terjemahan dibuat.
 - `p7`, `dl-note`, `q3a` (BM + EN) dikemas: Windows 10/11 tersedia; macOS (Apple Silicon) akan datang. JSON-LD `operatingSystem` kekal Windows sahaja (tidak mengiklankan macOS sebagai tersedia).
 - Commit `fa8c37d` push `main` (Cloudflare auto-deploy). Live disahkan: `Sedang dalam pembangunan` ada, pautan `arm64.dmg` tiada.
 - Sebab: DMG v1.2.0-macos sudah dibina (Release prerelease) tetapi belum diuji lancar pada Mac sebenar; status 'coming soon' kekal sehingga pengesahan Fasa 2/3.
+### Sesi 44 - 9 Disember 2026 (keputusan edaran macOS)
+- Ujian fungsian pada runner macOS arm64 **14/14 lulus** (DB 62,169 hadis, FTS5 BM/Arab, FAISS + model AI, 4 tangkapan skrin UI sebenar); menemui dan membetulkan segfault carian makna (faiss+torch, `OMP_NUM_THREADS=1`). DMG dibina semula: 707,777,890 bait, sha256 `2de5fe56…10404a`.
+- **Keputusan pemilik: landing KEKAL "Sedang dalam pembangunan"** — tiada pautan DMG awam — sehingga sekurang-kurangnya seorang pengguna Mac mengesahkan DMG (Gatekeeper + carian AI). Release `v1.2.0-macos` kekal prerelease.
+- Pautan DMG boleh diberi terus kepada penguji. Bila disahkan: tukar blok macOS kepada "Muat Turun DMG (macOS)" + jadikan Release normal.
+- Tiada perubahan pada `landing-page/index.html` sesi ini; live masih "Sedang dalam pembangunan" (disahkan).
