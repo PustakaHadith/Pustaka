@@ -2081,7 +2081,7 @@ document.addEventListener('DOMContentLoaded', () => {
     <div class="sec-head center rv">
       <span class="kicker" data-i18n="k7">Muat Turun</span>
       <h2 data-i18n="h7">Pasang dalam sekejap</h2>
-      <p data-i18n="p7">Tanpa perlu Python atau persediaan rumit — jalankan terus dari Windows. Data dikekalkan semasa naik taraf.</p>
+      <p data-i18n="p7">Tanpa perlu Python atau persediaan rumit — jalankan terus dari Windows. Versi macOS (Apple Silicon) sedang dalam pembangunan. Data dikekalkan semasa naik taraf.</p>
     </div>
 
     <div class="dl">
@@ -2133,8 +2133,16 @@ document.addEventListener('DOMContentLoaded', () => {
       </article>
     </div>
 
-    <div class="note rv" style="margin-top:32px">
-      <span data-i18n="dl-note">Versi 1.2.0 · Muat turun 0.8–1.1 GB (data hadis disertakan) · RAM minimum 4 GB · Windows 10/11 64-bit. Semua berfungsi tanpa internet selepas muat turun.</span>
+    <div class="note rv" style="margin-top:32px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+      <span data-i18n="d4p"><b>macOS (Apple Silicon)</b> · <b>Sedang dalam pembangunan</b> — DMG akan disediakan tidak lama lagi, berserta panduan Gatekeeper.</span>
+      <span class="btn btn-g btn-sm" style="opacity:.55;cursor:not-allowed" aria-disabled="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19h16"/></svg>
+        <span data-i18n="d4c">Akan Datang · macOS</span>
+      </span>
+    </div>
+
+    <div class="note rv" style="margin-top:16px">
+      <span data-i18n="dl-note">Versi 1.2.0 · Muat turun 0.7–1.1 GB (data hadis disertakan) · RAM minimum 4 GB · Windows 10/11 64-bit. Versi macOS akan datang. Semua berfungsi tanpa internet selepas muat turun.</span>
     </div>
   </div>
 </section>
@@ -2156,7 +2164,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="ans" data-i18n="q2a">Tidak. Semua data disimpan tempatan (SQLite). Carian AI, terjemahan, darjat dan syarah <b>berfungsi penuh luar talian</b>.</div></details>
 
       <details><summary><span data-i18n="q3">Berapa saiz dan keperluan sistem?</span><i class="pm"></i></summary>
-        <div class="ans" data-i18n="q3a">Muat turun <b>± 0.8–1.1 GB</b> (data hadis penuh). Perlukan <b>Windows 10/11 (64-bit)</b> dan <b>RAM minimum 4 GB</b>. Tiada kad grafik khusus.</div></details>
+        <div class="ans" data-i18n="q3a">Muat turun <b>± 0.7–1.1 GB</b> (data hadis penuh). Perlukan <b>Windows 10/11 (64-bit)</b> dan <b>RAM minimum 4 GB</b>. Versi macOS (Apple Silicon) akan datang. Tiada kad grafik khusus.</div></details>
 
       <details><summary><span data-i18n="q4">Kitab mana yang termasuk?</span><i class="pm"></i></summary>
         <div class="ans" data-i18n="q4a"><b>Kutub al-Tis'ah</b> — Sahih Bukhari, Sahih Muslim, Abu Daud, Tirmizi, Nasa'i, Ibnu Majah, Musnad Ahmad, Sunan Darimi dan Muwatta' Malik. Lengkap dengan <b>31,322 bab</b>.</div></details>
@@ -2402,10 +2410,10 @@ const I18N={
     'note':'Scholars may differ on the grade of the same hadith. Every assessment is shown <b>as it stands</b>, without choosing between them. Meaning search is machine-generated — a search tool, not interpretation.',
     'b1':'Complete Hadith','b2':'Grade Records','b3':'Chapter Divisions','b4':'Short Commentary',
     'k6':'Changelog','h6':'What\'s new in v1.2.0','h6b':'More comfortable viewing, cleaner navigation','r1':'Opens at <b>85% screen</b> — the app opens at 85% of screen size so it feels comfortable right away','r2':'<b>Explore Books nav to #2</b> — menu rearranged so Explore Books is easier to reach','r3':'MSIX v1.2.0 (manifest 1.2.0.0) — Store package rebuilt with full hadith data','r4':'Portability &amp; cleaner builds — all outputs (EXE, ZIP, MSIX) in one project folder; full MSIX docs','r5':'Past releases','r6':'All releases on GitHub',
-    'k7':'Download','h7':'Install in seconds','p7':'No Python, no complicated setup — just run it on Windows. Your data is kept during upgrades.',
-    'd1h':'Microsoft Store','d1p':'v1.2.0 is certified &amp; available on Microsoft Store with automatic updates. 783 MB MSIX including the full hadith dataset.','d1a':'Automatic updates','d1b':'Open Microsoft Store','d2h':'Setup EXE · v1.2.0','d2p':'Inno Setup installer with interface in Bahasa Melayu. Choose the install folder, create a desktop shortcut, done.','d2a':'Manual installer','d2b':'Desktop shortcut','d2c':'Download EXE','d3h':'Portable ZIP · v1.2.0','d3p':'Right-click → Extract All, run PustakaHadith.exe. No installation — delete the folder to uninstall.','d3a':'No installation','d3b':'Runs from USB','d3c':'Download ZIP','z7-link':'Download 7-Zip','z7-title':'Why use 7-Zip?','z7-body':'The ±1 GB ZIP can be slow or fail with Windows "Extract All". 7-Zip is free and open source — it extracts faster, handles long paths, and can extract straight into a "PustakaHadith" folder.','z7-step1':'Download and install 7-Zip from its official site.','z7-step2':'Right-click the ZIP → 7-Zip → Extract to a "PustakaHadith" folder.','z7-step3':'Open that folder and run <b>PustakaHadith.exe</b>. Delete the folder to uninstall.','z7-cta':'Open 7-Zip download','z7-close-aria':'Close','dl-note':'Version 1.2.0 · Download 0.8–1.1 GB (hadith data included) · Minimum 4 GB RAM · Windows 10/11 64-bit. Everything works offline after download.',
+    'k7':'Download','h7':'Install in seconds','p7':'No Python, no complicated setup — just run it on Windows. The macOS (Apple Silicon) version is coming soon. Your data is kept during upgrades.',
+    'd1h':'Microsoft Store','d1p':'v1.2.0 is certified &amp; available on Microsoft Store with automatic updates. 783 MB MSIX including the full hadith dataset.','d1a':'Automatic updates','d1b':'Open Microsoft Store','d2h':'Setup EXE · v1.2.0','d2p':'Inno Setup installer with interface in Bahasa Melayu. Choose the install folder, create a desktop shortcut, done.','d2a':'Manual installer','d2b':'Desktop shortcut','d2c':'Download EXE','d3h':'Portable ZIP · v1.2.0','d3p':'Right-click → Extract All, run PustakaHadith.exe. No installation — delete the folder to uninstall.','d3a':'No installation','d3b':'Runs from USB','d3c':'Download ZIP','d4p':'<b>macOS (Apple Silicon)</b> · <b>Coming soon</b> — the DMG will be available shortly, with a Gatekeeper guide.','d4c':'Coming soon · macOS','z7-link':'Download 7-Zip','z7-title':'Why use 7-Zip?','z7-body':'The ±1 GB ZIP can be slow or fail with Windows "Extract All". 7-Zip is free and open source — it extracts faster, handles long paths, and can extract straight into a "PustakaHadith" folder.','z7-step1':'Download and install 7-Zip from its official site.','z7-step2':'Right-click the ZIP → 7-Zip → Extract to a "PustakaHadith" folder.','z7-step3':'Open that folder and run <b>PustakaHadith.exe</b>. Delete the folder to uninstall.','z7-cta':'Open 7-Zip download','z7-close-aria':'Close','dl-note':'Version 1.2.0 · Download 0.7–1.1 GB (hadith data included) · Minimum 4 GB RAM · Windows 10/11 64-bit. macOS version coming soon. Everything works offline after download.',
     'k8':'FAQ','h8':'Quick answers','p8':'Before or after you install.',
-    'q1':'Is it really free?','q1a':'Yes — <b>100% free</b>, no ads, no account, no subscription. All 62,169 hadith, translations and features unlock the moment you install.','q2':'Do I need internet after install?','q2a':'No. All data is stored locally (SQLite). AI search, translations, grades and commentary <b>work fully offline</b>.','q3':'How big, and what are the requirements?','q3a':'Download is <b>± 0.8–1.1 GB</b> (full dataset). Requires <b>Windows 10/11 (64-bit)</b> and <b>4 GB RAM minimum</b>. No dedicated GPU needed.','q4':'Which books are included?','q4a':'<b>Kutub al-Tis\'ah</b> — Sahih Bukhari, Sahih Muslim, Abu Dawud, Tirmidhi, Nasa\'i, Ibn Majah, Musnad Ahmad, Sunan Darimi and Muwatta\' Malik. With <b>31,322 chapters</b>.','q5':'What is the difference between Store, EXE and ZIP?','q5a':'<b>Store</b> — automatic updates. <b>EXE</b> — manual installer. <b>ZIP</b> — portable, no installation (delete the folder to remove). All contain the same data.','q6':'Does it give fatwas or rulings?','q6a':'No. It is a <b>text reference only</b> — hadith text, translations, grades and short commentary as in the sources. For fiqh decisions, consult qualified scholars.',
+    'q1':'Is it really free?','q1a':'Yes — <b>100% free</b>, no ads, no account, no subscription. All 62,169 hadith, translations and features unlock the moment you install.','q2':'Do I need internet after install?','q2a':'No. All data is stored locally (SQLite). AI search, translations, grades and commentary <b>work fully offline</b>.','q3':'How big, and what are the requirements?','q3a':'Download is <b>± 0.7–1.1 GB</b> (full dataset). Requires <b>Windows 10/11 (64-bit)</b> and <b>4 GB RAM minimum</b>. The macOS (Apple Silicon) version is coming soon. No dedicated GPU needed.','q4':'Which books are included?','q4a':'<b>Kutub al-Tis\'ah</b> — Sahih Bukhari, Sahih Muslim, Abu Dawud, Tirmidhi, Nasa\'i, Ibn Majah, Musnad Ahmad, Sunan Darimi and Muwatta\' Malik. With <b>31,322 chapters</b>.','q5':'What is the difference between Store, EXE and ZIP?','q5a':'<b>Store</b> — automatic updates. <b>EXE</b> — manual installer. <b>ZIP</b> — portable, no installation (delete the folder to remove). All contain the same data.','q6':'Does it give fatwas or rulings?','q6a':'No. It is a <b>text reference only</b> — hadith text, translations, grades and short commentary as in the sources. For fiqh decisions, consult qualified scholars.',
     'k9':'Contact','h9':'Questions, suggestions or issues?','p9':'We are happy to help. All code on GitHub — fork, contribute and use it.',
     'pt1':'Pustaka Hadith · Selangor, Malaysia','pt2':'“Trust in Allah, trust in yourself, and never stop.”','ct1':'Email','ct2':'GitHub','ct3':'Open Source','ct3t':'MIT licensed — use, modify and redistribute with attribution',
     'f-n':'Name','f-e':'Email','f-s':'Subject','f-m':'Message','f-b':'Send Message',
