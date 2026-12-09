@@ -507,3 +507,8 @@ terjemahan dibuat.
 - [ ] Sahkan live selepas propagasi cache: menu hash + imej v8 + borang Emel + imej Hubungi/Biodata betul.
 - [ ] Keputusan: benarkan beacon `static.cloudflareinsights.com` dalam CSP atau matikan Web Analytics.
 - [ ] Putar token API jika masih belum (rujuk nota keselamatan `landing-src/cloudflare.md`).
+### Sesi 43 - 9 Disember 2026 (macOS: coming soon)
+- Blok macOS dalam bahagian Muat Turun (draf belum commit) ditukar kepada status **Sedang dalam pembangunan / Coming soon** — tiada pautan DMG, butang `aria-disabled` (opacity 0.55, cursor not-allowed), teks BM+EN `d4p`/`d4c`.
+- `p7`, `dl-note`, `q3a` (BM + EN) dikemas: Windows 10/11 tersedia; macOS (Apple Silicon) akan datang. JSON-LD `operatingSystem` kekal Windows sahaja (tidak mengiklankan macOS sebagai tersedia).
+- Commit `fa8c37d` push `main` (Cloudflare auto-deploy). Live disahkan: `Sedang dalam pembangunan` ada, pautan `arm64.dmg` tiada.
+- Sebab: DMG v1.2.0-macos sudah dibina (Release prerelease) tetapi belum diuji lancar pada Mac sebenar; status 'coming soon' kekal sehingga pengesahan Fasa 2/3.
