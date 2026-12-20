@@ -517,3 +517,17 @@ terjemahan dibuat.
 - **Keputusan pemilik: landing KEKAL "Sedang dalam pembangunan"** — tiada pautan DMG awam — sehingga sekurang-kurangnya seorang pengguna Mac mengesahkan DMG (Gatekeeper + carian AI). Release `v1.2.0-macos` kekal prerelease.
 - Pautan DMG boleh diberi terus kepada penguji. Bila disahkan: tukar blok macOS kepada "Muat Turun DMG (macOS)" + jadikan Release normal.
 - Tiada perubahan pada `landing-page/index.html` sesi ini; live masih "Sedang dalam pembangunan" (disahkan).
+### Sesi 45 - 20 Disember 2026 (Android beta di landing + APK di R2)
+
+**Status: LIVE di `main` (`5b245de`)** - Cloudflare auto-deploy disahkan.
+
+- **APK beta di R2:** `dist/PustakaHadith-Beta-0.1.0-beta.2.apk` (1,505,044 bait, SHA-256 `3DBA34C8...AA9993B`) dimuat naik ke bucket `pustaka-data`, objek `android/PustakaHadith-Beta-0.1.0-beta.2.apk` -> live `https://data.pustakahadith.my/android/PustakaHadith-Beta-0.1.0-beta.2.apk` (200, `application/vnd.android.package-archive`, hash muat turun sepadan).
+- **Reka bentuk:** mockup `landing-src/mockup-android/` diluluskan pemilik; spec `docs/superpowers/specs/2026-12-20-landing-android-beta-design.md`, plan `docs/superpowers/plans/2026-12-20-landing-android-beta.md`.
+- **`landing-page/index.html`:**
+  - Seksyen baharu `#android` (sebelum `#muat-turun`): `Android · Beta`, pil `BETA AWAM` + `Dalam pembinaan & ujian`, tajuk "Kini di telefon anda - beta", ayat status beta, 3 poin ciri, butang `Muat Turun APK Beta (1.5 MB)` (R2) + `Buka versi web (PWA)` (`https://app.pustakahadith.my`), nota Android 7.0+ & "Google Play: akan datang", 2 bingkai telefon.
+  - Banner `.and-banner` dalam `#muat-turun` di atas 3 kad Windows; `p7`, `f7h`/`f7p` (`Windows 10/11 & Android (Beta)`), `dl-note`, `q3a` dikemas kini; FAQ baharu `q7` ("Ada versi Android?").
+  - Lencana hero -> `v1.2.1 · Windows & Android Beta`.
+  - 200 kunci `data-i18n` + 4 aria - 0 hilang dalam `I18N.en` (kunci baharu `k-and`, `and-*`, `q7`, `q7a`).
+  - Imej baharu `landing-page/img/android-utama.webp` (780x1688, 58.9 KB) & `android-butiran.webp` (106.6 KB) - tangkapan PWA mod DB penuh + M4 (tanpa pil `DATA CONTOH`), `loading=lazy`.
+- **Verifikasi:** `node --check` 3/3 skrip inline lulus; 0 FFFD; Playwright setempat 1400x900 & 390x844: 0 ralat konsol, 0 permintaan gagal, overflow sama seperti baseline; tukar EN memaparkan semua teks Android EN; live `5b245de` disahkan: `#android`/banner/FAQ/imej 200 (`image/webp`), CSP kekal, imej `780x1688` dimuat; 1 ralat konsol sedia ada (beacon Cloudflare vs CSP - belum berubah).
+- **Pending:** tiada untuk kemas kini ini. (Nota sedia ada: token API/beacon CSP belum selesai; Play Store Android menunggu penerbit.)
