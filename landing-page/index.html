@@ -771,6 +771,47 @@ body.dusk-zone footer{
  .book:hover svg.cover .shine{animation:none;opacity:0!important}
 }
 
+/* ---------- 22. ANDROID (BETA) ---------- */
+#android{padding-top:0}
+.android-wrap{display:grid;grid-template-columns:1.04fr .96fr;gap:44px;align-items:center}
+.android-copy .kicker{margin-bottom:14px}
+.android-copy h2{font-size:clamp(1.85rem,3.4vw,2.7rem);font-weight:800;line-height:1.12;letter-spacing:-.02em;margin:12px 0 16px}
+.android-copy h2 .grad{background:linear-gradient(100deg,var(--brand-hi) 0%,var(--brand) 45%,var(--gold) 95%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.android-copy>p{color:var(--txt-2);font-size:1.03rem;max-width:54ch}
+.beta-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.pill.beta{background:rgba(231,195,123,.14);color:var(--gold);border:1px solid var(--gold-line)}
+.and-list{list-style:none;display:grid;gap:9px;margin:22px 0 26px}
+.and-list li{display:flex;gap:10px;align-items:flex-start;color:var(--txt-2);font-size:.93rem}
+.and-list li svg{width:16px;height:16px;color:var(--brand);flex:none;margin-top:4px}
+.and-cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+.and-note{font-size:.82rem;color:var(--txt-3);line-height:1.65;max-width:58ch}
+.and-note b{color:var(--txt-2)}
+.android-phones{position:relative;display:flex;justify-content:center;align-items:flex-start;min-height:520px}
+.android-phones::before{content:'';position:absolute;inset:4% 2% 0;background:radial-gradient(55% 55% at 55% 45%,rgba(62,201,176,.26),transparent 72%);filter:blur(28px);z-index:0}
+.phone{position:relative;z-index:1;flex:none;width:236px;padding:8px;border-radius:38px;background:linear-gradient(180deg,#1b2027,#0b0e13);border:1px solid rgba(255,255,255,.20);box-shadow:0 34px 70px -24px rgba(0,0,0,.95),0 0 0 1px rgba(0,0,0,.55)}
+.phone .layar{position:relative;border-radius:30px;overflow:hidden;aspect-ratio:390/844;background:#0b0f14}
+.phone .layar img{width:100%;height:auto;display:block}
+.phone .layar::before{content:'';position:absolute;top:8px;left:50%;transform:translateX(-50%);width:62px;height:16px;border-radius:999px;background:#05070a;z-index:2}
+.phone.belakang{width:204px;margin-top:58px;margin-left:-34px;opacity:.94}
+.and-banner{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:22px 26px;margin-bottom:24px;border-color:var(--brand-line);background:linear-gradient(180deg,rgba(62,201,176,.10),rgba(255,255,255,.02))}
+.and-banner .ico{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;flex:none;background:var(--brand-dim);border:1px solid var(--brand-line);color:var(--brand)}
+.and-banner .ico svg{width:22px;height:22px}
+.and-banner .txt{flex:1;min-width:240px}
+.and-banner .txt b{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:1.02rem;font-weight:700;letter-spacing:-.015em}
+.and-banner .txt p{color:var(--txt-2);font-size:.9rem;margin-top:4px;max-width:64ch}
+.and-banner .acts{display:flex;gap:10px;flex-wrap:wrap}
+.and-banner .pill{font-size:.64rem;letter-spacing:.08em}
+@media(max-width:920px){
+  .android-wrap{grid-template-columns:1fr;gap:36px}
+  .android-phones{min-height:0;margin-top:6px}
+  .phone{width:212px}.phone.belakang{width:180px;margin-top:48px;margin-left:-28px}
+}
+@media(max-width:420px){
+  .phone{width:182px;padding:6px;border-radius:32px}.phone .layar{border-radius:26px}
+  .phone.belakang{width:154px;margin-top:40px;margin-left:-22px}
+  .and-banner{padding:20px 18px}
+}
+
 </style>
 <meta name="theme-color" content="#3EC9B0">
 <script type="application/ld+json">
@@ -909,7 +950,7 @@ document.addEventListener('DOMContentLoaded', () => {
 <header class="hero">
   <div class="wrap hero-grid">
     <div>
-      <div class="badge"><i class="dot"></i><span data-i18n="hero-badge">v1.2.1 · Microsoft Store &amp; GitHub</span></div>
+      <div class="badge"><i class="dot"></i><span data-i18n="hero-badge">v1.2.1 · Windows &amp; Android Beta</span></div>
       <h1><span data-i18n="hero-t1">Perpustakaan Hadis</span><br><span class="grad" data-i18n="hero-t2">Tanpa Internet</span></h1>
       <p class="lead" data-i18n="hero-lead">
         <b>62,169 hadis</b> daripada 9 kitab Kutub al-Tis'ah — teks Arab penuh, terjemahan 4 bahasa,
@@ -1069,8 +1110,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
       <article class="card feat rv">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
-        <h3 data-i18n="f7h">Windows 10/11</h3>
-        <p data-i18n="f7p">Store (auto-update), EXE (pemasang) atau ZIP portable. Tiada perisian tambahan diperlukan.</p>
+        <h3 data-i18n="f7h">Windows 10/11 &amp; Android (Beta)</h3>
+        <p data-i18n="f7p">Store (auto-update), EXE (pemasang) atau ZIP portable untuk Windows; APK beta untuk Android (7.0+).</p>
       </article>
     </div>
   </div>
@@ -2076,14 +2117,67 @@ document.addEventListener('DOMContentLoaded', () => {
   </div>
 </section>
 
+<!-- ============ ANDROID (BETA) ============ -->
+<section class="sec" id="android">
+  <div class="wrap">
+    <div class="android-wrap">
+      <div class="android-copy rv">
+        <span class="kicker" data-i18n="k-and">Android · Beta</span>
+        <div class="beta-row">
+          <span class="pill beta" data-i18n="and-badge1">BETA AWAM</span>
+          <span class="pill ghost" data-i18n="and-badge2">Dalam pembinaan &amp; ujian</span>
+        </div>
+        <h2 data-i18n="h-and">Kini di telefon anda — <span class="grad">beta</span></h2>
+        <p data-i18n="p-and">Versi Android PustakaHadith sedang dalam pembinaan dan ujian beta. APK beta sudah boleh dimuat turun sekarang; Google Play akan datang.</p>
+        <ul class="and-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span data-i18n="and-l1">Carian Kata &amp; Makna AI, 9 kitab dan 31,322 bab</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span data-i18n="and-l2">Luar talian selepas muat turun data (292 MB) dan aset carian makna (161 MB) melalui Tetapan</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span data-i18n="and-l3">Percuma — tiada akaun, tiada iklan, tiada analitik</span></li>
+        </ul>
+        <div class="and-cta">
+          <a class="btn btn-p" href="https://data.pustakahadith.my/android/PustakaHadith-Beta-0.1.0-beta.2.apk" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19h16"/></svg>
+            <span data-i18n="and-cta1">Muat Turun APK Beta (1.5 MB)</span>
+          </a>
+          <a class="btn btn-g" href="https://app.pustakahadith.my" target="_blank" rel="noopener">
+            <span data-i18n="and-cta2">Buka versi web (PWA)</span>
+          </a>
+        </div>
+        <p class="and-note" data-i18n="and-note">Untuk Android 7.0+. Pasang dari fail APK — benarkan "Install unknown apps". Versi beta: mungkin ada pepijat, maklum balas amat dialu-alukan. <b>Google Play: akan datang.</b></p>
+      </div>
+      <div class="android-phones rv" aria-hidden="true">
+        <div class="phone belakang"><div class="layar"><img src="img/android-butiran.webp" alt="" width="780" height="1688" loading="lazy" decoding="async"></div></div>
+        <div class="phone depan"><div class="layar"><img src="img/android-utama.webp" alt="" width="780" height="1688" loading="lazy" decoding="async"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ MUAT TURUN ============ -->
 <section class="sec" id="muat-turun" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head center rv">
       <span class="kicker" data-i18n="k7">Muat Turun</span>
       <h2 data-i18n="h7">Pasang dalam sekejap</h2>
-      <p data-i18n="p7">Tanpa perlu Python atau persediaan rumit — jalankan terus dari Windows. Versi macOS (Apple Silicon) sedang dalam pembangunan. Data dikekalkan semasa naik taraf.</p>
+      <p data-i18n="p7">Pasang di Windows 10/11, atau cuba versi Android beta. Versi macOS (Apple Silicon) sedang dalam pembangunan. Data dikekalkan semasa naik taraf.</p>
     </div>
+
+    <article class="card and-banner rv">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.6"/><path d="M10.5 18.5h3"/></svg></div>
+      <div class="txt">
+        <b><span data-i18n="and-b-title">Android — Beta 0.1.0-beta.2</span><span class="pill beta" data-i18n="and-b-tag">BETA</span></b>
+        <p data-i18n="and-b-p">Sedang dalam pembinaan &amp; ujian beta. APK 1.5 MB untuk Android 7.0+ — pasang dari fail APK (benarkan "Install unknown apps"). <b>Google Play akan datang.</b></p>
+      </div>
+      <div class="acts">
+        <a class="btn btn-p btn-sm" href="https://data.pustakahadith.my/android/PustakaHadith-Beta-0.1.0-beta.2.apk" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19h16"/></svg>
+          <span data-i18n="and-b-cta">Muat Turun APK Beta</span>
+        </a>
+        <a class="btn btn-g btn-sm" href="https://app.pustakahadith.my" target="_blank" rel="noopener">
+          <span data-i18n="and-b-cta2">Buka versi web (PWA)</span>
+        </a>
+      </div>
+    </article>
 
     <div class="dl">
       <article class="card dl-card hero rv">
@@ -2143,7 +2237,7 @@ document.addEventListener('DOMContentLoaded', () => {
     </div>
 
     <div class="note rv" style="margin-top:16px">
-      <span data-i18n="dl-note">Versi 1.2.1 · Muat turun 0.7–1.1 GB (data hadis disertakan) · RAM minimum 4 GB · Windows 10/11 64-bit. Versi macOS akan datang. Semua berfungsi tanpa internet selepas muat turun.</span>
+      <span data-i18n="dl-note">Windows: v1.2.1 (0.7–1.1 GB) · Android: Beta 0.1.0-beta.2 (APK 1.5 MB) · macOS: akan datang. Semua berfungsi tanpa internet selepas muat turun.</span>
     </div>
   </div>
 </section>
@@ -2165,7 +2259,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="ans" data-i18n="q2a">Tidak. Semua data disimpan tempatan (SQLite). Carian AI, terjemahan, darjat dan syarah <b>berfungsi penuh luar talian</b>.</div></details>
 
       <details><summary><span data-i18n="q3">Berapa saiz dan keperluan sistem?</span><i class="pm"></i></summary>
-        <div class="ans" data-i18n="q3a">Muat turun <b>± 0.7–1.1 GB</b> (data hadis penuh). Perlukan <b>Windows 10/11 (64-bit)</b> dan <b>RAM minimum 4 GB</b>. Versi macOS (Apple Silicon) akan datang. Tiada kad grafik khusus.</div></details>
+        <div class="ans" data-i18n="q3a">Muat turun <b>± 0.7–1.1 GB</b> (data hadis penuh). Perlukan <b>Windows 10/11 (64-bit)</b> dan <b>RAM minimum 4 GB</b>. Untuk <b>Android (beta)</b>: APK 1.5 MB; data penuh dimuat turun dalam aplikasi. Versi macOS (Apple Silicon) akan datang.</div></details>
 
       <details><summary><span data-i18n="q4">Kitab mana yang termasuk?</span><i class="pm"></i></summary>
         <div class="ans" data-i18n="q4a"><b>Kutub al-Tis'ah</b> — Sahih Bukhari, Sahih Muslim, Abu Daud, Tirmizi, Nasa'i, Ibnu Majah, Musnad Ahmad, Sunan Darimi dan Muwatta' Malik. Lengkap dengan <b>31,322 bab</b>.</div></details>
@@ -2175,6 +2269,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
       <details><summary><span data-i18n="q6">Adakah aplikasi ini memberi hukum / fatwa?</span><i class="pm"></i></summary>
         <div class="ans" data-i18n="q6a">Tidak. Ia <b>rujukan teks sahaja</b> — teks hadis, terjemahan, darjat dan huraian ringkas sebagaimana sumber. Untuk keputusan fiqh, rujuk ulama bertauliah.</div></details>
+
+      <details><summary><span data-i18n="q7">Ada versi Android?</span><i class="pm"></i></summary>
+        <div class="ans" data-i18n="q7a">Ya — tetapi masih <b>beta (dalam pembinaan &amp; ujian)</b>. Muat turun <b>APK beta (1.5 MB)</b> di bahagian Muat Turun, atau guna terus di pelayar telefon: <b>app.pustakahadith.my</b>. Versi Google Play akan datang.</div></details>
     </div>
   </div>
 </section>
@@ -2394,7 +2491,7 @@ const I18N={
   en:{
     'nav1':'Quick Start','nav2':'Interface','nav3':'Features','nav4':'9 Books','nav5':'Download','nav6':'FAQ','nav7':'Contact','nav7b':'Changelog',
     'cta-nav':'Download','cta-1':'Free Download','cta-2':'See the Interface',
-    'hero-badge':'v1.2.1 · Available on Store &amp; GitHub','hero-t1':'The Hadith Library','hero-t2':'That Works Fully Offline',
+    'hero-badge':'v1.2.1 · Windows &amp; Android Beta','hero-t1':'The Hadith Library','hero-t2':'That Works Fully Offline',
     'hero-lead':'<b>62,169 hadith</b> from the 9 books of Kutub al-Tis\'ah — full Arabic text, 4-language translations, scholar grading and short commentary. Keyword search <b>and</b> AI semantic search run side by side, working fully <b>offline</b>.',
     'chip1':'AI meaning search','chip2':'Commentary &amp; grading',
     'st1':'Hadith','st2':'Books','st3':'Languages','st4':'Grade Records',
@@ -2404,17 +2501,17 @@ const I18N={
     't1':'Home','t2':'9-Book Shelf','t3':'Hadith List','t4':'Search','t5':'Hadith Detail',
     'c1':'<b>Split Command Center</b> — search in the middle, quick paths &amp; book shelf on the side','c2':'<b>Interactive Digital Shelf</b> — browse all 9 books like a real bookshelf','c3':'<b>Hadith List</b> — chapter navigation, hadith numbers and bookmarks','c4':'<b>Keyword + AI Meaning</b> — two engines at once, drafted answer above','c5':'<b>Full detail</b> — Arabic · transliteration · 3 languages · grade · commentary',
     'k3':'Features','h3':'Everything needed to study hadith','p3':'Modern search, authoritative sources and a layout comfortable for daily study and research.',
-    'f1h':'Search &amp; AI Meaning','f1p':'Ask for meaning, not just words. Keyword search (FTS5) and semantic AI search run <b>together</b> — search by intent, not spelling. The AI draft answer sits above the results.','f2h':'Scholar Grades &amp; Commentary','f2p':'63,930 Sahih/Hasan/Da\'if classifications following modern scholars — shown <b>as they stand</b>, without picking between differing opinions.','f3h':'31,322 Chapter Divisions','f3p':'Hierarchical theme navigation, fast jump to any hadith.','f4h':'4 Aligned Languages','f4p':'Two-column layout — translation on the left, Arabic quote (RTL) on the right, aligned line by line.','l1':'100% complete','l2':'100% complete','l3':'51% coverage','l4':'2 styles','f5h':'Bookmarks','f5p':'Save favourites, resume reading, jump straight with <b>Ctrl+G</b> or type <b>B433</b>.','f6h':'Offline &amp; Private','f6p':'All data in a local SQLite file. No account, no ads, no internet after install.','f7h':'Windows 10/11','f7p':'Store (auto-update), EXE installer or portable ZIP. No extra software needed.',
+    'f1h':'Search &amp; AI Meaning','f1p':'Ask for meaning, not just words. Keyword search (FTS5) and semantic AI search run <b>together</b> — search by intent, not spelling. The AI draft answer sits above the results.','f2h':'Scholar Grades &amp; Commentary','f2p':'63,930 Sahih/Hasan/Da\'if classifications following modern scholars — shown <b>as they stand</b>, without picking between differing opinions.','f3h':'31,322 Chapter Divisions','f3p':'Hierarchical theme navigation, fast jump to any hadith.','f4h':'4 Aligned Languages','f4p':'Two-column layout — translation on the left, Arabic quote (RTL) on the right, aligned line by line.','l1':'100% complete','l2':'100% complete','l3':'51% coverage','l4':'2 styles','f5h':'Bookmarks','f5p':'Save favourites, resume reading, jump straight with <b>Ctrl+G</b> or type <b>B433</b>.','f6h':'Offline &amp; Private','f6p':'All data in a local SQLite file. No account, no ads, no internet after install.','f7h':'Windows 10/11 &amp; Android (Beta)','f7p':'Store (auto-update), EXE installer or portable ZIP for Windows; beta APK for Android (7.0+).',
     'k4':'Library','h4':'9 books, one shelf','p4':'The whole of Kutub al-Tis\'ah — from Sahih al-Bukhari to Muwatta\' Malik, browsable by chapter.',
     'bk-tot':'hadith in<br>total','k5':'Honest Position','h5':'What PustakaHadith is not','p5':'For religious material, wrong expectations are more dangerous than missing features.',
     'o1h':'Not a Fatwa Source','o1p':'It does not issue rulings and does not answer fiqh questions. For religious decisions, consult qualified scholars.','o1n':'Text reference only','o2h':'Not a Hadith Authenticity Checker','o2p':'Limited to the 9 listed books. Hadith circulating on social media may not be in this collection.','o2n':'9 books only','o3h':'Not a Replacement for a Teacher','o3p':'Understanding hadith needs tools — context, chain of narration and usul methodology. The app provides text; scholars guide understanding.','o3n':'Expert guidance',
     'note':'Scholars may differ on the grade of the same hadith. Every assessment is shown <b>as it stands</b>, without choosing between them. Meaning search is machine-generated — a search tool, not interpretation.',
     'b1':'Complete Hadith','b2':'Grade Records','b3':'Chapter Divisions','b4':'Short Commentary',
     'k6':'Changelog','h6':'What\'s new in v1.2.1','h6b':'More precise search, tighter scope','r1':'Search within a <b>book</b> — pick Bukhari and get Bukhari only; only "All" mixes books','r2':'Search within a <b>chapter</b> — the chapter selected on the book page stays as the scope for results and sidebar','r3':'<b>Exact-word matching first</b> — "zina" no longer surfaces "Abu az-Zinad"','r4':'<b>1.2.1 packages</b> — EXE, ZIP, MSIX (manifest 1.2.1.0) and Setup rebuilt','r5':'Past releases','r6':'All releases on GitHub',
-    'k7':'Download','h7':'Install in seconds','p7':'No Python, no complicated setup — just run it on Windows. The macOS (Apple Silicon) version is coming soon. Your data is kept during upgrades.',
-    'd1h':'Microsoft Store','d1p':'v1.2.1 is certified &amp; available on Microsoft Store with automatic updates. 783.9 MB MSIX with the full hadith dataset.','d1a':'Automatic updates','d1b':'Open Microsoft Store','d2h':'Setup EXE · v1.2.1','d2p':'Inno Setup installer with interface in Bahasa Melayu. Choose the install folder, create a desktop shortcut, done.','d2a':'Manual installer','d2b':'Desktop shortcut','d2c':'Download EXE','d3h':'Portable ZIP · v1.2.1','d3p':'Right-click → Extract All, run PustakaHadith.exe. No installation — delete the folder to uninstall.','d3a':'No installation','d3b':'Runs from USB','d3c':'Download ZIP','d4p':'<b>macOS (Apple Silicon)</b> · <b>Coming soon</b> — the DMG will be available shortly, with a Gatekeeper guide.','d4c':'Coming soon · macOS','z7-link':'Download 7-Zip','z7-title':'Why use 7-Zip?','z7-body':'The ±1 GB ZIP can be slow or fail with Windows "Extract All". 7-Zip is free and open source — it extracts faster, handles long paths, and can extract straight into a "PustakaHadith" folder.','z7-step1':'Download and install 7-Zip from its official site.','z7-step2':'Right-click the ZIP → 7-Zip → Extract to a "PustakaHadith" folder.','z7-step3':'Open that folder and run <b>PustakaHadith.exe</b>. Delete the folder to uninstall.','z7-cta':'Open 7-Zip download','z7-close-aria':'Close','dl-note':'Version 1.2.1 · Download 0.7–1.1 GB (hadith data included) · Minimum 4 GB RAM · Windows 10/11 64-bit. macOS version coming soon. Everything works offline after download.',
+    'k7':'Download','h7':'Install in seconds','p7':'Install on Windows 10/11, or try the Android beta. The macOS (Apple Silicon) version is coming soon. Your data is kept during upgrades.',
+    'd1h':'Microsoft Store','d1p':'v1.2.1 is certified &amp; available on Microsoft Store with automatic updates. 783.9 MB MSIX with the full hadith dataset.','d1a':'Automatic updates','d1b':'Open Microsoft Store','d2h':'Setup EXE · v1.2.1','d2p':'Inno Setup installer with interface in Bahasa Melayu. Choose the install folder, create a desktop shortcut, done.','d2a':'Manual installer','d2b':'Desktop shortcut','d2c':'Download EXE','d3h':'Portable ZIP · v1.2.1','d3p':'Right-click → Extract All, run PustakaHadith.exe. No installation — delete the folder to uninstall.','d3a':'No installation','d3b':'Runs from USB','d3c':'Download ZIP','d4p':'<b>macOS (Apple Silicon)</b> · <b>Coming soon</b> — the DMG will be available shortly, with a Gatekeeper guide.','d4c':'Coming soon · macOS','z7-link':'Download 7-Zip','z7-title':'Why use 7-Zip?','z7-body':'The ±1 GB ZIP can be slow or fail with Windows "Extract All". 7-Zip is free and open source — it extracts faster, handles long paths, and can extract straight into a "PustakaHadith" folder.','z7-step1':'Download and install 7-Zip from its official site.','z7-step2':'Right-click the ZIP → 7-Zip → Extract to a "PustakaHadith" folder.','z7-step3':'Open that folder and run <b>PustakaHadith.exe</b>. Delete the folder to uninstall.','z7-cta':'Open 7-Zip download','z7-close-aria':'Close','dl-note':'Windows: v1.2.1 (0.7–1.1 GB) · Android: Beta 0.1.0-beta.2 (1.5 MB APK) · macOS: coming soon. Everything works offline after download.',
     'k8':'FAQ','h8':'Quick answers','p8':'Before or after you install.',
-    'q1':'Is it really free?','q1a':'Yes — <b>100% free</b>, no ads, no account, no subscription. All 62,169 hadith, translations and features unlock the moment you install.','q2':'Do I need internet after install?','q2a':'No. All data is stored locally (SQLite). AI search, translations, grades and commentary <b>work fully offline</b>.','q3':'How big, and what are the requirements?','q3a':'Download is <b>± 0.7–1.1 GB</b> (full dataset). Requires <b>Windows 10/11 (64-bit)</b> and <b>4 GB RAM minimum</b>. The macOS (Apple Silicon) version is coming soon. No dedicated GPU needed.','q4':'Which books are included?','q4a':'<b>Kutub al-Tis\'ah</b> — Sahih Bukhari, Sahih Muslim, Abu Dawud, Tirmidhi, Nasa\'i, Ibn Majah, Musnad Ahmad, Sunan Darimi and Muwatta\' Malik. With <b>31,322 chapters</b>.','q5':'What is the difference between Store, EXE and ZIP?','q5a':'<b>Store</b> — automatic updates. <b>EXE</b> — manual installer. <b>ZIP</b> — portable, no installation (delete the folder to remove). All contain the same data.','q6':'Does it give fatwas or rulings?','q6a':'No. It is a <b>text reference only</b> — hadith text, translations, grades and short commentary as in the sources. For fiqh decisions, consult qualified scholars.',
+    'q1':'Is it really free?','q1a':'Yes — <b>100% free</b>, no ads, no account, no subscription. All 62,169 hadith, translations and features unlock the moment you install.','q2':'Do I need internet after install?','q2a':'No. All data is stored locally (SQLite). AI search, translations, grades and commentary <b>work fully offline</b>.','q3':'How big, and what are the requirements?','q3a':'Download is <b>± 0.7–1.1 GB</b> (full dataset). Requires <b>Windows 10/11 (64-bit)</b> and <b>4 GB RAM minimum</b>. For <b>Android (beta)</b>: 1.5 MB APK; full data is downloaded inside the app. The macOS (Apple Silicon) version is coming soon.','q4':'Which books are included?','q4a':'<b>Kutub al-Tis\'ah</b> — Sahih Bukhari, Sahih Muslim, Abu Dawud, Tirmidhi, Nasa\'i, Ibn Majah, Musnad Ahmad, Sunan Darimi and Muwatta\' Malik. With <b>31,322 chapters</b>.','q5':'What is the difference between Store, EXE and ZIP?','q5a':'<b>Store</b> — automatic updates. <b>EXE</b> — manual installer. <b>ZIP</b> — portable, no installation (delete the folder to remove). All contain the same data.','q6':'Does it give fatwas or rulings?','q6a':'No. It is a <b>text reference only</b> — hadith text, translations, grades and short commentary as in the sources. For fiqh decisions, consult qualified scholars.',
     'k9':'Contact','h9':'Questions, suggestions or issues?','p9':'We are happy to help. All code on GitHub — fork, contribute and use it.',
     'pt1':'Pustaka Hadith · Selangor, Malaysia','pt2':'“Trust in Allah, trust in yourself, and never stop.”','ct1':'Email','ct2':'GitHub','ct3':'Open Source','ct3t':'MIT licensed — use, modify and redistribute with attribution',
     'f-n':'Name','f-e':'Email','f-s':'Subject','f-m':'Message','f-b':'Send Message',
@@ -2441,7 +2538,21 @@ const I18N={
     "bio2-v":"<p>PustakaHadith grew out of years of personal research. This desktop app itself was first developed in <b>May 2026</b> and reached <b>version 1.0.3 on the Microsoft Store</b> in early <b>October 2026</b> — about five months from first code to public release.</p><p>Built with <b>Python + PyQt5</b> for the Windows desktop interface, with data stored locally in <b>SQLite + FTS5</b> (full text index) and the <b>FAISS + e5-small</b> vector index for meaning search. In short:</p><table class=\"bio-stats\"><tr><td>62,169 hadiths</td><td>9 Kutub al-Tis'ah books, Arabic text + Malay/Indonesian/English translations</td></tr><tr><td>63,930 grading records</td><td>Sahih / Hasan / Da'if per scholars' assessment</td></tr><tr><td>31,322 chapter divisions</td><td>topic navigation</td></tr><tr><td>4,237 commentaries</td><td>from SemakHadis.com (with attribution)</td></tr><tr><td>2 search layers</td><td>keyword (FTS5) <b>and</b> meaning (AI) running together</td></tr><tr><td>0 internet dependency</td><td>after installation, everything runs offline</td></tr></table><p>Quality is never left to chance: every release passes <b>381 automatic checks</b> in <b>semak.py</b> (15 sections) — hadith counts, data map consistency, screen layout tests, visual regression tests, down to language checks so documentation stays in Malaysian Malay.</p>",
     "bio-note":"This page was compiled from the publisher's LinkedIn profile and the development history of the <b>PustakaHadith/PustakaHadith</b> repo (SESI.md, README.md).",
     'f-lic':'Data License','f-bio':'Publisher Profile','lic-close-aria':'Close','bio-close-aria':'Close',
-    'toTop':'Back to top'
+    'toTop':'Back to top',
+    'k-and':'Android · Beta',
+    'and-badge1':'PUBLIC BETA','and-badge2':'Under development &amp; testing',
+    'h-and':'Now on your phone — <span class="grad">beta</span>',
+    'p-and':'The Android version of PustakaHadith is under development and in beta testing. The beta APK is available to download now; Google Play is coming soon.',
+    'and-l1':'Keyword &amp; AI Meaning search, 9 books and 31,322 chapters',
+    'and-l2':'Offline after downloading data (292 MB) and meaning-search assets (161 MB) in Settings',
+    'and-l3':'Free — no account, no ads, no analytics',
+    'and-cta1':'Download Beta APK (1.5 MB)','and-cta2':'Open the web version (PWA)',
+    'and-note':'For Android 7.0+. Install from the APK file — allow "Install unknown apps". Beta version: bugs are possible, feedback is very welcome. <b>Google Play: coming soon.</b>',
+    'and-b-title':'Android — Beta 0.1.0-beta.2','and-b-tag':'BETA',
+    'and-b-p':'Under development &amp; beta testing. 1.5 MB APK for Android 7.0+ — install from the APK file (allow "Install unknown apps"). <b>Google Play coming soon.</b>',
+    'and-b-cta':'Download Beta APK','and-b-cta2':'Open web version (PWA)',
+    'q7':'Is there an Android version?',
+    'q7a':'Yes — but it is still <b>beta (under development &amp; testing)</b>. Download the <b>beta APK (1.5 MB)</b> in the Download section, or use it directly in your phone browser: <b>app.pustakahadith.my</b>. The Google Play version is coming soon.'
   }
 };
 function setLang(l){

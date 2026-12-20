@@ -1,0 +1,2730 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/x-icon" href="../../landing-page/favicon.ico">
+<link rel="apple-touch-icon" href="../../landing-page/apple-touch-icon.png">
+<title>PustakaHadith — Perpustakaan Digital Hadis | 62,169 Hadis &amp; 9 Kitab</title>
+<meta name="description" content="PustakaHadith: perpustakaan digital 62,169 hadis daripada 9 kitab utama (Kutub al-Tis'ah) dengan carian makna AI, terjemahan 4 bahasa, darjat ulama dan syarah — berfungsi penuh tanpa internet.">
+<link rel="canonical" href="https://pustakahadith.my">
+<!-- manifest tidak digunakan dalam mockup -->
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pustakahadith.my">
+<meta property="og:title" content="PustakaHadith — 62,169 Hadis dari 9 Kitab Utama">
+<meta property="og:description" content="Perpustakaan digital hadis percuma: 62,169 hadis, 9 kitab, carian makna AI, terjemahan 4 bahasa, darjat ulama dan syarah — semua offline.">
+<meta property="og:image" content="https://pustakahadith.my/img/og-pustakahadith.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PustakaHadith — 62,169 hadis daripada 9 kitab, berfungsi tanpa internet">
+<meta property="og:locale" content="ms_MY">
+<meta property="og:site_name" content="PustakaHadith">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PustakaHadith — Perpustakaan Digital Hadis">
+<meta name="twitter:description" content="62,169 hadis, 9 kitab, 4 bahasa — berfungsi sepenuhnya tanpa internet.">
+<meta name="twitter:image" content="https://pustakahadith.my/img/og-pustakahadith.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="../../landing-page/img/app-home.webp" fetchpriority="high">
+
+<style>
+/* ============================================================
+   PUSTAKA HADITH — pro mockup v2
+   Sistem: token → asas → komponen → seksyen → responsif
+   ============================================================ */
+
+/* ---------- 1. TOKEN ---------- */
+:root{
+  /* permukaan */
+  --bg:#060C11;
+  --bg-2:#08111A;
+  --surface:#0C1720;
+  --surface-2:#111F2B;
+  --glass:rgba(255,255,255,.035);
+  --glass-2:rgba(255,255,255,.055);
+  /* garis */
+  --line:rgba(255,255,255,.075);
+  --line-2:rgba(255,255,255,.14);
+  /* jenama */
+  --brand:#3EC9B0;
+  --brand-hi:#7FE3D0;
+  --brand-dim:rgba(62,201,176,.13);
+  --brand-line:rgba(62,201,176,.28);
+  --gold:#DCB673;
+  --gold-line:rgba(220,182,115,.26);
+  /* teks */
+  --txt:#E9F2F5;
+  --txt-2:#A9C0CB;
+  --txt-3:#75909C;
+  /* bentuk */
+  --r-xs:8px; --r-sm:12px; --r:16px; --r-lg:22px; --r-xl:28px;
+  /* rentak */
+  --s-1:8px; --s-2:16px; --s-3:24px; --s-4:32px; --s-5:48px; --s-6:64px; --s-7:96px; --s-8:128px;
+  --max:1200px;
+  --nav-h:70px;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --shadow-1:0 1px 2px rgba(0,0,0,.4);
+  --shadow-2:0 18px 44px -18px rgba(0,0,0,.75);
+  --shadow-3:0 40px 90px -30px rgba(0,0,0,.85);
+}
+
+/* ---------- 2. ASAS ---------- */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 16px);-webkit-text-size-adjust:100%}
+body{
+  font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  background:var(--bg);color:var(--txt);
+  line-height:1.65;overflow-x:hidden;
+  font-feature-settings:"ss01","cv01";
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+::selection{background:rgba(62,201,176,.28);color:#fff}
+:focus-visible{outline:2px solid var(--brand);outline-offset:3px;border-radius:6px}
+.wrap{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:24px}
+.ar{font-family:'Amiri','Times New Roman',serif;line-height:2}
+.serif{font-family:'Newsreader',Georgia,serif}
+.num{font-variant-numeric:tabular-nums}
+
+/* latar berasas */
+.bg{position:fixed;inset:0;z-index:-3;pointer-events:none}
+.bg{position:fixed;inset:0;z-index:-3;pointer-events:none}
+/* bola dunia — asas, paling bawah */
+.bg-globe{
+  z-index:-5;
+  background:url('../../landing-page/img/bg-globe.webp') center top/cover no-repeat;
+  opacity:.70;
+  filter:saturate(.82) contrast(1.03);
+  -webkit-mask-image:radial-gradient(125% 95% at 74% 26%,#000 0%,rgba(0,0,0,.92) 42%,rgba(0,0,0,.55) 72%,transparent 100%);
+  mask-image:radial-gradient(125% 95% at 74% 26%,#000 0%,rgba(0,0,0,.92) 42%,rgba(0,0,0,.55) 72%,transparent 100%);
+}
+.bg-veil{
+  z-index:-4;
+  background:
+    linear-gradient(90deg,rgba(6,12,17,.82) 0%,rgba(6,12,17,.58) 38%,rgba(6,12,17,.22) 72%,rgba(6,12,17,.34) 100%),
+    linear-gradient(180deg,rgba(6,12,17,.30) 0%,rgba(6,12,17,.18) 26%,rgba(6,12,17,.66) 70%,rgba(6,12,17,.95) 100%);
+}
+.bg-grid{
+  background-image:
+    linear-gradient(rgba(255,255,255,.030) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.030) 1px,transparent 1px);
+  background-size:72px 72px;
+  background-position:center top;
+  -webkit-mask-image:radial-gradient(120% 70% at 50% 0%,#000 0%,transparent 78%);
+  mask-image:radial-gradient(120% 70% at 50% 0%,#000 0%,transparent 78%);
+}
+.bg-glow{background:
+  radial-gradient(760px 420px at 18% 4%,rgba(62,201,176,.16),transparent 62%),
+  radial-gradient(680px 420px at 84% 12%,rgba(220,182,115,.10),transparent 60%),
+  radial-gradient(900px 600px at 50% 100%,rgba(62,201,176,.07),transparent 70%);
+}
+.bg-noise{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+  opacity:.30;mix-blend-mode:overlay;
+}
+
+/* ---------- 3. KOMPONEN ---------- */
+.kicker{
+  display:inline-flex;align-items:center;gap:9px;
+  font-size:.72rem;font-weight:700;letter-spacing:.20em;text-transform:uppercase;
+  color:var(--brand);
+}
+.kicker::before{content:'';width:22px;height:1px;background:linear-gradient(90deg,transparent,var(--brand))}
+.sec{padding:var(--s-8) 0;position:relative}
+.sec-head{max-width:720px;margin-bottom:var(--s-6)}
+.sec-head.center{margin-inline:auto;text-align:center}
+.sec-head.center .kicker::before{display:none}
+.sec-head h2{
+  font-size:clamp(1.85rem,3.6vw,2.85rem);font-weight:800;line-height:1.12;
+  letter-spacing:-.02em;margin:14px 0 16px;
+}
+.sec-head p{color:var(--txt-2);font-size:1.05rem;max-width:62ch}
+.sec-head.center p{margin-inline:auto}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  font-weight:700;font-size:.95rem;letter-spacing:-.01em;
+  padding:14px 24px;border-radius:999px;
+  transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s,border-color .25s,color .25s;
+  border:1px solid transparent;white-space:nowrap;
+}
+.btn svg{width:17px;height:17px;flex:none}
+.btn-p{background:linear-gradient(135deg,var(--brand),#2BB39A);color:#04211C;box-shadow:0 10px 30px -12px rgba(62,201,176,.75)}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 20px 44px -14px rgba(62,201,176,.85);background:linear-gradient(135deg,var(--brand-hi),var(--brand))}
+.btn-g{background:var(--glass);color:var(--txt);border-color:var(--line-2);backdrop-filter:blur(8px)}
+.btn-g:hover{transform:translateY(-2px);border-color:var(--brand-line);color:var(--brand-hi);background:var(--brand-dim)}
+.btn-sm{padding:10px 18px;font-size:.86rem}
+
+.card{
+  background:linear-gradient(180deg,var(--glass-2),var(--glass));
+  border:1px solid var(--line);border-radius:var(--r-lg);
+  position:relative;overflow:hidden;
+}
+
+/* ---------- 4. NAV ---------- */
+.progress{position:fixed;top:0;left:0;height:2px;width:0;z-index:60;
+  background:linear-gradient(90deg,var(--brand),var(--gold));transition:width .1s linear}
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:50;height:var(--nav-h);
+  display:flex;align-items:center;
+  transition:background .3s,border-color .3s,box-shadow .3s;
+  border-bottom:1px solid transparent;
+}
+nav.solid{background:rgba(6,12,17,.78);backdrop-filter:blur(16px) saturate(150%);border-bottom-color:var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:var(--s-3);width:100%}
+.brand{display:flex;align-items:center;gap:11px}
+.brand img{width:40px;height:40px;border-radius:11px;box-shadow:var(--shadow-1)}
+.brand b{font-size:1.12rem;font-weight:800;letter-spacing:-.02em}
+.brand b i{font-style:normal;font-weight:400;color:var(--brand-hi)}
+.links{display:flex;align-items:center;gap:4px}
+.links a{
+  position:relative;padding:9px 13px;border-radius:999px;
+  font-size:.875rem;font-weight:500;color:var(--txt-2);
+  transition:color .2s,background .2s;
+}
+.links a:hover{color:var(--txt);background:var(--glass)}
+.nav-right{display:flex;align-items:center;gap:12px}
+.lang{display:flex;align-items:center;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--glass)}
+.lang button{padding:5px 11px;border-radius:999px;font-size:.75rem;font-weight:700;color:var(--txt-3);letter-spacing:.04em;transition:all .2s}
+.lang button.on{background:var(--brand-dim);color:var(--brand-hi);box-shadow:inset 0 0 0 1px var(--brand-line)}
+.lang span{color:var(--line-2);font-size:.72rem}
+.gh{width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;color:var(--txt-2);transition:all .25s}
+.gh:hover{color:var(--txt);border-color:var(--brand-line);background:var(--brand-dim);transform:translateY(-2px)}
+.gh svg{width:18px;height:18px}
+.burger{display:none;width:40px;height:40px;border:1px solid var(--line);border-radius:10px;color:var(--txt)}
+.burger svg{width:20px;height:20px}
+.mobile{display:none;border-top:1px solid var(--line);background:rgba(6,12,17,.97);backdrop-filter:blur(16px)}
+.mobile.open{display:block}
+.mobile a{display:block;padding:14px 24px;border-bottom:1px solid var(--line);color:var(--txt-2);font-weight:500}
+.mobile a:hover{color:var(--brand-hi);background:var(--glass)}
+
+/* ---------- 5. HERO ---------- */
+.hero{position:relative;padding:calc(var(--nav-h) + 72px) 0 var(--s-7)}
+.hero-grid{display:grid;grid-template-columns:.78fr 1.22fr;gap:40px;align-items:center}
+.badge{
+  display:inline-flex;align-items:center;gap:9px;margin-bottom:26px;
+  padding:7px 14px 7px 10px;border-radius:999px;
+  background:var(--brand-dim);border:1px solid var(--brand-line);
+  font-size:.76rem;font-weight:600;color:var(--brand-hi);letter-spacing:.01em;
+}
+.badge .dot{width:7px;height:7px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 4px rgba(62,201,176,.16);animation:pulse 2.4s var(--ease) infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 3px rgba(62,201,176,.18)}50%{box-shadow:0 0 0 7px rgba(62,201,176,0)}}
+h1{font-size:clamp(2.5rem,5.4vw,4.15rem);font-weight:800;line-height:1.05;letter-spacing:-.035em}
+h1 .grad{background:linear-gradient(100deg,var(--brand-hi) 0%,var(--brand) 42%,var(--gold) 92%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p.lead{color:var(--txt-2);font-size:1.09rem;line-height:1.72;max-width:52ch;margin:22px 0 34px}
+.hero p.lead b{color:var(--txt);font-weight:600}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:44px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);
+  border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.stats div{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012));padding:18px 16px}
+.stats b{display:block;font-size:1.42rem;font-weight:800;letter-spacing:-.03em;color:#fff;line-height:1.15}
+.stats span{font-size:.74rem;color:var(--txt-3);letter-spacing:.02em}
+
+/* mockup aplikasi */
+.shot-wrap{position:relative}
+.shot-wrap::before{
+  content:'';position:absolute;inset:-14% -8% -8%;z-index:-1;
+  background:radial-gradient(60% 55% at 50% 45%,rgba(62,201,176,.22),transparent 70%);
+  filter:blur(24px);
+}
+.win{
+  border:1px solid var(--line-2);border-radius:var(--r-xl);overflow:hidden;
+  background:var(--surface);box-shadow:var(--shadow-3);
+  transform:perspective(1600px) rotateY(-3deg) rotateX(1deg);
+  transition:transform .7s var(--ease);
+}
+.shot-wrap:hover .win{transform:perspective(1600px) rotateY(-1deg) rotateX(0)}
+.win-bar{display:flex;align-items:center;gap:8px;padding:11px 14px;background:rgba(255,255,255,.028);border-bottom:1px solid var(--line)}
+.win-bar i{width:9px;height:9px;border-radius:50%}
+.win-bar i:nth-child(1){background:#E5746B}.win-bar i:nth-child(2){background:#DCB673}.win-bar i:nth-child(3){background:#4FB884}
+.win-bar em{margin-left:8px;font-style:normal;font-size:.72rem;color:var(--txt-3);letter-spacing:.02em}
+.win img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top}
+.chip{
+  position:absolute;display:flex;align-items:center;gap:9px;
+  padding:10px 16px;border-radius:14px;font-size:.8rem;font-weight:600;
+  background:rgba(12,23,32,.9);border:1px solid var(--line-2);
+  backdrop-filter:blur(10px);box-shadow:var(--shadow-2);color:var(--txt-2);
+}
+.chip b{color:var(--brand-hi);font-weight:700}
+.chip i{width:6px;height:6px;border-radius:50%;background:var(--brand);flex:none}
+.chip.a{top:26px;left:-26px;animation:bob 6s ease-in-out infinite}
+.chip.b{bottom:44px;right:-22px;animation:bob 7s ease-in-out .9s infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+/* ---------- 6. MARQUEE ---------- */
+.marq{border-block:1px solid var(--line);background:rgba(255,255,255,.012);overflow:hidden;padding:18px 0}
+.marq-track{display:flex;gap:56px;width:max-content;animation:slide 42s linear infinite}
+.marq:hover .marq-track{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+.marq-track span{font-family:'Amiri',serif;font-size:1.05rem;color:var(--txt-3);white-space:nowrap;display:flex;align-items:center;gap:56px}
+.marq-track span::after{content:'';width:4px;height:4px;border-radius:50%;background:var(--brand);opacity:.6}
+
+/* ---------- 7. LANGKAH ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-3);position:relative}
+.step{padding:30px 28px 32px;transition:transform .35s var(--ease),border-color .35s}
+.step:hover{transform:translateY(-4px);border-color:var(--brand-line)}
+.step-n{
+  display:grid;place-items:center;width:44px;height:44px;border-radius:12px;
+  background:linear-gradient(140deg,var(--brand),#2BB39A);color:#04211C;
+  font-weight:800;font-size:1.02rem;margin-bottom:20px;box-shadow:0 10px 24px -10px rgba(62,201,176,.7);
+}
+.step h3{font-size:1.12rem;font-weight:700;letter-spacing:-.015em;margin-bottom:9px}
+.step p{color:var(--txt-2);font-size:.94rem}
+.step .meta{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:.78rem;color:var(--txt-3);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+
+/* ---------- 8. SHOWCASE ---------- */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:36px}
+.tabs button{
+  padding:9px 18px;border-radius:999px;font-size:.88rem;font-weight:600;color:var(--txt-2);
+  border:1px solid var(--line);background:var(--glass);transition:all .22s var(--ease);
+}
+.tabs button:hover{color:var(--txt);border-color:var(--line-2);transform:translateY(-1px)}
+.tabs button.on{background:var(--brand);border-color:var(--brand);color:#04211C}
+.stage{position:relative;max-width:960px;margin-inline:auto}
+.pane{display:none}
+.pane.on{display:block;animation:slideInLeft .5s var(--ease)}
+.pane.out{display:block;position:absolute;inset:0;animation:slideOutRight .5s var(--ease) forwards;pointer-events:none}
+@keyframes slideInLeft{from{transform:translateX(-100%);opacity:0}to{transform:translateX(0);opacity:1}}
+@keyframes slideOutRight{from{transform:translateX(0);opacity:1}to{transform:translateX(100%);opacity:0}}
+.pane .frame{border:1px solid var(--line-2);border-radius:var(--r-xl);overflow:hidden;box-shadow:var(--shadow-3);background:var(--surface)}
+.pane img{width:100%;height:auto;aspect-ratio:16/9.6;object-fit:cover;object-position:top}
+.pane figcaption{margin-top:18px;text-align:center;color:var(--txt-3);font-size:.92rem}
+.pane figcaption b{color:var(--brand-hi);font-weight:600}
+
+/* ---------- 9. BENTO CIRI ---------- */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--s-3)}
+.feat{grid-column:span 2;padding:30px 28px 32px;transition:transform .35s var(--ease),border-color .35s}
+.feat.wide{grid-column:span 3}
+.feat.tall{grid-column:span 3}
+.feat:hover{transform:translateY(-4px);border-color:var(--brand-line)}
+.feat .ico{
+  width:42px;height:42px;border-radius:12px;display:grid;place-items:center;margin-bottom:18px;
+  background:var(--brand-dim);border:1px solid var(--brand-line);color:var(--brand);
+}
+.feat.gold .ico{background:rgba(220,182,115,.12);border-color:var(--gold-line);color:var(--gold)}
+.feat .ico svg{width:20px;height:20px}
+.feat h3{font-size:1.06rem;font-weight:700;letter-spacing:-.015em;margin-bottom:9px}
+.feat p{color:var(--txt-2);font-size:.93rem}
+.feat .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+.feat .tags span{
+  font-size:.72rem;font-weight:600;letter-spacing:.03em;color:var(--txt-3);
+  padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.02);
+}
+.langs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:20px}
+.langs div{padding:12px 14px;border:1px solid var(--line);border-radius:var(--r-sm);background:rgba(255,255,255,.02)}
+.langs b{display:block;font-size:.88rem}
+.langs em{font-style:normal;font-size:.74rem;color:var(--txt-3)}
+.meter{height:6px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden;margin-top:9px}
+.meter i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--brand),var(--brand-hi))}
+.dl-row{display:flex;justify-content:space-between;font-size:.86rem;padding:9px 0;border-bottom:1px dashed var(--line)}
+.dl-row:last-child{border:0}
+.dl-row b{font-weight:700}
+.dl-row span{color:var(--txt-3);font-weight:600}
+
+/* ---------- 10. RAK KITA B ---------- */
+.rak{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--s-3)}
+.book{
+  padding:20px 18px 22px;border-radius:var(--r);text-align:center;
+  background:linear-gradient(180deg,var(--glass-2),var(--glass));
+  border:1px solid var(--line);
+  transition:transform .4s var(--ease),border-color .4s,box-shadow .4s;
+}
+.book:hover{transform:translateY(-6px);border-color:var(--brand-line);box-shadow:var(--shadow-2)}
+.book img{width:74%;margin:0 auto 16px;border-radius:8px;box-shadow:0 12px 26px -12px rgba(0,0,0,.9);aspect-ratio:3/4.2;object-fit:cover}
+.book h4{font-size:.94rem;font-weight:700;letter-spacing:-.01em;margin-bottom:5px}
+.book .ar{font-size:1rem;color:var(--brand);margin-bottom:6px}
+.book p{font-size:.76rem;color:var(--txt-3)}
+.book .n{display:inline-block;margin-top:12px;font-size:.7rem;font-weight:700;letter-spacing:.05em;
+  padding:4px 9px;border-radius:999px;background:var(--brand-dim);color:var(--brand-hi);border:1px solid var(--brand-line)}
+
+/* ---------- 11. KEDUDUKAN JUJUR ---------- */
+.honest{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-3)}
+.honest .card{padding:28px 26px 30px;border-style:dashed}
+.honest .card:hover{border-color:var(--gold-line)}
+.honest .ico{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;margin-bottom:16px;
+  background:rgba(220,182,115,.1);border:1px solid var(--gold-line);color:var(--gold)}
+.honest .ico svg{width:19px;height:19px}
+.honest h3{font-size:1.02rem;font-weight:700;margin-bottom:8px}
+.honest p{color:var(--txt-2);font-size:.91rem}
+.honest .no{margin-top:14px;font-size:.79rem;font-weight:600;color:var(--gold)}
+
+.note{margin-top:var(--s-3);padding:20px 24px;border-radius:var(--r);border:1px solid var(--line);
+  background:var(--glass);font-size:.9rem;color:var(--txt-2);border-left:3px solid var(--gold)}
+.note b{color:var(--txt)}
+
+/* ---------- 12. JALUR STATISTIK ---------- */
+.band{position:relative;overflow:hidden;border-block:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(62,201,176,.05),rgba(255,255,255,.012))}
+.band-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s-4);padding:var(--s-6) 0}
+.band-grid div{text-align:center}
+.band-grid b{display:block;font-size:clamp(1.9rem,4vw,2.9rem);font-weight:800;letter-spacing:-.04em;line-height:1;
+  background:linear-gradient(120deg,#fff,#9FD8CC);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.band-grid span{display:block;margin-top:10px;font-size:.82rem;color:var(--txt-3);letter-spacing:.04em;text-transform:uppercase;font-weight:600}
+
+/* ---------- 13. KEMAS KINI ---------- */
+.rel{display:grid;grid-template-columns:1.15fr .85fr;gap:var(--s-3);align-items:stretch}
+.rel-main{padding:32px 30px}
+.rel-top{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:20px}
+.pill{font-size:.72rem;font-weight:700;letter-spacing:.08em;padding:5px 11px;border-radius:999px;
+  background:var(--brand);color:#04211C}
+.pill.ghost{background:transparent;color:var(--txt-3);border:1px solid var(--line)}
+.rel-top time{font-size:.82rem;color:var(--txt-3)}
+.rel-main h3{font-size:1.45rem;font-weight:800;letter-spacing:-.025em;margin-bottom:24px}
+.tl{list-style:none;display:grid;gap:2px}
+.tl li{position:relative;padding:11px 0 11px 30px;border-bottom:1px solid var(--line);font-size:.93rem;color:var(--txt-2)}
+.tl li:last-child{border:0}
+.tl li::before{content:'✓';position:absolute;left:0;top:11px;color:var(--brand);font-weight:700}
+.rel-side{padding:28px 26px;display:flex;flex-direction:column;gap:18px}
+.rel-side h4{font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--txt-3)}
+.tl-d{list-style:none;display:grid;gap:12px}
+.tl-d li{display:flex;justify-content:space-between;gap:12px;font-size:.88rem;color:var(--txt-2)}
+.tl-d b{font-weight:700;color:var(--txt)}
+.rel-side .btn{margin-top:auto;align-self:flex-start}
+
+/* ---------- 14. MUAT TURUN ---------- */
+.dl{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-3)}
+.dl-card{padding:30px 28px 32px;display:flex;flex-direction:column;transition:transform .35s var(--ease),border-color .35s}
+.dl-card:hover{transform:translateY(-5px);border-color:var(--brand-line)}
+.dl-card.hero{border-color:var(--brand-line);background:linear-gradient(180deg,rgba(62,201,176,.09),rgba(255,255,255,.02))}
+.dl-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.dl-head .ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
+  background:var(--brand-dim);border:1px solid var(--brand-line);color:var(--brand);flex:none}
+.dl-head .ico svg{width:19px;height:19px}
+.dl-head b{font-size:1.02rem;font-weight:700;letter-spacing:-.015em}
+.dl-card p{color:var(--txt-2);font-size:.92rem;flex:1}
+.z7-link{display:inline-block;margin-top:10px;font-size:.84rem;font-weight:650;color:var(--brand-hi);text-decoration:underline;text-underline-offset:3px}
+.z7-link:hover{color:var(--brand)}
+#z7-dialog{border:1px solid var(--line-2);border-radius:var(--r-xl);background:var(--surface);color:var(--txt);max-width:520px;width:calc(100% - 40px);padding:28px 30px 30px;box-shadow:var(--shadow-3)}
+#z7-dialog[open]{position:fixed;inset:0;margin:auto}
+#z7-dialog::backdrop{background:rgba(2,12,10,.72);backdrop-filter:blur(6px)}
+#z7-dialog h3{margin:0 0 12px;font-size:1.15rem;font-weight:700;letter-spacing:-.015em}
+#z7-dialog p{color:var(--txt-2);font-size:.92rem;margin:0 0 14px}
+#z7-dialog ol{margin:0 0 20px;padding-left:20px;color:var(--txt-2);font-size:.9rem}
+#z7-dialog li{margin-bottom:6px}
+.z7-close{position:absolute;top:12px;right:14px;border:0;background:none;color:var(--txt-3);font-size:1.5rem;line-height:1;cursor:pointer}
+.z7-close:hover{color:var(--txt)}
+.spec{list-style:none;margin:18px 0 22px;display:grid;gap:8px}
+.spec li{display:flex;align-items:center;gap:9px;font-size:.85rem;color:var(--txt-2)}
+.spec li svg{width:15px;height:15px;color:var(--brand);flex:none}
+.ms-badge{margin-top:14px;border-radius:var(--r-xs);overflow:hidden;max-width:190px}
+.ms-badge img{width:100%}
+
+/* ---------- 15. FAQ ---------- */
+.faq{display:grid;gap:10px;max-width:860px;margin-inline:auto}
+.faq details{
+  border:1px solid var(--line);border-radius:var(--r);background:var(--glass);
+  transition:border-color .3s,background .3s;
+}
+.faq details[open]{border-color:var(--brand-line);background:var(--brand-dim)}
+.faq summary{
+  list-style:none;cursor:pointer;padding:19px 24px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  font-weight:600;font-size:.98rem;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .pm{position:relative;width:16px;height:16px;flex:none;color:var(--brand)}
+.faq summary .pm::before,.faq summary .pm::after{content:'';position:absolute;background:currentColor;border-radius:2px;transition:transform .3s var(--ease)}
+.faq summary .pm::before{left:0;top:7px;width:16px;height:2px}
+.faq summary .pm::after{left:7px;top:0;width:2px;height:16px}
+.faq details[open] summary .pm::after{transform:rotate(90deg)}
+.faq .ans{padding:0 24px 22px;color:var(--txt-2);font-size:.94rem;max-width:76ch}
+.faq .ans b{color:var(--txt)}
+
+/* ---------- 16. HUBUNGI ---------- */
+.ct{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-3)}
+.ct-card{padding:32px 30px}
+.ct-row{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)}
+.ct-row:last-child{border:0}
+.ct-row .ico{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex:none;
+  background:var(--brand-dim);border:1px solid var(--brand-line);color:var(--brand)}
+.ct-row .ico svg{width:18px;height:18px}
+.ct-row b{display:block;font-size:.93rem;font-weight:700}
+.ct-row span,.ct-row a{font-size:.88rem;color:var(--txt-2)}
+form{display:grid;gap:14px}
+label{display:grid;gap:7px;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--txt-3)}
+input,textarea{
+  width:100%;padding:13px 15px;border-radius:var(--r-sm);
+  background:rgba(255,255,255,.03);border:1px solid var(--line);color:var(--txt);
+  font:inherit;font-size:.94rem;transition:border-color .25s,background .25s;resize:vertical;
+}
+input::placeholder,textarea::placeholder{color:var(--txt-3)}
+input:focus,textarea:focus{outline:none;border-color:var(--brand-line);background:rgba(62,201,176,.05)}
+.publisher{display:flex;gap:20px;align-items:center;margin-bottom:24px}
+.publisher img{width:88px;height:88px;border-radius:20px;object-fit:cover;border:1px solid var(--line-2);flex:none}
+.publisher b{display:block;font-size:1.06rem;font-weight:700}
+.publisher span{font-size:.86rem;color:var(--txt-3)}
+.publisher p{margin-top:8px;font-family:'Newsreader',serif;font-style:italic;color:var(--txt-2);font-size:.95rem}
+
+/* ---------- 17. FOOTER ---------- */
+footer{border-top:1px solid var(--line);padding:var(--s-6) 0 var(--s-4);margin-top:var(--s-6);
+  background:linear-gradient(180deg,transparent,rgba(255,255,255,.015))}
+.foot{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:var(--s-4)}
+.foot-brand img{width:44px;height:44px;border-radius:12px;margin-bottom:16px}
+.foot-brand p{color:var(--txt-3);font-size:.87rem;max-width:34ch;margin-top:12px}
+.foot h5{font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--txt-3);margin-bottom:16px}
+.foot ul{list-style:none;display:grid;gap:10px}
+.foot a,.foot li{font-size:.89rem;color:var(--txt-2)}
+.foot a:hover{color:var(--brand-hi)}
+.legal{margin-top:var(--s-5);padding:20px 0 0;border-top:1px solid var(--line);
+  font-size:.79rem;color:var(--txt-3);line-height:1.7}
+
+/* ---------- 18. ANIMASI MASUK ---------- */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- 19. MODAL LESEN DATA & BIODATA PENERBIT ---------- */
+.lic-modal{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(4,10,16,.72);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s linear .25s}
+.lic-modal.open{opacity:1;visibility:visible;transition:opacity .25s,visibility 0s linear 0s}
+.lic-card{position:relative;width:100%;max-width:520px;max-height:85vh;overflow-y:auto;background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r);padding:28px 26px 24px;transform:translateY(14px);transition:transform .25s}
+.lic-modal.open .lic-card{transform:none}
+.lic-card .kicker{font-size:.72rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--brand);margin-bottom:6px}
+.lic-card h3{font-size:1.25rem;color:var(--txt);margin-bottom:14px}
+.lic-rows{display:flex;flex-direction:column;gap:12px}
+.lic-row{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-sm);padding:10px 14px}
+.lic-row b{display:block;font-size:.8rem;color:var(--brand-hi);margin-bottom:2px}
+.lic-row span{font-size:.86rem;color:var(--txt-2);line-height:1.55}
+.lic-row.bio-row>div{font-size:.88rem;color:var(--txt-2);line-height:1.65}
+.lic-row.bio-row>div b{display:inline;font-size:inherit;font-weight:700;color:var(--txt);margin-bottom:0}
+.lic-row.bio-row>div p{margin:0 0 10px}
+.lic-row.bio-row>div p:last-child{margin-bottom:0}
+.bio-stats{width:100%;border-collapse:collapse;margin:2px 0 10px}
+.bio-stats td{padding:6px 8px;border-bottom:1px solid var(--line);font-size:.83rem;line-height:1.5;color:var(--txt-2);vertical-align:top}
+.bio-stats td:first-child{width:42%;color:var(--txt);font-weight:700}
+.bio-stats tr:last-child td{border-bottom:0}
+.lic-note{margin-top:14px;font-size:.8rem;color:var(--txt-3);line-height:1.6}
+.lic-note a{color:var(--brand-hi)}
+.lic-x{position:absolute;top:12px;right:14px;width:32px;height:32px;border:0;border-radius:8px;background:transparent;color:var(--txt-3);font-size:1.3rem;cursor:pointer;transition:background .2s,color .2s}
+.lic-x:hover{background:var(--surface-2);color:var(--txt)}
+.bio-top{display:flex;gap:16px;align-items:flex-start;margin-bottom:16px}
+.bio-foto{width:132px;height:176px;object-fit:cover;object-position:50% 22%;border-radius:14px;border:1px solid var(--line-2);flex:none}
+.bio-id b{display:block;font-size:1.02rem;color:var(--txt);line-height:1.3;margin-bottom:4px}
+.bio-id span{display:block;font-size:.85rem;color:var(--txt-2);line-height:1.55}
+.bio-id .bio-links{margin-top:6px;font-size:.82rem}
+.bio-id .bio-links a{color:var(--brand-hi)}
+.bio-quote{margin:10px 0 0;font-size:.86rem;font-style:italic;color:var(--txt-3);line-height:1.6}
+@media(max-width:520px){.bio-top{flex-direction:column;align-items:center;text-align:center}}
+@media(max-width:600px){
+  .lic-modal{padding:18px}
+  #bioModal .lic-card{max-width:376px;padding:22px 18px 20px}
+  .lic-row.bio-row>div{font-size:.95rem;line-height:1.72}
+  .lic-row.bio-row>div p{margin:0 0 12px}
+  .bio-foto{width:104px;height:139px}
+  .bio-stats,.bio-stats tbody,.bio-stats tr,.bio-stats td{display:block;width:auto}
+  .bio-stats tr{border-bottom:1px solid var(--line);padding:8px 0 9px}
+  .bio-stats tr:last-child{border-bottom:0}
+  .bio-stats td{border-bottom:0;padding:0}
+  .bio-stats td:first-child{width:auto;margin-bottom:3px}
+}
+@media(min-width:760px){
+  #bioModal .lic-card{max-width:880px;max-height:88vh;padding:34px 36px 30px}
+  #bioModal .lic-rows{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+  #bioModal .lic-row.bio-row>div{font-size:.93rem;line-height:1.7}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+
+/* ---------- 19. RESPONSIF ---------- */
+@media(max-width:1080px){
+  .hero-grid{gap:44px}
+  .bento{grid-template-columns:repeat(4,1fr)}
+  .feat,.feat.wide,.feat.tall{grid-column:span 2}
+  .rak{grid-template-columns:repeat(3,1fr)}
+}
+/* hero penuh ke tepi kanan skrin — imej apl lebih besar (desktop) */
+@media(min-width:1200px){
+  .hero .wrap{max-width:none;margin-inline:0;padding-left:calc(50% - 576px);padding-right:16px}
+}
+@media(max-width:920px){
+  :root{--s-8:88px;--s-7:72px;--s-6:52px}
+  .links{display:none}
+  .burger{display:grid;place-items:center}
+  .nav-right .btn-sm{display:none}
+  .hero{padding-top:calc(var(--nav-h) + 48px)}
+  .hero-grid{grid-template-columns:1fr;gap:56px}
+  .win{transform:none}
+  .shot-wrap:hover .win{transform:none}
+  .chip.a{left:-8px}.chip.b{right:-8px}
+  .steps,.honest,.dl{grid-template-columns:1fr}
+  .rel,.ct{grid-template-columns:1fr}
+  .band-grid{grid-template-columns:repeat(2,1fr);gap:var(--s-5)}
+  .foot{grid-template-columns:1fr 1fr;gap:var(--s-5)}
+}
+@media(max-width:640px){
+  :root{--s-8:72px}
+  .wrap{padding-inline:20px}
+  .bento{grid-template-columns:1fr}
+  .feat,.feat.wide,.feat.tall{grid-column:span 1}
+  .rak{grid-template-columns:repeat(2,1fr);gap:16px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .foot{grid-template-columns:1fr}
+  .chip{font-size:.74rem;padding:8px 13px}
+  .publisher{flex-direction:column;text-align:center}
+  .sec-head.center{text-align:left}
+  .sec-head.center p{margin-inline:0}
+}
+
+/* ---------- 20. KE ATAS ---------- */
+#toTop{
+  position:fixed; bottom:30px; right:30px; z-index:60;
+  width:48px; height:48px; border-radius:50%;
+  background:var(--brand); color:#06251F; border:none;
+  font-size:1.3rem; font-weight:800; cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+  opacity:0; transform:translateY(20px); pointer-events:none;
+  transition:all .3s var(--ease);
+  box-shadow:0 4px 20px rgba(62,201,176,.3);
+}
+#toTop.show{opacity:1; transform:translateY(0); pointer-events:auto}
+#toTop:hover{background:var(--brand-hi); transform:translateY(-3px); box-shadow:0 8px 30px rgba(62,201,176,.45)}
+
+/* ---------- 21. ANIMASI INTERAKTIF ---------- */
+.hero .badge,.hero h1,.hero .lead,.hero .cta,.hero .stats{animation:heroIn .8s var(--ease) both}
+.hero h1{animation-delay:.09s}
+.hero .lead{animation-delay:.18s}
+.hero .cta{animation-delay:.27s}
+.hero .stats{animation-delay:.36s}
+@keyframes heroIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.bg-glow{animation:glowDrift 18s ease-in-out infinite alternate}
+@keyframes glowDrift{from{transform:scale(1.05) translate3d(-1.2%,-.8%,0)}to{transform:scale(1.05) translate3d(1.2%,.8%,0)}}
+
+/* MOCKUP I - Obsidian: hitam arang + emas + foto Masjid an-Nabawi. */
+:root{
+ --bg:#08090B; --bg-2:#101216;
+ --surface:#111318; --surface-2:#181B21;
+ --glass:rgba(255,255,255,.045); --glass-2:rgba(255,255,255,.07);
+ --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.18);
+ --txt:#F2F4F6; --txt-2:#AEB6BF; --txt-3:#7C858F;
+ --gold:#E7C37B; --gold-line:rgba(231,195,123,.30);
+}
+body{background:var(--bg)!important}
+.bg-globe{
+ background-image:url('../../landing-page/img/nabawi.webp')!important;
+ background-size:1056px auto!important;
+ background-position:left 312px top -182px!important;
+ background-repeat:no-repeat!important;
+ background-color:#8A6A3A!important;
+ background-blend-mode:luminosity;
+ opacity:.95;
+ filter:contrast(1.22) saturate(.92) brightness(1.02);
+ -webkit-mask-image:radial-gradient(100% 95% at 84% 24%,#000 0%,rgba(0,0,0,.72) 46%,rgba(0,0,0,.28) 68%,transparent 84%)!important;
+ mask-image:radial-gradient(100% 95% at 84% 24%,#000 0%,rgba(0,0,0,.72) 46%,rgba(0,0,0,.28) 68%,transparent 84%)!important;
+ animation:photoZoom 46s ease-in-out infinite alternate!important}
+
+.bg-veil{background:
+ linear-gradient(180deg, rgba(8,9,11,0) 0%, rgba(8,9,11,0) 42%, var(--bg) 58%),
+ linear-gradient(180deg, rgba(8,9,11,.70) 0px, rgba(8,9,11,.16) 130px, rgba(8,9,11,0) 230px),
+ linear-gradient(90deg, rgba(8,9,11,.96) 0%, rgba(8,9,11,.88) 30%, rgba(8,9,11,.60) 46%, rgba(8,9,11,.20) 60%, rgba(8,9,11,.06) 76%, rgba(8,9,11,.12) 100%)!important}
+.bg-glow{background:
+ radial-gradient(920px 640px at 82% 6%, rgba(231,195,123,.18), transparent 62%),
+ radial-gradient(760px 560px at 6% -8%, rgba(62,201,176,.08), transparent 64%),
+ radial-gradient(1000px 700px at 50% 112%, rgba(231,195,123,.05), transparent 72%)!important}
+
+.bg-grid{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'120'%20height%3D'120'%20viewBox%3D'0%200%20120%20120'%3E%0A%3Cg%20fill%3D'none'%20stroke%3D'%23EBC77F'%20stroke-opacity%3D'.20'%20stroke-width%3D'1'%3E%0A%3Cpath%20d%3D'M60%204%20116%2060%2060%20116%204%2060Z'%2F%3E%0A%3Cpath%20d%3D'M22%2022H98V98H22Z'%2F%3E%0A%3Ccircle%20cx%3D'60'%20cy%3D'60'%20r%3D'20'%2F%3E%0A%3C%2Fg%3E%0A%3Cg%20fill%3D'none'%20stroke%3D'%233EC9B0'%20stroke-opacity%3D'.08'%20stroke-width%3D'1'%3E%0A%3Cpath%20d%3D'M60%200v120M0%2060h120'%2F%3E%0A%3C%2Fg%3E%3C%2Fsvg%3E")!important;background-size:120px 120px!important;background-position:0 0!important;
+ opacity:.85;
+ -webkit-mask-image:radial-gradient(115% 100% at 18% 0%,#000 0%,rgba(0,0,0,.65) 48%,transparent 82%)!important;
+ mask-image:radial-gradient(115% 100% at 18% 0%,#000 0%,rgba(0,0,0,.65) 48%,transparent 82%)!important;
+ animation:girihPan 96s linear infinite!important}
+@keyframes girihPan{to{background-position:120px 120px}}
+@keyframes photoZoom{from{transform:scale(1.01)}to{transform:scale(1.06)}}
+@media (prefers-reduced-motion: reduce){.bg-grid,.bg-globe,.bg-glow{animation:none!important}}
+.bg-noise{opacity:.18!important}
+/* Kad #ciri: gelapkan latar kad supaya teks kekal jelas di atas foto Nabawi yang terang. */
+#ciri .feat{
+ background:linear-gradient(180deg, rgba(9,10,13,.87), rgba(9,10,13,.70))!important;
+ border-color:rgba(255,255,255,.10)!important;
+ backdrop-filter:blur(10px) saturate(115%);
+ box-shadow:0 22px 44px -26px rgba(0,0,0,.92);
+}
+#ciri .feat:hover{
+ background:linear-gradient(180deg, rgba(9,10,13,.91), rgba(9,10,13,.76))!important;
+ border-color:rgba(62,201,176,.40)!important;
+}
+@media (max-width:900px){
+ .bg-globe{
+  opacity:.5!important;
+  background-size:840px auto!important;
+  background-position:right -120px top -160px!important;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 26%,rgba(0,0,0,.55) 42%,transparent 58%)!important;
+  mask-image:linear-gradient(180deg,#000 0%,#000 26%,rgba(0,0,0,.55) 42%,transparent 58%)!important;
+ }
+ .bg-veil{background:
+  linear-gradient(180deg, rgba(8,9,11,.55) 0px, rgba(8,9,11,.22) 120px, rgba(8,9,11,.05) 220px),
+  linear-gradient(90deg, rgba(8,9,11,.92) 0%, rgba(8,9,11,.78) 38%, rgba(8,9,11,.52) 66%, rgba(8,9,11,.40) 100%),
+  linear-gradient(180deg, rgba(8,9,11,0) 0%, rgba(8,9,11,.45) 62%, rgba(8,9,11,.92) 100%)!important}
+ .feat,.book,.dl-card{background:linear-gradient(180deg,rgba(10,11,14,.80),rgba(10,11,14,.64))!important;border-color:rgba(255,255,255,.12)!important;backdrop-filter:blur(8px)}
+}
+
+
+/* ---- Mod 9 Kitab: latar perpustakaan Islam lama ---- */
+/* ---- Mod 9 Kitab → Muat Turun: latar perpustakaan Islam lama ---- */
+.bg-lib{
+ position:fixed;inset:0;z-index:-2;pointer-events:none;
+ background:url('../../landing-page/img/qarawiyyin-library.webp') center 42%/cover no-repeat;
+ background-color:#4A3418;background-blend-mode:luminosity;
+ opacity:0;filter:contrast(1.06) brightness(.92);
+ transition:opacity 1.1s ease;
+}
+.bg-lib::after{
+ content:'';position:absolute;inset:0;
+ background:
+  linear-gradient(180deg, rgba(8,9,11,.72) 0%, rgba(8,9,11,.54) 26%, rgba(8,9,11,.58) 62%, rgba(8,9,11,.94) 100%),
+  linear-gradient(90deg, rgba(8,9,11,.55) 0%, rgba(8,9,11,.22) 42%, rgba(8,9,11,.12) 68%, rgba(8,9,11,.45) 100%),
+  radial-gradient(95% 75% at 74% 30%, rgba(231,195,123,.10), transparent 62%);
+}
+body.kitab-zone .book,
+body.kitab-zone .card,
+body.kitab-zone .dl-card,
+body.kitab-zone .rel-side{
+ background:linear-gradient(180deg, rgba(10,11,14,.76), rgba(10,11,14,.60))!important;
+ border-color:rgba(231,195,123,.20)!important;
+ backdrop-filter:blur(8px) saturate(120%);
+}
+.bg-globe{transition:opacity 1.1s ease}
+.bg-grid{transition:opacity 1.1s ease}
+body.kitab-zone .bg-lib{opacity:.9}
+body.kitab-zone .bg-globe{opacity:0!important}
+body.kitab-zone .bg-grid{opacity:.25!important}
+body.kitab-zone .bg-glow{opacity:.45}
+@media (prefers-reduced-motion: reduce){.bg-lib,.bg-globe,.bg-grid{transition:none!important}}
+
+/* ---- Mod senja: Masjid Uthmani (Bosphorus) ---- */
+.bg-mosque{
+ position:fixed;inset:0;z-index:-2;pointer-events:none;
+ background:url('../../landing-page/img/masjid-samar.webp') center 54%/cover no-repeat;
+ background-color:#3B2510;background-blend-mode:luminosity;
+ opacity:0;filter:contrast(1.06) saturate(.95) brightness(.94);
+ transition:opacity 1.4s ease;
+}
+.bg-mosque::after{
+ content:'';position:absolute;inset:0;
+ background:
+  linear-gradient(180deg, rgba(8,9,11,.44) 0%, rgba(8,9,11,.10) 30%, rgba(8,9,11,.22) 64%, rgba(8,9,11,.90) 100%),
+  radial-gradient(92% 74% at 58% 16%, rgba(231,195,123,.12), transparent 62%);
+}
+body.dusk-zone .bg-mosque{opacity:.95}
+body.dusk-zone .bg-lib{opacity:0}
+body.dusk-zone .bg-globe{opacity:0!important}
+body.dusk-zone .bg-grid{opacity:.20!important}
+body.dusk-zone .bg-glow{opacity:.42}
+body.dusk-zone .faq details{
+ background:rgba(10,11,14,.72);
+ border-color:rgba(231,195,123,.22);
+ backdrop-filter:blur(9px) saturate(120%);
+}
+body.dusk-zone .faq details[open]{
+ background:rgba(14,13,12,.82);
+ border-color:rgba(231,195,123,.42);
+}
+body.dusk-zone .ct-card{
+ background:linear-gradient(180deg,rgba(10,11,14,.80),rgba(10,11,14,.66))!important;
+ border-color:rgba(231,195,123,.20)!important;
+ backdrop-filter:blur(9px) saturate(120%);
+}
+body.dusk-zone footer{
+ background:linear-gradient(180deg,rgba(8,9,11,0) 0%,rgba(8,9,11,.55) 18%,rgba(8,9,11,.86) 60%,rgba(8,9,11,.94) 100%)!important;
+}
+/* Telefon: guna potret Sultan Ahmet (fotografer sama) supaya siluet kelihatan di atas kad. */
+@media (max-width:640px){
+ .bg-mosque{
+  background-image:url('../../landing-page/img/masjid-samar-mobile.webp');
+  background-size:auto 130%;
+  background-position:56% 100%;
+  filter:contrast(1.06) saturate(.95) brightness(1.02);
+ }
+ .bg-mosque::after{background:
+  linear-gradient(180deg, rgba(8,9,11,.36) 0%, rgba(8,9,11,.06) 20%, rgba(8,9,11,.20) 48%, rgba(8,9,11,.92) 100%),
+  radial-gradient(80% 50% at 60% 18%, rgba(231,195,123,.10), transparent 62%)}
+}
+@media (prefers-reduced-motion: reduce){.bg-mosque{transition:none!important}}
+
+
+/* ---- Muka depan kitab inline (v7) ---- */
+.book svg.cover{
+ display:block;width:74%;height:auto;margin:0 auto 16px;border-radius:8px;overflow:hidden;
+ aspect-ratio:3/4.2;
+ box-shadow:0 14px 30px -14px rgba(0,0,0,.95), 0 0 0 1px rgba(231,195,123,.18);
+ transition:transform .4s var(--ease), box-shadow .4s, filter .4s;
+}
+.book:hover svg.cover{
+ transform:translateY(-3px);filter:brightness(1.03);
+ box-shadow:0 20px 38px -16px rgba(0,0,0,.95), 0 0 0 1px rgba(231,195,123,.30);
+}
+.book svg.cover .ar-t,.book svg.cover .lt-t{filter:drop-shadow(0 2px 5px rgba(0,0,0,.5))}
+.book svg.cover .shine{opacity:0}
+@keyframes cover-shine{
+ 0%{opacity:0;transform:translateX(-420px)}
+ 18%{opacity:.15}
+ 65%{opacity:.15}
+ 100%{opacity:0;transform:translateX(780px)}
+}
+.book:hover svg.cover .shine{animation:cover-shine 1.15s ease-out}
+@media (prefers-reduced-motion: reduce){
+ .book:hover svg.cover{transform:none;filter:none}
+ .book:hover svg.cover .shine{animation:none;opacity:0!important}
+}
+
+/* ================= MOCKUP ANDROID (cadangan) ================= */
+.mock-tag{position:fixed;left:14px;bottom:14px;z-index:400;display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:rgba(10,11,14,.92);border:1px solid var(--gold-line);color:var(--gold);font-size:.72rem;font-weight:700;letter-spacing:.05em;backdrop-filter:blur(10px);box-shadow:var(--shadow-2);pointer-events:none}
+.mock-tag i{width:7px;height:7px;border-radius:50%;background:var(--gold);flex:none}
+@media(max-width:640px){.mock-tag{left:10px;bottom:10px;font-size:.64rem;padding:7px 11px;max-width:calc(100vw - 20px)}}
+
+#android{padding-top:0}
+.android-wrap{display:grid;grid-template-columns:1.04fr .96fr;gap:44px;align-items:center}
+.android-copy .kicker{margin-bottom:14px}
+.android-copy h2{font-size:clamp(1.85rem,3.4vw,2.7rem);font-weight:800;line-height:1.12;letter-spacing:-.02em;margin:12px 0 16px}
+.android-copy h2 .grad{background:linear-gradient(100deg,var(--brand-hi) 0%,var(--brand) 45%,var(--gold) 95%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.android-copy>p{color:var(--txt-2);font-size:1.03rem;max-width:54ch}
+.beta-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.pill.beta{background:rgba(231,195,123,.14);color:var(--gold);border:1px solid var(--gold-line)}
+.and-list{list-style:none;display:grid;gap:9px;margin:22px 0 26px}
+.and-list li{display:flex;gap:10px;align-items:flex-start;color:var(--txt-2);font-size:.93rem}
+.and-list li svg{width:16px;height:16px;color:var(--brand);flex:none;margin-top:4px}
+.and-cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+.and-note{font-size:.82rem;color:var(--txt-3);line-height:1.65;max-width:58ch}
+.and-note b{color:var(--txt-2)}
+.android-phones{position:relative;display:flex;justify-content:center;align-items:flex-start;min-height:520px}
+.android-phones::before{content:'';position:absolute;inset:4% 2% 0;background:radial-gradient(55% 55% at 55% 45%,rgba(62,201,176,.26),transparent 72%);filter:blur(28px);z-index:0}
+.phone{position:relative;z-index:1;flex:none;width:236px;padding:8px;border-radius:38px;background:linear-gradient(180deg,#1b2027,#0b0e13);border:1px solid rgba(255,255,255,.20);box-shadow:0 34px 70px -24px rgba(0,0,0,.95),0 0 0 1px rgba(0,0,0,.55)}
+.phone .layar{position:relative;border-radius:30px;overflow:hidden;aspect-ratio:390/844;background:#0b0f14}
+.phone .layar img{width:100%;height:auto;display:block}
+.phone .layar::before{content:'';position:absolute;top:8px;left:50%;transform:translateX(-50%);width:62px;height:16px;border-radius:999px;background:#05070a;z-index:2}
+.phone.belakang{width:204px;margin-top:58px;margin-left:-34px;opacity:.94}
+.and-banner{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:22px 26px;margin-bottom:24px;border-color:var(--brand-line);background:linear-gradient(180deg,rgba(62,201,176,.10),rgba(255,255,255,.02))}
+.and-banner .ico{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;flex:none;background:var(--brand-dim);border:1px solid var(--brand-line);color:var(--brand)}
+.and-banner .ico svg{width:22px;height:22px}
+.and-banner .txt{flex:1;min-width:240px}
+.and-banner .txt b{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:1.02rem;font-weight:700;letter-spacing:-.015em}
+.and-banner .txt p{color:var(--txt-2);font-size:.9rem;margin-top:4px;max-width:64ch}
+.and-banner .acts{display:flex;gap:10px;flex-wrap:wrap}
+.and-banner .pill{font-size:.64rem;letter-spacing:.08em}
+body.kitab-zone .and-banner,body.kitab-zone .android-copy,body.kitab-zone .phone{z-index:1}
+@media(max-width:920px){
+  .android-wrap{grid-template-columns:1fr;gap:36px}
+  .android-phones{min-height:0;margin-top:6px}
+  .phone{width:212px}.phone.belakang{width:180px;margin-top:48px;margin-left:-28px}
+}
+@media(max-width:420px){
+  .phone{width:182px;padding:6px;border-radius:32px}.phone .layar{border-radius:26px}
+  .phone.belakang{width:154px;margin-top:40px;margin-left:-22px}
+  .and-banner{padding:20px 18px}
+}
+@media(prefers-reduced-motion:reduce){.android-phones::before{animation:none}}
+
+</style>
+<meta name="theme-color" content="#3EC9B0">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "PustakaHadith",
+  "url": "https://pustakahadith.my/",
+  "description": "Perpustakaan digital 62,169 hadis daripada 9 kitab utama (Kutub al-Tis'ah), teks Arab penuh, terjemahan 4 bahasa, darjat ulama dan syarah, berfungsi sepenuhnya tanpa internet.",
+  "applicationCategory": "ReferenceApplication",
+  "applicationSubCategory": "Hadith library",
+  "operatingSystem": "Windows 10, Windows 11 (x64)",
+  "softwareVersion": "1.2.1",
+  "inLanguage": ["ms", "id", "en", "ar"],
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "MYR"
+  },
+  "downloadUrl": "https://pustakahadith.my/#muat-turun",
+  "installUrl": "https://github.com/PustakaHadith/PustakaHadith/releases",
+  "screenshot": "https://pustakahadith.my/img/og-pustakahadith.jpg",
+  "featureList": [
+    "62,169 hadis daripada 9 kitab",
+    "Carian makna dan kata kunci",
+    "Terjemahan 4 bahasa",
+    "Darjat ulama dan syarah",
+    "Berfungsi tanpa internet"
+  ],
+  "publisher": {
+    "@type": "Person",
+    "name": "Muhamad Khairullah Abd Wahab"
+  }
+}
+</script>
+<script>if(location.search.includes('static')){document.write('<style>.hero .badge,.hero h1,.hero .lead,.hero .cta,.hero .stats{animation:none!important;opacity:1!important;transform:none!important}.bg-glow,.bg-grid,.bg-globe{animation:none!important}.rv{opacity:1!important;transform:none!important}.hero .win{transform:none!important}</style>')}</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const kitab = document.getElementById('kitab');
+  if (!kitab) return;
+  // Zon berakhir selepas #muat-turun — iaitu apabila #soalan (Soalan Lazim) bermula.
+  const end = document.getElementById('soalan');
+  let queued = false;
+
+  const update = () => {
+    queued = false;
+    const vh = window.innerHeight || 800;
+    const k = kitab.getBoundingClientRect();
+    const e = end ? end.getBoundingClientRect() : null;
+    const on = k.top < vh * 0.45 && (!e || e.top > vh * 0.45);
+    document.body.classList.toggle('kitab-zone', on);
+    // Zon senja: bermula apabila #soalan hampir tiba, kekal hingga footer.
+    document.body.classList.toggle('dusk-zone', !!e && e.top < vh * 0.45);
+  };
+  const request = () => {
+    if (!queued) { queued = true; requestAnimationFrame(update); }
+  };
+  addEventListener('scroll', request, { passive: true });
+  addEventListener('resize', request, { passive: true });
+  update();
+
+  if (location.search.includes('state=soalan') && end) {
+    document.documentElement.style.scrollBehavior = 'auto';
+    requestAnimationFrame(() => {
+      const y = end.getBoundingClientRect().top + window.scrollY - (window.innerHeight * 0.10);
+      window.scrollTo(0, Math.max(0, y));
+      update();
+    });
+  }
+
+  if (location.search.includes('state=kitab')) {
+    document.body.classList.add('kitab-zone');
+    document.documentElement.style.scrollBehavior = 'auto';
+    requestAnimationFrame(() => {
+      window.scrollTo(0, kitab.getBoundingClientRect().top + window.scrollY);
+    });
+  }
+});
+</script>
+</head>
+
+<body>
+<div class="mock-tag"><i></i>MOCKUP · cadangan kemas kini Android (belum live)</div>
+<div class="bg bg-globe"></div>
+<div class="bg bg-veil"></div>
+<div class="bg bg-grid"></div>
+<div class="bg bg-glow"></div>
+<div class="bg bg-noise"></div>
+<div class="bg bg-lib"></div>
+<div class="bg bg-mosque"></div>
+<div class="progress" id="bar"></div>
+
+<!-- ============ NAV ============ -->
+<nav id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#">
+      <img src="../../landing-page/img/logo-96.png" alt="PustakaHadith">
+      <b>Pustaka<i>Hadith</i></b>
+    </a>
+    <div class="links">
+      <a href="#mula" data-i18n="nav1">Mula Pantas</a>
+      <a href="#tampil" data-i18n="nav2">Antaramuka</a>
+      <a href="#ciri" data-i18n="nav3">Ciri</a>
+      <a href="#kitab" data-i18n="nav4">9 Kitab</a>
+      <a href="#muat-turun" data-i18n="nav5">Muat Turun</a>
+      <a href="#soalan" data-i18n="nav6">Soalan</a>
+      <a href="#hubungi" data-i18n="nav7">Hubungi</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang" role="group" aria-label="Bahasa">
+        <button class="on" data-lang="ms">MS</button><span>|</span><button data-lang="en">EN</button>
+      </div>
+      <a class="gh" href="https://github.com/PustakaHadith/PustakaHadith" target="_blank" rel="noopener" aria-label="GitHub">
+        <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <a class="btn btn-p btn-sm" href="#muat-turun" data-i18n="cta-nav">Muat Turun</a>
+      <button class="burger" id="burger" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile" id="mobile">
+    <a href="#mula" data-i18n="nav1">Mula Pantas</a>
+    <a href="#tampil" data-i18n="nav2">Antaramuka</a>
+    <a href="#ciri" data-i18n="nav3">Ciri</a>
+    <a href="#kitab" data-i18n="nav4">9 Kitab</a>
+    <a href="#kemas-kini" data-i18n="nav7b">Kemas Kini</a>
+    <a href="#muat-turun" data-i18n="nav5">Muat Turun</a>
+    <a href="#soalan" data-i18n="nav6">Soalan</a>
+    <a href="#hubungi" data-i18n="nav7">Hubungi</a>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="badge"><i class="dot"></i><span data-i18n="hero-badge">v1.2.1 · Windows &amp; Android Beta</span></div>
+      <h1><span data-i18n="hero-t1">Perpustakaan Hadis</span><br><span class="grad" data-i18n="hero-t2">Tanpa Internet</span></h1>
+      <p class="lead" data-i18n="hero-lead">
+        <b>62,169 hadis</b> daripada 9 kitab Kutub al-Tis'ah — teks Arab penuh, terjemahan 4 bahasa,
+        darjat ulama dan syarah. Carian kata kunci <b>dan</b> carian makna AI berjalan serentak,
+        berfungsi sepenuhnya <b>tanpa internet</b>.
+      </p>
+      <div class="cta">
+        <a class="btn btn-p" href="#muat-turun">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19h16"/></svg>
+          <span data-i18n="cta-1">Muat Turun Percuma</span>
+        </a>
+        <a class="btn btn-g" href="#tampil">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z"/></svg>
+          <span data-i18n="cta-2">Lihat Antaramuka</span>
+        </a>
+      </div>
+      <div class="stats num">
+        <div><b data-count="62169" data-i18n-c="62,169">62,169</b><span data-i18n="st1">Hadis</span></div>
+        <div><b data-count="9">9</b><span data-i18n="st2">Kitab</span></div>
+        <div><b data-count="4">4</b><span data-i18n="st3">Bahasa</span></div>
+        <div><b data-count="63930">63,930</b><span data-i18n="st4">Rekod Darjat</span></div>
+      </div>
+    </div>
+
+    <div class="shot-wrap rv">
+      <div class="win">
+        <div class="win-bar"><i></i><i></i><i></i><em>PustakaHadith · Halaman Utama</em></div>
+        <img src="../../landing-page/img/app-home.webp" alt="Antaramuka PustakaHadith — halaman utama" fetchpriority="high" width="1366" height="768">
+      </div>
+      <div class="chip a"><i></i><span data-i18n="chip1">Carian makna AI</span> <b>FAISS</b></div>
+      <div class="chip b"><i></i><span data-i18n="chip2">Syarah &amp; darjat</span> <b>4,237</b></div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marq" aria-hidden="true">
+  <div class="marq-track">
+    <span>صحيح البخاري</span><span>صحيح مسلم</span><span>سنن أبي داود</span><span>جامع الترمذي</span>
+    <span>سنن النسائي</span><span>سنن ابن ماجه</span><span>مسند أحمد</span><span>سنن الدارمي</span><span>موطأ مالك</span>
+    <span>صحيح البخاري</span><span>صحيح مسلم</span><span>سنن أبي داود</span><span>جامع الترمذي</span>
+    <span>سنن النسائي</span><span>سنن ابن ماجه</span><span>مسند أحمد</span><span>سنن الدارمي</span><span>موطأ مالك</span>
+  </div>
+</div>
+
+<!-- ============ LANGKAH ============ -->
+<section class="sec" id="mula">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <span class="kicker" data-i18n="k1">Mula Pantas</span>
+      <h2 data-i18n="h1">Tiga langkah, terus guna</h2>
+      <p data-i18n="p1">Tiada pendaftaran, tiada Python, tiada konfigurasi. Pasang, cari, baca.</p>
+    </div>
+    <div class="steps">
+      <article class="card step rv">
+        <div class="step-n">1</div>
+        <h3 data-i18n="s1h">Muat Turun &amp; Pasang</h3>
+        <p data-i18n="s1p">Pilih Store, EXE atau ZIP. Klik sahaja — data hadis penuh (~1 GB) sudah disertakan dalam muat turun.</p>
+        <div class="meta">± 2 minit</div>
+      </article>
+      <article class="card step rv">
+        <div class="step-n">2</div>
+        <h3 data-i18n="s2h">Cari Ikut Makna</h3>
+        <p data-i18n="s2p">Tanya soalan biasa. Carian kata kunci (FTS5) dan carian semantik AI berjalan serentak, walaupun tanpa internet.</p>
+        <div class="meta">FTS5 · FAISS · e5-small</div>
+      </article>
+      <article class="card step rv">
+        <div class="step-n">3</div>
+        <h3 data-i18n="s3h">Baca &amp; Kongsi</h3>
+        <p data-i18n="s3p">Arab + 4 bahasa, darjat ulama, syarah ringkas. Simpan penanda buku atau kongsi terus ke WhatsApp.</p>
+        <div class="meta">Ctrl+G · B433</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SHOWCASE ============ -->
+<section class="sec" id="tampil" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <span class="kicker" data-i18n="k2">Antaramuka</span>
+      <h2 data-i18n="h2">Direka untuk membaca, bukan sekadar mencari</h2>
+      <p data-i18n="p2">Tema Aqua Glass, rak digital interaktif, susunan dwibahasa Arab–Melayu dan panel statistik yang bersih.</p>
+    </div>
+
+    <div class="tabs rv" role="tablist">
+      <button class="on" data-pane="p1" data-i18n="t1">Halaman Utama</button>
+      <button data-pane="p2" data-i18n="t2">Rak 9 Kitab</button>
+      <button data-pane="p3" data-i18n="t3">Senarai Hadis</button>
+      <button data-pane="p4" data-i18n="t4">Carian</button>
+      <button data-pane="p5" data-i18n="t5">Detail Hadis</button>
+    </div>
+
+    <div class="stage">
+      <figure class="pane on" id="p1"><div class="frame"><img loading="lazy" decoding="async" width="1366" height="768" src="../../landing-page/img/app-home.webp" alt="Halaman utama"></div><figcaption data-i18n="c1"><b>Split Command Center</b> — carian di tengah, jalan pantas & rak kitab di sisi</figcaption></figure>
+      <figure class="pane" id="p2"><div class="frame"><img loading="lazy" decoding="async" width="1366" height="768" src="../../landing-page/img/app-9kitab.webp" alt="Rak 9 kitab"></div><figcaption data-i18n="c2"><b>Rak Digital Interaktif</b> — jelajah semua 9 kitab seperti rak buku sebenar</figcaption></figure>
+      <figure class="pane" id="p3"><div class="frame"><img loading="lazy" decoding="async" width="1366" height="768" src="../../landing-page/img/app-senarai.webp" alt="Senarai hadis"></div><figcaption data-i18n="c3"><b>Senarai Hadis</b> — navigasi bab, nombor hadis dan penanda buku</figcaption></figure>
+      <figure class="pane" id="p4"><div class="frame"><img loading="lazy" decoding="async" width="1366" height="768" src="../../landing-page/img/app-carian.webp" alt="Hasil carian"></div><figcaption data-i18n="c4"><b>Kata Kunci + Makna AI</b> — dua enjin mencari serentak, jawapan draf di atas</figcaption></figure>
+      <figure class="pane" id="p5"><div class="frame"><img loading="lazy" decoding="async" width="1366" height="768" src="../../landing-page/img/app-detail.webp" alt="Paparan detail hadis: teks Arab, transliterasi, terjemahan dan darjat"></div><figcaption data-i18n="c5"><b>Detail lengkap</b> — Arab · transliterasi · 3 bahasa · darjat · syarah</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CIRI (BENTO) ============ -->
+<section class="sec" id="ciri">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="kicker" data-i18n="k3">Ciri Utama</span>
+      <h2 data-i18n="h3">Segalanya untuk belajar hadis</h2>
+      <p data-i18n="p3">Gabungan carian moden, sumber berautoriti dan susun atur yang selesa untuk pengajian harian dan penyelidikan.</p>
+    </div>
+
+    <div class="bento">
+      <article class="card feat wide rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
+        <h3 data-i18n="f1h">Carian Ghaib &amp; Makna AI</h3>
+        <p data-i18n="f1p">Tanya makna, bukan sekadar perkataan. Carian kata kunci (FTS5) dan carian semantik AI berjalan <b>serentak</b> — cari ikut maksud, bukan ejaan. Jawapan draf AI dipaparkan di atas hasil.</p>
+        <div class="tags"><span>e5-small</span><span>FAISS</span><span>Top-k cosine</span><span>Offline</span></div>
+      </article>
+
+      <article class="card feat gold rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.6 5.6 6.4.8-4.7 4.3 1.2 6.3L12 17l-5.5 3 1.2-6.3L3 9.4l6.4-.8z"/></svg></div>
+        <h3 data-i18n="f2h">Darjat &amp; Syarah Ulama</h3>
+        <p data-i18n="f2p">63,930 klasifikasi Sahih/Hasan/Da'if mengikut penilaian ulama moden — dipaparkan <b>sebagaimana adanya</b>, tanpa memilih antara pendapat berbeza.</p>
+        <div class="tags"><span>4,237 huraian</span><span>Darjat mengikut sumber</span></div>
+      </article>
+
+      <article class="card feat rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div>
+        <h3 data-i18n="f3h">31,322 Pembahagian Bab</h3>
+        <p data-i18n="f3p">Navigasi ikut tema, hierarchical dan cepat ke mana-mana hadis.</p>
+      </article>
+
+      <article class="card feat tall rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18"/></svg></div>
+        <h3 data-i18n="f4h">4 Bahasa Selari</h3>
+        <p data-i18n="f4p">Susunan dua lajur — terjemahan di kiri, petikan Arab (RTL) di kanan, selari ayat demi ayat.</p>
+        <div class="langs">
+          <div><b>Melayu</b><em data-i18n="l1">100% lengkap</em><div class="meter"><i style="width:100%"></i></div></div>
+          <div><b>Indonesia</b><em data-i18n="l2">100% lengkap</em><div class="meter"><i style="width:100%"></i></div></div>
+          <div><b>English</b><em data-i18n="l3">51% liputan</em><div class="meter"><i style="width:51%"></i></div></div>
+          <div><b>Transliterasi</b><em data-i18n="l4">2 gaya</em><div class="meter"><i style="width:100%"></i></div></div>
+        </div>
+      </article>
+
+      <article class="card feat rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12v16l-6-4-6 4z"/></svg></div>
+        <h3 data-i18n="f5h">Penanda Buku</h3>
+        <p data-i18n="f5p">Simpan kegemaran, sambung bacaan, lompat terus dengan <b>Ctrl+G</b> atau taip <b>B433</b>.</p>
+      </article>
+
+      <article class="card feat rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+        <h3 data-i18n="f6h">Offline &amp; Privasi</h3>
+        <p data-i18n="f6p">Semua data dalam SQLite tempatan. Tiada akaun, tiada iklan, tiada internet selepas pemasangan.</p>
+      </article>
+
+      <article class="card feat rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+        <h3 data-i18n="f7h">Windows 10/11 &amp; Android (Beta)</h3>
+        <p data-i18n="f7p">Store (auto-update), EXE (pemasang) atau ZIP portable untuk Windows; APK beta untuk Android (7.0+).</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RAK KITA B ============ -->
+<section class="sec" id="kitab">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <span class="kicker" data-i18n="k4">Perpustakaan</span>
+      <h2 data-i18n="h4">9 kitab, satu rak</h2>
+      <p data-i18n="p4">Seluruh himpunan Kutub al-Tis'ah — daripada Sahih al-Bukhari hingga Muwatta' Malik, boleh dijelajah ikut bab.</p>
+    </div>
+    <div class="rak">
+      <article class="book rv"><svg class="cover" viewBox="0 0 600 840" width="600" height="840" role="img" aria-label="Sahih Bukhari">
+  <defs>
+    <linearGradient id="bg-bukhari" x1="0" y1="0" x2="0.25" y2="1">
+      <stop offset="0" stop-color="#76b74a"/><stop offset="0.55" stop-color="#5F8F3F"/><stop offset="1" stop-color="#223217"/>
+    </linearGradient>
+    <linearGradient id="gold-bukhari" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6E2B6"/><stop offset="0.42" stop-color="#DFBB74"/><stop offset="0.78" stop-color="#C1964B"/><stop offset="1" stop-color="#9C7130"/>
+    </linearGradient>
+    <linearGradient id="spine-bukhari" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0f170a"/><stop offset="1" stop-color="#5F8F3F" stop-opacity="0.15"/>
+    </linearGradient>
+    <linearGradient id="hl-bukhari" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.14"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sh-bukhari" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#06101A" stop-opacity="0"/><stop offset="1" stop-color="#06101A" stop-opacity="0.26"/>
+    </linearGradient>
+    <radialGradient id="focus-bukhari" cx="50%" cy="43%" r="66%">
+      <stop offset="0" stop-color="#08121A" stop-opacity="0.42"/><stop offset="0.66" stop-color="#08121A" stop-opacity="0.12"/><stop offset="1" stop-color="#08121A" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="girih-bukhari" width="120" height="120" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="#F7EDDA" stroke-width="1">
+        <path d="M60 6 L114 60 L60 114 L6 60 Z"/><path d="M60 24 L96 60 L60 96 L24 60 Z"/>
+        <path d="M6 60 H114 M60 6 V114"/><circle cx="60" cy="60" r="27"/>
+      </g>
+    </pattern>
+    <clipPath id="clip-bukhari"><rect width="600" height="840" rx="10"/></clipPath>
+  </defs>
+
+  <rect width="600" height="840" fill="url(#bg-bukhari)"/>
+  <rect width="600" height="840" fill="url(#girih-bukhari)" opacity="0.12"/>
+  <rect width="600" height="840" fill="url(#focus-bukhari)"/>
+  <rect width="600" height="300" fill="url(#hl-bukhari)"/>
+  <rect y="590" width="600" height="250" fill="url(#sh-bukhari)"/>
+
+  <rect x="0" y="0" width="30" height="840" fill="url(#spine-bukhari)"/>
+  <path d="M26 0 V840" stroke="#06101A" stroke-width="3" opacity="0.38"/>
+  <path d="M31 0 V840" stroke="#F6E2B6" stroke-width="1.6" opacity="0.22"/>
+  <path d="M14 0 V840" stroke="#06101A" stroke-width="1" opacity="0.30"/>
+
+  <rect x="18" y="18" width="564" height="804" rx="12" fill="none" stroke="url(#gold-bukhari)" stroke-width="3.2"/>
+  <rect x="31" y="31" width="538" height="778" rx="8" fill="none" stroke="url(#gold-bukhari)" stroke-width="1.2" opacity="0.7"/>
+
+  <g transform="translate(46 46) scale(1 1)" fill="none" stroke="url(#gold-bukhari)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-bukhari)" stroke="none"/>
+  </g> <g transform="translate(554 46) scale(-1 1)" fill="none" stroke="url(#gold-bukhari)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-bukhari)" stroke="none"/>
+  </g> <g transform="translate(46 794) scale(1 -1)" fill="none" stroke="url(#gold-bukhari)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-bukhari)" stroke="none"/>
+  </g> <g transform="translate(554 794) scale(-1 -1)" fill="none" stroke="url(#gold-bukhari)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-bukhari)" stroke="none"/>
+  </g>
+
+  <g transform="translate(300 108)" fill="none" stroke="url(#gold-bukhari)" stroke-width="1.5">
+    <line x1="-100" y1="0" x2="-38" y2="0"/><line x1="38" y1="0" x2="100" y2="0"/>
+    <path d="M0 -22 L13 -9 13 9 0 22 -13 9 -13 -9 Z"/>
+    <path d="M0 -13 L8 -5 8 5 0 13 -8 5 -8 -5 Z" fill="url(#gold-bukhari)" stroke="none"/>
+    <circle cx="-110" cy="0" r="2.8" fill="url(#gold-bukhari)" stroke="none"/>
+    <circle cx="110" cy="0" r="2.8" fill="url(#gold-bukhari)" stroke="none"/>
+  </g>
+
+  <text class="ar-t" x="300" y="392" text-anchor="middle" direction="rtl" unicode-bidi="isolate"
+        font-family="Amiri, 'Traditional Arabic', 'Segoe UI', 'Times New Roman', serif"
+        font-size="92" font-weight="700" fill="#FFF8EA">صحيح البخاري</text>
+
+  <text class="lt-t" x="300" y="462" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif"
+        font-size="46" font-weight="700" letter-spacing="0.6" fill="#FFF8EA">Sahih Bukhari</text>
+
+  <g stroke="url(#gold-bukhari)" stroke-width="1.3">
+    <line x1="206" y1="500" x2="394" y2="500" opacity="0.92"/>
+    <path d="M300 492 l8 8 -8 8 -8 -8 z" fill="url(#gold-bukhari)" stroke="none"/>
+  </g>
+
+  <g transform="translate(300 572)" fill="none" stroke="url(#gold-bukhari)" stroke-width="1.2" opacity="0.8">
+    <line x1="0" y1="-44" x2="0" y2="44"/>
+    <path d="M0 -9 L9 0 0 9 -9 0 Z" fill="url(#gold-bukhari)" stroke="none"/>
+    <circle cx="0" cy="-52" r="2.5" fill="url(#gold-bukhari)" stroke="none"/>
+    <circle cx="0" cy="52" r="2.5" fill="url(#gold-bukhari)" stroke="none"/>
+  </g>
+
+  <g transform="translate(300 696)">
+    <path d="M0 -42 L38 -25 V14 C38 33 18 46 0 54 C-18 46 -38 33 -38 14 V-25 Z" fill="url(#gold-bukhari)" stroke="#7A5621" stroke-width="1.4"/>
+    <path d="M0 -34 L30 -20 V12 C30 27 14 38 0 45 C-14 38 -30 27 -30 12 V-20 Z" fill="none" stroke="#7A5621" stroke-width="0.9" opacity="0.6"/>
+    <text x="0" y="18" text-anchor="middle" font-family="Georgia, serif" font-size="28" font-weight="700" fill="#1A2733">1/9</text>
+  </g>
+
+  <g transform="translate(300 790)" fill="none" stroke="url(#gold-bukhari)" stroke-width="1.4">
+    <circle r="13"/><circle r="6" opacity="0.7"/>
+    <path d="M0 -20 L4 -6 18 0 4 6 0 20 -4 6 -18 0 -4 -6 Z" fill="url(#gold-bukhari)" stroke="none" opacity="0.9"/>
+  </g>
+
+  <g transform="rotate(14 300 420)" clip-path="url(#clip-bukhari)">
+    <rect class="shine" x="-280" y="-80" width="160" height="1000" fill="#FFFFFF" opacity="0"/>
+  </g>
+  <text class="ph-seal" x="300" y="822" text-anchor="middle" font-family="Georgia, serif" font-size="0" fill="none">Sahih Bukhari</text>
+</svg><h4>Sahih Bukhari</h4><div class="ar">صحيح البخاري</div><p>Imam al-Bukhari</p><span class="n num">7,008</span></article>
+      <article class="book rv"><svg class="cover" viewBox="0 0 600 840" width="600" height="840" role="img" aria-label="Sahih Muslim">
+  <defs>
+    <linearGradient id="bg-muslim" x1="0" y1="0" x2="0.25" y2="1">
+      <stop offset="0" stop-color="#b74554"/><stop offset="0.55" stop-color="#8E3B46"/><stop offset="1" stop-color="#301518"/>
+    </linearGradient>
+    <linearGradient id="gold-muslim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6E2B6"/><stop offset="0.42" stop-color="#DFBB74"/><stop offset="0.78" stop-color="#C1964B"/><stop offset="1" stop-color="#9C7130"/>
+    </linearGradient>
+    <linearGradient id="spine-muslim" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#13080a"/><stop offset="1" stop-color="#8E3B46" stop-opacity="0.15"/>
+    </linearGradient>
+    <linearGradient id="hl-muslim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.14"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sh-muslim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#06101A" stop-opacity="0"/><stop offset="1" stop-color="#06101A" stop-opacity="0.26"/>
+    </linearGradient>
+    <radialGradient id="focus-muslim" cx="50%" cy="43%" r="66%">
+      <stop offset="0" stop-color="#08121A" stop-opacity="0.42"/><stop offset="0.66" stop-color="#08121A" stop-opacity="0.12"/><stop offset="1" stop-color="#08121A" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="girih-muslim" width="120" height="120" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="#F7EDDA" stroke-width="1">
+        <path d="M60 6 L114 60 L60 114 L6 60 Z"/><path d="M60 24 L96 60 L60 96 L24 60 Z"/>
+        <path d="M6 60 H114 M60 6 V114"/><circle cx="60" cy="60" r="27"/>
+      </g>
+    </pattern>
+    <clipPath id="clip-muslim"><rect width="600" height="840" rx="10"/></clipPath>
+  </defs>
+
+  <rect width="600" height="840" fill="url(#bg-muslim)"/>
+  <rect width="600" height="840" fill="url(#girih-muslim)" opacity="0.12"/>
+  <rect width="600" height="840" fill="url(#focus-muslim)"/>
+  <rect width="600" height="300" fill="url(#hl-muslim)"/>
+  <rect y="590" width="600" height="250" fill="url(#sh-muslim)"/>
+
+  <rect x="0" y="0" width="30" height="840" fill="url(#spine-muslim)"/>
+  <path d="M26 0 V840" stroke="#06101A" stroke-width="3" opacity="0.38"/>
+  <path d="M31 0 V840" stroke="#F6E2B6" stroke-width="1.6" opacity="0.22"/>
+  <path d="M14 0 V840" stroke="#06101A" stroke-width="1" opacity="0.30"/>
+
+  <rect x="18" y="18" width="564" height="804" rx="12" fill="none" stroke="url(#gold-muslim)" stroke-width="3.2"/>
+  <rect x="31" y="31" width="538" height="778" rx="8" fill="none" stroke="url(#gold-muslim)" stroke-width="1.2" opacity="0.7"/>
+
+  <g transform="translate(46 46) scale(1 1)" fill="none" stroke="url(#gold-muslim)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-muslim)" stroke="none"/>
+  </g> <g transform="translate(554 46) scale(-1 1)" fill="none" stroke="url(#gold-muslim)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-muslim)" stroke="none"/>
+  </g> <g transform="translate(46 794) scale(1 -1)" fill="none" stroke="url(#gold-muslim)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-muslim)" stroke="none"/>
+  </g> <g transform="translate(554 794) scale(-1 -1)" fill="none" stroke="url(#gold-muslim)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-muslim)" stroke="none"/>
+  </g>
+
+  <g transform="translate(300 108)" fill="none" stroke="url(#gold-muslim)" stroke-width="1.5">
+    <line x1="-100" y1="0" x2="-38" y2="0"/><line x1="38" y1="0" x2="100" y2="0"/>
+    <path d="M0 -22 L13 -9 13 9 0 22 -13 9 -13 -9 Z"/>
+    <path d="M0 -13 L8 -5 8 5 0 13 -8 5 -8 -5 Z" fill="url(#gold-muslim)" stroke="none"/>
+    <circle cx="-110" cy="0" r="2.8" fill="url(#gold-muslim)" stroke="none"/>
+    <circle cx="110" cy="0" r="2.8" fill="url(#gold-muslim)" stroke="none"/>
+  </g>
+
+  <text class="ar-t" x="300" y="392" text-anchor="middle" direction="rtl" unicode-bidi="isolate"
+        font-family="Amiri, 'Traditional Arabic', 'Segoe UI', 'Times New Roman', serif"
+        font-size="92" font-weight="700" fill="#FFF8EA">صحيح مسلم</text>
+
+  <text class="lt-t" x="300" y="462" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif"
+        font-size="46" font-weight="700" letter-spacing="0.6" fill="#FFF8EA">Sahih Muslim</text>
+
+  <g stroke="url(#gold-muslim)" stroke-width="1.3">
+    <line x1="206" y1="500" x2="394" y2="500" opacity="0.92"/>
+    <path d="M300 492 l8 8 -8 8 -8 -8 z" fill="url(#gold-muslim)" stroke="none"/>
+  </g>
+
+  <g transform="translate(300 572)" fill="none" stroke="url(#gold-muslim)" stroke-width="1.2" opacity="0.8">
+    <line x1="0" y1="-44" x2="0" y2="44"/>
+    <path d="M0 -9 L9 0 0 9 -9 0 Z" fill="url(#gold-muslim)" stroke="none"/>
+    <circle cx="0" cy="-52" r="2.5" fill="url(#gold-muslim)" stroke="none"/>
+    <circle cx="0" cy="52" r="2.5" fill="url(#gold-muslim)" stroke="none"/>
+  </g>
+
+  <g transform="translate(300 696)">
+    <path d="M0 -42 L38 -25 V14 C38 33 18 46 0 54 C-18 46 -38 33 -38 14 V-25 Z" fill="url(#gold-muslim)" stroke="#7A5621" stroke-width="1.4"/>
+    <path d="M0 -34 L30 -20 V12 C30 27 14 38 0 45 C-14 38 -30 27 -30 12 V-20 Z" fill="none" stroke="#7A5621" stroke-width="0.9" opacity="0.6"/>
+    <text x="0" y="18" text-anchor="middle" font-family="Georgia, serif" font-size="28" font-weight="700" fill="#1A2733">2/9</text>
+  </g>
+
+  <g transform="translate(300 790)" fill="none" stroke="url(#gold-muslim)" stroke-width="1.4">
+    <circle r="13"/><circle r="6" opacity="0.7"/>
+    <path d="M0 -20 L4 -6 18 0 4 6 0 20 -4 6 -18 0 -4 -6 Z" fill="url(#gold-muslim)" stroke="none" opacity="0.9"/>
+  </g>
+
+  <g transform="rotate(14 300 420)" clip-path="url(#clip-muslim)">
+    <rect class="shine" x="-280" y="-80" width="160" height="1000" fill="#FFFFFF" opacity="0"/>
+  </g>
+  <text class="ph-seal" x="300" y="822" text-anchor="middle" font-family="Georgia, serif" font-size="0" fill="none">Sahih Muslim</text>
+</svg><h4>Sahih Muslim</h4><div class="ar">صحيح مسلم</div><p>Imam Muslim</p><span class="n num">5,362</span></article>
+      <article class="book rv"><svg class="cover" viewBox="0 0 600 840" width="600" height="840" role="img" aria-label="Sunan Abu Daud">
+  <defs>
+    <linearGradient id="bg-abudaud" x1="0" y1="0" x2="0.25" y2="1">
+      <stop offset="0" stop-color="#e28725"/><stop offset="0.55" stop-color="#B76D1D"/><stop offset="1" stop-color="#44290c"/>
+    </linearGradient>
+    <linearGradient id="gold-abudaud" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6E2B6"/><stop offset="0.42" stop-color="#DFBB74"/><stop offset="0.78" stop-color="#C1964B"/><stop offset="1" stop-color="#9C7130"/>
+    </linearGradient>
+    <linearGradient id="spine-abudaud" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#211405"/><stop offset="1" stop-color="#B76D1D" stop-opacity="0.15"/>
+    </linearGradient>
+    <linearGradient id="hl-abudaud" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.14"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sh-abudaud" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#06101A" stop-opacity="0"/><stop offset="1" stop-color="#06101A" stop-opacity="0.26"/>
+    </linearGradient>
+    <radialGradient id="focus-abudaud" cx="50%" cy="43%" r="66%">
+      <stop offset="0" stop-color="#08121A" stop-opacity="0.42"/><stop offset="0.66" stop-color="#08121A" stop-opacity="0.12"/><stop offset="1" stop-color="#08121A" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="girih-abudaud" width="120" height="120" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="#F7EDDA" stroke-width="1">
+        <path d="M60 6 L114 60 L60 114 L6 60 Z"/><path d="M60 24 L96 60 L60 96 L24 60 Z"/>
+        <path d="M6 60 H114 M60 6 V114"/><circle cx="60" cy="60" r="27"/>
+      </g>
+    </pattern>
+    <clipPath id="clip-abudaud"><rect width="600" height="840" rx="10"/></clipPath>
+  </defs>
+
+  <rect width="600" height="840" fill="url(#bg-abudaud)"/>
+  <rect width="600" height="840" fill="url(#girih-abudaud)" opacity="0.12"/>
+  <rect width="600" height="840" fill="url(#focus-abudaud)"/>
+  <rect width="600" height="300" fill="url(#hl-abudaud)"/>
+  <rect y="590" width="600" height="250" fill="url(#sh-abudaud)"/>
+
+  <rect x="0" y="0" width="30" height="840" fill="url(#spine-abudaud)"/>
+  <path d="M26 0 V840" stroke="#06101A" stroke-width="3" opacity="0.38"/>
+  <path d="M31 0 V840" stroke="#F6E2B6" stroke-width="1.6" opacity="0.22"/>
+  <path d="M14 0 V840" stroke="#06101A" stroke-width="1" opacity="0.30"/>
+
+  <rect x="18" y="18" width="564" height="804" rx="12" fill="none" stroke="url(#gold-abudaud)" stroke-width="3.2"/>
+  <rect x="31" y="31" width="538" height="778" rx="8" fill="none" stroke="url(#gold-abudaud)" stroke-width="1.2" opacity="0.7"/>
+
+  <g transform="translate(46 46) scale(1 1)" fill="none" stroke="url(#gold-abudaud)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-abudaud)" stroke="none"/>
+  </g> <g transform="translate(554 46) scale(-1 1)" fill="none" stroke="url(#gold-abudaud)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-abudaud)" stroke="none"/>
+  </g> <g transform="translate(46 794) scale(1 -1)" fill="none" stroke="url(#gold-abudaud)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-abudaud)" stroke="none"/>
+  </g> <g transform="translate(554 794) scale(-1 -1)" fill="none" stroke="url(#gold-abudaud)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-abudaud)" stroke="none"/>
+  </g>
+
+  <g transform="translate(300 108)" fill="none" stroke="url(#gold-abudaud)" stroke-width="1.5">
+    <line x1="-100" y1="0" x2="-38" y2="0"/><line x1="38" y1="0" x2="100" y2="0"/>
+    <path d="M0 -22 L13 -9 13 9 0 22 -13 9 -13 -9 Z"/>
+    <path d="M0 -13 L8 -5 8 5 0 13 -8 5 -8 -5 Z" fill="url(#gold-abudaud)" stroke="none"/>
+    <circle cx="-110" cy="0" r="2.8" fill="url(#gold-abudaud)" stroke="none"/>
+    <circle cx="110" cy="0" r="2.8" fill="url(#gold-abudaud)" stroke="none"/>
+  </g>
+
+  <text class="ar-t" x="300" y="392" text-anchor="middle" direction="rtl" unicode-bidi="isolate"
+        font-family="Amiri, 'Traditional Arabic', 'Segoe UI', 'Times New Roman', serif"
+        font-size="92" font-weight="700" fill="#FFF8EA">سنن أبي داود</text>
+
+  <text class="lt-t" x="300" y="462" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif"
+        font-size="46" font-weight="700" letter-spacing="0.6" fill="#FFF8EA">Sunan Abu Daud</text>
+
+  <g stroke="url(#gold-abudaud)" stroke-width="1.3">
+    <line x1="206" y1="500" x2="394" y2="500" opacity="0.92"/>
+    <path d="M300 492 l8 8 -8 8 -8 -8 z" fill="url(#gold-abudaud)" stroke="none"/>
+  </g>
+
+  <g transform="translate(300 572)" fill="none" stroke="url(#gold-abudaud)" stroke-width="1.2" opacity="0.8">
+    <line x1="0" y1="-44" x2="0" y2="44"/>
+    <path d="M0 -9 L9 0 0 9 -9 0 Z" fill="url(#gold-abudaud)" stroke="none"/>
+    <circle cx="0" cy="-52" r="2.5" fill="url(#gold-abudaud)" stroke="none"/>
+    <circle cx="0" cy="52" r="2.5" fill="url(#gold-abudaud)" stroke="none"/>
+  </g>
+
+  <g transform="translate(300 696)">
+    <path d="M0 -42 L38 -25 V14 C38 33 18 46 0 54 C-18 46 -38 33 -38 14 V-25 Z" fill="url(#gold-abudaud)" stroke="#7A5621" stroke-width="1.4"/>
+    <path d="M0 -34 L30 -20 V12 C30 27 14 38 0 45 C-14 38 -30 27 -30 12 V-20 Z" fill="none" stroke="#7A5621" stroke-width="0.9" opacity="0.6"/>
+    <text x="0" y="18" text-anchor="middle" font-family="Georgia, serif" font-size="28" font-weight="700" fill="#1A2733">3/9</text>
+  </g>
+
+  <g transform="translate(300 790)" fill="none" stroke="url(#gold-abudaud)" stroke-width="1.4">
+    <circle r="13"/><circle r="6" opacity="0.7"/>
+    <path d="M0 -20 L4 -6 18 0 4 6 0 20 -4 6 -18 0 -4 -6 Z" fill="url(#gold-abudaud)" stroke="none" opacity="0.9"/>
+  </g>
+
+  <g transform="rotate(14 300 420)" clip-path="url(#clip-abudaud)">
+    <rect class="shine" x="-280" y="-80" width="160" height="1000" fill="#FFFFFF" opacity="0"/>
+  </g>
+  <text class="ph-seal" x="300" y="822" text-anchor="middle" font-family="Georgia, serif" font-size="0" fill="none">Sunan Abu Daud</text>
+</svg><h4>Sunan Abu Daud</h4><div class="ar">سنن أبي داود</div><p>Imam Abu Daud</p><span class="n num">4,590</span></article>
+      <article class="book rv"><svg class="cover" viewBox="0 0 600 840" width="600" height="840" role="img" aria-label="Jami’ at-Tirmidzi">
+  <defs>
+    <linearGradient id="bg-tirmizi" x1="0" y1="0" x2="0.25" y2="1">
+      <stop offset="0" stop-color="#31a786"/><stop offset="0.55" stop-color="#297C65"/><stop offset="1" stop-color="#081814"/>
+    </linearGradient>
+    <linearGradient id="gold-tirmizi" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6E2B6"/><stop offset="0.42" stop-color="#DFBB74"/><stop offset="0.78" stop-color="#C1964B"/><stop offset="1" stop-color="#9C7130"/>
+    </linearGradient>
+    <linearGradient id="spine-tirmizi" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#000000"/><stop offset="1" stop-color="#297C65" stop-opacity="0.15"/>
+    </linearGradient>
+    <linearGradient id="hl-tirmizi" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.14"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sh-tirmizi" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#06101A" stop-opacity="0"/><stop offset="1" stop-color="#06101A" stop-opacity="0.26"/>
+    </linearGradient>
+    <radialGradient id="focus-tirmizi" cx="50%" cy="43%" r="66%">
+      <stop offset="0" stop-color="#08121A" stop-opacity="0.42"/><stop offset="0.66" stop-color="#08121A" stop-opacity="0.12"/><stop offset="1" stop-color="#08121A" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="girih-tirmizi" width="120" height="120" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="#F7EDDA" stroke-width="1">
+        <path d="M60 6 L114 60 L60 114 L6 60 Z"/><path d="M60 24 L96 60 L60 96 L24 60 Z"/>
+        <path d="M6 60 H114 M60 6 V114"/><circle cx="60" cy="60" r="27"/>
+      </g>
+    </pattern>
+    <clipPath id="clip-tirmizi"><rect width="600" height="840" rx="10"/></clipPath>
+  </defs>
+
+  <rect width="600" height="840" fill="url(#bg-tirmizi)"/>
+  <rect width="600" height="840" fill="url(#girih-tirmizi)" opacity="0.12"/>
+  <rect width="600" height="840" fill="url(#focus-tirmizi)"/>
+  <rect width="600" height="300" fill="url(#hl-tirmizi)"/>
+  <rect y="590" width="600" height="250" fill="url(#sh-tirmizi)"/>
+
+  <rect x="0" y="0" width="30" height="840" fill="url(#spine-tirmizi)"/>
+  <path d="M26 0 V840" stroke="#06101A" stroke-width="3" opacity="0.38"/>
+  <path d="M31 0 V840" stroke="#F6E2B6" stroke-width="1.6" opacity="0.22"/>
+  <path d="M14 0 V840" stroke="#06101A" stroke-width="1" opacity="0.30"/>
+
+  <rect x="18" y="18" width="564" height="804" rx="12" fill="none" stroke="url(#gold-tirmizi)" stroke-width="3.2"/>
+  <rect x="31" y="31" width="538" height="778" rx="8" fill="none" stroke="url(#gold-tirmizi)" stroke-width="1.2" opacity="0.7"/>
+
+  <g transform="translate(46 46) scale(1 1)" fill="none" stroke="url(#gold-tirmizi)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-tirmizi)" stroke="none"/>
+  </g> <g transform="translate(554 46) scale(-1 1)" fill="none" stroke="url(#gold-tirmizi)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-tirmizi)" stroke="none"/>
+  </g> <g transform="translate(46 794) scale(1 -1)" fill="none" stroke="url(#gold-tirmizi)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-tirmizi)" stroke="none"/>
+  </g> <g transform="translate(554 794) scale(-1 -1)" fill="none" stroke="url(#gold-tirmizi)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-tirmizi)" stroke="none"/>
+  </g>
+
+  <g transform="translate(300 108)" fill="none" stroke="url(#gold-tirmizi)" stroke-width="1.5">
+    <line x1="-100" y1="0" x2="-38" y2="0"/><line x1="38" y1="0" x2="100" y2="0"/>
+    <path d="M0 -22 L13 -9 13 9 0 22 -13 9 -13 -9 Z"/>
+    <path d="M0 -13 L8 -5 8 5 0 13 -8 5 -8 -5 Z" fill="url(#gold-tirmizi)" stroke="none"/>
+    <circle cx="-110" cy="0" r="2.8" fill="url(#gold-tirmizi)" stroke="none"/>
+    <circle cx="110" cy="0" r="2.8" fill="url(#gold-tirmizi)" stroke="none"/>
+  </g>
+
+  <text class="ar-t" x="300" y="392" text-anchor="middle" direction="rtl" unicode-bidi="isolate"
+        font-family="Amiri, 'Traditional Arabic', 'Segoe UI', 'Times New Roman', serif"
+        font-size="92" font-weight="700" fill="#FFF8EA">جامع الترمذي</text>
+
+  <text class="lt-t" x="300" y="462" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif"
+        font-size="46" font-weight="700" letter-spacing="0.6" fill="#FFF8EA">Jami’ at-Tirmidzi</text>
+
+  <g stroke="url(#gold-tirmizi)" stroke-width="1.3">
+    <line x1="206" y1="500" x2="394" y2="500" opacity="0.92"/>
+    <path d="M300 492 l8 8 -8 8 -8 -8 z" fill="url(#gold-tirmizi)" stroke="none"/>
+  </g>
+
+  <g transform="translate(300 572)" fill="none" stroke="url(#gold-tirmizi)" stroke-width="1.2" opacity="0.8">
+    <line x1="0" y1="-44" x2="0" y2="44"/>
+    <path d="M0 -9 L9 0 0 9 -9 0 Z" fill="url(#gold-tirmizi)" stroke="none"/>
+    <circle cx="0" cy="-52" r="2.5" fill="url(#gold-tirmizi)" stroke="none"/>
+    <circle cx="0" cy="52" r="2.5" fill="url(#gold-tirmizi)" stroke="none"/>
+  </g>
+
+  <g transform="translate(300 696)">
+    <path d="M0 -42 L38 -25 V14 C38 33 18 46 0 54 C-18 46 -38 33 -38 14 V-25 Z" fill="url(#gold-tirmizi)" stroke="#7A5621" stroke-width="1.4"/>
+    <path d="M0 -34 L30 -20 V12 C30 27 14 38 0 45 C-14 38 -30 27 -30 12 V-20 Z" fill="none" stroke="#7A5621" stroke-width="0.9" opacity="0.6"/>
+    <text x="0" y="18" text-anchor="middle" font-family="Georgia, serif" font-size="28" font-weight="700" fill="#1A2733">4/9</text>
+  </g>
+
+  <g transform="translate(300 790)" fill="none" stroke="url(#gold-tirmizi)" stroke-width="1.4">
+    <circle r="13"/><circle r="6" opacity="0.7"/>
+    <path d="M0 -20 L4 -6 18 0 4 6 0 20 -4 6 -18 0 -4 -6 Z" fill="url(#gold-tirmizi)" stroke="none" opacity="0.9"/>
+  </g>
+
+  <g transform="rotate(14 300 420)" clip-path="url(#clip-tirmizi)">
+    <rect class="shine" x="-280" y="-80" width="160" height="1000" fill="#FFFFFF" opacity="0"/>
+  </g>
+  <text class="ph-seal" x="300" y="822" text-anchor="middle" font-family="Georgia, serif" font-size="0" fill="none">Jami’ at-Tirmidzi</text>
+</svg><h4>Jami' at-Tirmidzi</h4><div class="ar">جامع الترمذي</div><p>Imam at-Tirmidzi</p><span class="n num">3,891</span></article>
+      <article class="book rv"><svg class="cover" viewBox="0 0 600 840" width="600" height="840" role="img" aria-label="Sunan an-Nasa’i">
+  <defs>
+    <linearGradient id="bg-nasai" x1="0" y1="0" x2="0.25" y2="1">
+      <stop offset="0" stop-color="#7059a3"/><stop offset="0.55" stop-color="#5B4B7E"/><stop offset="1" stop-color="#1f1a2a"/>
+    </linearGradient>
+    <linearGradient id="gold-nasai" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6E2B6"/><stop offset="0.42" stop-color="#DFBB74"/><stop offset="0.78" stop-color="#C1964B"/><stop offset="1" stop-color="#9C7130"/>
+    </linearGradient>
+    <linearGradient id="spine-nasai" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0c0a11"/><stop offset="1" stop-color="#5B4B7E" stop-opacity="0.15"/>
+    </linearGradient>
+    <linearGradient id="hl-nasai" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.14"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sh-nasai" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#06101A" stop-opacity="0"/><stop offset="1" stop-color="#06101A" stop-opacity="0.26"/>
+    </linearGradient>
+    <radialGradient id="focus-nasai" cx="50%" cy="43%" r="66%">
+      <stop offset="0" stop-color="#08121A" stop-opacity="0.42"/><stop offset="0.66" stop-color="#08121A" stop-opacity="0.12"/><stop offset="1" stop-color="#08121A" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="girih-nasai" width="120" height="120" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="#F7EDDA" stroke-width="1">
+        <path d="M60 6 L114 60 L60 114 L6 60 Z"/><path d="M60 24 L96 60 L60 96 L24 60 Z"/>
+        <path d="M6 60 H114 M60 6 V114"/><circle cx="60" cy="60" r="27"/>
+      </g>
+    </pattern>
+    <clipPath id="clip-nasai"><rect width="600" height="840" rx="10"/></clipPath>
+  </defs>
+
+  <rect width="600" height="840" fill="url(#bg-nasai)"/>
+  <rect width="600" height="840" fill="url(#girih-nasai)" opacity="0.12"/>
+  <rect width="600" height="840" fill="url(#focus-nasai)"/>
+  <rect width="600" height="300" fill="url(#hl-nasai)"/>
+  <rect y="590" width="600" height="250" fill="url(#sh-nasai)"/>
+
+  <rect x="0" y="0" width="30" height="840" fill="url(#spine-nasai)"/>
+  <path d="M26 0 V840" stroke="#06101A" stroke-width="3" opacity="0.38"/>
+  <path d="M31 0 V840" stroke="#F6E2B6" stroke-width="1.6" opacity="0.22"/>
+  <path d="M14 0 V840" stroke="#06101A" stroke-width="1" opacity="0.30"/>
+
+  <rect x="18" y="18" width="564" height="804" rx="12" fill="none" stroke="url(#gold-nasai)" stroke-width="3.2"/>
+  <rect x="31" y="31" width="538" height="778" rx="8" fill="none" stroke="url(#gold-nasai)" stroke-width="1.2" opacity="0.7"/>
+
+  <g transform="translate(46 46) scale(1 1)" fill="none" stroke="url(#gold-nasai)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-nasai)" stroke="none"/>
+  </g> <g transform="translate(554 46) scale(-1 1)" fill="none" stroke="url(#gold-nasai)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-nasai)" stroke="none"/>
+  </g> <g transform="translate(46 794) scale(1 -1)" fill="none" stroke="url(#gold-nasai)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-nasai)" stroke="none"/>
+  </g> <g transform="translate(554 794) scale(-1 -1)" fill="none" stroke="url(#gold-nasai)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-nasai)" stroke="none"/>
+  </g>
+
+  <g transform="translate(300 108)" fill="none" stroke="url(#gold-nasai)" stroke-width="1.5">
+    <line x1="-100" y1="0" x2="-38" y2="0"/><line x1="38" y1="0" x2="100" y2="0"/>
+    <path d="M0 -22 L13 -9 13 9 0 22 -13 9 -13 -9 Z"/>
+    <path d="M0 -13 L8 -5 8 5 0 13 -8 5 -8 -5 Z" fill="url(#gold-nasai)" stroke="none"/>
+    <circle cx="-110" cy="0" r="2.8" fill="url(#gold-nasai)" stroke="none"/>
+    <circle cx="110" cy="0" r="2.8" fill="url(#gold-nasai)" stroke="none"/>
+  </g>
+
+  <text class="ar-t" x="300" y="392" text-anchor="middle" direction="rtl" unicode-bidi="isolate"
+        font-family="Amiri, 'Traditional Arabic', 'Segoe UI', 'Times New Roman', serif"
+        font-size="92" font-weight="700" fill="#FFF8EA">سنن النسائي</text>
+
+  <text class="lt-t" x="300" y="462" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif"
+        font-size="46" font-weight="700" letter-spacing="0.6" fill="#FFF8EA">Sunan an-Nasa’i</text>
+
+  <g stroke="url(#gold-nasai)" stroke-width="1.3">
+    <line x1="206" y1="500" x2="394" y2="500" opacity="0.92"/>
+    <path d="M300 492 l8 8 -8 8 -8 -8 z" fill="url(#gold-nasai)" stroke="none"/>
+  </g>
+
+  <g transform="translate(300 572)" fill="none" stroke="url(#gold-nasai)" stroke-width="1.2" opacity="0.8">
+    <line x1="0" y1="-44" x2="0" y2="44"/>
+    <path d="M0 -9 L9 0 0 9 -9 0 Z" fill="url(#gold-nasai)" stroke="none"/>
+    <circle cx="0" cy="-52" r="2.5" fill="url(#gold-nasai)" stroke="none"/>
+    <circle cx="0" cy="52" r="2.5" fill="url(#gold-nasai)" stroke="none"/>
+  </g>
+
+  <g transform="translate(300 696)">
+    <path d="M0 -42 L38 -25 V14 C38 33 18 46 0 54 C-18 46 -38 33 -38 14 V-25 Z" fill="url(#gold-nasai)" stroke="#7A5621" stroke-width="1.4"/>
+    <path d="M0 -34 L30 -20 V12 C30 27 14 38 0 45 C-14 38 -30 27 -30 12 V-20 Z" fill="none" stroke="#7A5621" stroke-width="0.9" opacity="0.6"/>
+    <text x="0" y="18" text-anchor="middle" font-family="Georgia, serif" font-size="28" font-weight="700" fill="#1A2733">5/9</text>
+  </g>
+
+  <g transform="translate(300 790)" fill="none" stroke="url(#gold-nasai)" stroke-width="1.4">
+    <circle r="13"/><circle r="6" opacity="0.7"/>
+    <path d="M0 -20 L4 -6 18 0 4 6 0 20 -4 6 -18 0 -4 -6 Z" fill="url(#gold-nasai)" stroke="none" opacity="0.9"/>
+  </g>
+
+  <g transform="rotate(14 300 420)" clip-path="url(#clip-nasai)">
+    <rect class="shine" x="-280" y="-80" width="160" height="1000" fill="#FFFFFF" opacity="0"/>
+  </g>
+  <text class="ph-seal" x="300" y="822" text-anchor="middle" font-family="Georgia, serif" font-size="0" fill="none">Sunan an-Nasa’i</text>
+</svg><h4>Sunan an-Nasa'i</h4><div class="ar">سنن النسائي</div><p>Imam an-Nasa'i</p><span class="n num">5,662</span></article>
+      <article class="book rv"><svg class="cover" viewBox="0 0 600 840" width="600" height="840" role="img" aria-label="Sunan Ibn Majah">
+  <defs>
+    <linearGradient id="bg-ibnmajah" x1="0" y1="0" x2="0.25" y2="1">
+      <stop offset="0" stop-color="#be537f"/><stop offset="0.55" stop-color="#9D4167"/><stop offset="1" stop-color="#3e1b2a"/>
+    </linearGradient>
+    <linearGradient id="gold-ibnmajah" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6E2B6"/><stop offset="0.42" stop-color="#DFBB74"/><stop offset="0.78" stop-color="#C1964B"/><stop offset="1" stop-color="#9C7130"/>
+    </linearGradient>
+    <linearGradient id="spine-ibnmajah" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#220e17"/><stop offset="1" stop-color="#9D4167" stop-opacity="0.15"/>
+    </linearGradient>
+    <linearGradient id="hl-ibnmajah" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.14"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sh-ibnmajah" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#06101A" stop-opacity="0"/><stop offset="1" stop-color="#06101A" stop-opacity="0.26"/>
+    </linearGradient>
+    <radialGradient id="focus-ibnmajah" cx="50%" cy="43%" r="66%">
+      <stop offset="0" stop-color="#08121A" stop-opacity="0.42"/><stop offset="0.66" stop-color="#08121A" stop-opacity="0.12"/><stop offset="1" stop-color="#08121A" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="girih-ibnmajah" width="120" height="120" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="#F7EDDA" stroke-width="1">
+        <path d="M60 6 L114 60 L60 114 L6 60 Z"/><path d="M60 24 L96 60 L60 96 L24 60 Z"/>
+        <path d="M6 60 H114 M60 6 V114"/><circle cx="60" cy="60" r="27"/>
+      </g>
+    </pattern>
+    <clipPath id="clip-ibnmajah"><rect width="600" height="840" rx="10"/></clipPath>
+  </defs>
+
+  <rect width="600" height="840" fill="url(#bg-ibnmajah)"/>
+  <rect width="600" height="840" fill="url(#girih-ibnmajah)" opacity="0.12"/>
+  <rect width="600" height="840" fill="url(#focus-ibnmajah)"/>
+  <rect width="600" height="300" fill="url(#hl-ibnmajah)"/>
+  <rect y="590" width="600" height="250" fill="url(#sh-ibnmajah)"/>
+
+  <rect x="0" y="0" width="30" height="840" fill="url(#spine-ibnmajah)"/>
+  <path d="M26 0 V840" stroke="#06101A" stroke-width="3" opacity="0.38"/>
+  <path d="M31 0 V840" stroke="#F6E2B6" stroke-width="1.6" opacity="0.22"/>
+  <path d="M14 0 V840" stroke="#06101A" stroke-width="1" opacity="0.30"/>
+
+  <rect x="18" y="18" width="564" height="804" rx="12" fill="none" stroke="url(#gold-ibnmajah)" stroke-width="3.2"/>
+  <rect x="31" y="31" width="538" height="778" rx="8" fill="none" stroke="url(#gold-ibnmajah)" stroke-width="1.2" opacity="0.7"/>
+
+  <g transform="translate(46 46) scale(1 1)" fill="none" stroke="url(#gold-ibnmajah)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-ibnmajah)" stroke="none"/>
+  </g> <g transform="translate(554 46) scale(-1 1)" fill="none" stroke="url(#gold-ibnmajah)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-ibnmajah)" stroke="none"/>
+  </g> <g transform="translate(46 794) scale(1 -1)" fill="none" stroke="url(#gold-ibnmajah)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-ibnmajah)" stroke="none"/>
+  </g> <g transform="translate(554 794) scale(-1 -1)" fill="none" stroke="url(#gold-ibnmajah)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-ibnmajah)" stroke="none"/>
+  </g>
+
+  <g transform="translate(300 108)" fill="none" stroke="url(#gold-ibnmajah)" stroke-width="1.5">
+    <line x1="-100" y1="0" x2="-38" y2="0"/><line x1="38" y1="0" x2="100" y2="0"/>
+    <path d="M0 -22 L13 -9 13 9 0 22 -13 9 -13 -9 Z"/>
+    <path d="M0 -13 L8 -5 8 5 0 13 -8 5 -8 -5 Z" fill="url(#gold-ibnmajah)" stroke="none"/>
+    <circle cx="-110" cy="0" r="2.8" fill="url(#gold-ibnmajah)" stroke="none"/>
+    <circle cx="110" cy="0" r="2.8" fill="url(#gold-ibnmajah)" stroke="none"/>
+  </g>
+
+  <text class="ar-t" x="300" y="392" text-anchor="middle" direction="rtl" unicode-bidi="isolate"
+        font-family="Amiri, 'Traditional Arabic', 'Segoe UI', 'Times New Roman', serif"
+        font-size="92" font-weight="700" fill="#FFF8EA">سنن ابن ماجه</text>
+
+  <text class="lt-t" x="300" y="462" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif"
+        font-size="46" font-weight="700" letter-spacing="0.6" fill="#FFF8EA">Sunan Ibn Majah</text>
+
+  <g stroke="url(#gold-ibnmajah)" stroke-width="1.3">
+    <line x1="206" y1="500" x2="394" y2="500" opacity="0.92"/>
+    <path d="M300 492 l8 8 -8 8 -8 -8 z" fill="url(#gold-ibnmajah)" stroke="none"/>
+  </g>
+
+  <g transform="translate(300 572)" fill="none" stroke="url(#gold-ibnmajah)" stroke-width="1.2" opacity="0.8">
+    <line x1="0" y1="-44" x2="0" y2="44"/>
+    <path d="M0 -9 L9 0 0 9 -9 0 Z" fill="url(#gold-ibnmajah)" stroke="none"/>
+    <circle cx="0" cy="-52" r="2.5" fill="url(#gold-ibnmajah)" stroke="none"/>
+    <circle cx="0" cy="52" r="2.5" fill="url(#gold-ibnmajah)" stroke="none"/>
+  </g>
+
+  <g transform="translate(300 696)">
+    <path d="M0 -42 L38 -25 V14 C38 33 18 46 0 54 C-18 46 -38 33 -38 14 V-25 Z" fill="url(#gold-ibnmajah)" stroke="#7A5621" stroke-width="1.4"/>
+    <path d="M0 -34 L30 -20 V12 C30 27 14 38 0 45 C-14 38 -30 27 -30 12 V-20 Z" fill="none" stroke="#7A5621" stroke-width="0.9" opacity="0.6"/>
+    <text x="0" y="18" text-anchor="middle" font-family="Georgia, serif" font-size="28" font-weight="700" fill="#1A2733">6/9</text>
+  </g>
+
+  <g transform="translate(300 790)" fill="none" stroke="url(#gold-ibnmajah)" stroke-width="1.4">
+    <circle r="13"/><circle r="6" opacity="0.7"/>
+    <path d="M0 -20 L4 -6 18 0 4 6 0 20 -4 6 -18 0 -4 -6 Z" fill="url(#gold-ibnmajah)" stroke="none" opacity="0.9"/>
+  </g>
+
+  <g transform="rotate(14 300 420)" clip-path="url(#clip-ibnmajah)">
+    <rect class="shine" x="-280" y="-80" width="160" height="1000" fill="#FFFFFF" opacity="0"/>
+  </g>
+  <text class="ph-seal" x="300" y="822" text-anchor="middle" font-family="Georgia, serif" font-size="0" fill="none">Sunan Ibn Majah</text>
+</svg><h4>Sunan Ibn Majah</h4><div class="ar">سنن ابن ماجه</div><p>Imam Ibn Majah</p><span class="n num">4,332</span></article>
+      <article class="book rv"><svg class="cover" viewBox="0 0 600 840" width="600" height="840" role="img" aria-label="Musnad Ahmad">
+  <defs>
+    <linearGradient id="bg-ahmad" x1="0" y1="0" x2="0.25" y2="1">
+      <stop offset="0" stop-color="#139d8a"/><stop offset="0.55" stop-color="#106D60"/><stop offset="1" stop-color="#000000"/>
+    </linearGradient>
+    <linearGradient id="gold-ahmad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6E2B6"/><stop offset="0.42" stop-color="#DFBB74"/><stop offset="0.78" stop-color="#C1964B"/><stop offset="1" stop-color="#9C7130"/>
+    </linearGradient>
+    <linearGradient id="spine-ahmad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#000000"/><stop offset="1" stop-color="#106D60" stop-opacity="0.15"/>
+    </linearGradient>
+    <linearGradient id="hl-ahmad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.14"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sh-ahmad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#06101A" stop-opacity="0"/><stop offset="1" stop-color="#06101A" stop-opacity="0.26"/>
+    </linearGradient>
+    <radialGradient id="focus-ahmad" cx="50%" cy="43%" r="66%">
+      <stop offset="0" stop-color="#08121A" stop-opacity="0.42"/><stop offset="0.66" stop-color="#08121A" stop-opacity="0.12"/><stop offset="1" stop-color="#08121A" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="girih-ahmad" width="120" height="120" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="#F7EDDA" stroke-width="1">
+        <path d="M60 6 L114 60 L60 114 L6 60 Z"/><path d="M60 24 L96 60 L60 96 L24 60 Z"/>
+        <path d="M6 60 H114 M60 6 V114"/><circle cx="60" cy="60" r="27"/>
+      </g>
+    </pattern>
+    <clipPath id="clip-ahmad"><rect width="600" height="840" rx="10"/></clipPath>
+  </defs>
+
+  <rect width="600" height="840" fill="url(#bg-ahmad)"/>
+  <rect width="600" height="840" fill="url(#girih-ahmad)" opacity="0.12"/>
+  <rect width="600" height="840" fill="url(#focus-ahmad)"/>
+  <rect width="600" height="300" fill="url(#hl-ahmad)"/>
+  <rect y="590" width="600" height="250" fill="url(#sh-ahmad)"/>
+
+  <rect x="0" y="0" width="30" height="840" fill="url(#spine-ahmad)"/>
+  <path d="M26 0 V840" stroke="#06101A" stroke-width="3" opacity="0.38"/>
+  <path d="M31 0 V840" stroke="#F6E2B6" stroke-width="1.6" opacity="0.22"/>
+  <path d="M14 0 V840" stroke="#06101A" stroke-width="1" opacity="0.30"/>
+
+  <rect x="18" y="18" width="564" height="804" rx="12" fill="none" stroke="url(#gold-ahmad)" stroke-width="3.2"/>
+  <rect x="31" y="31" width="538" height="778" rx="8" fill="none" stroke="url(#gold-ahmad)" stroke-width="1.2" opacity="0.7"/>
+
+  <g transform="translate(46 46) scale(1 1)" fill="none" stroke="url(#gold-ahmad)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-ahmad)" stroke="none"/>
+  </g> <g transform="translate(554 46) scale(-1 1)" fill="none" stroke="url(#gold-ahmad)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-ahmad)" stroke="none"/>
+  </g> <g transform="translate(46 794) scale(1 -1)" fill="none" stroke="url(#gold-ahmad)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-ahmad)" stroke="none"/>
+  </g> <g transform="translate(554 794) scale(-1 -1)" fill="none" stroke="url(#gold-ahmad)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-ahmad)" stroke="none"/>
+  </g>
+
+  <g transform="translate(300 108)" fill="none" stroke="url(#gold-ahmad)" stroke-width="1.5">
+    <line x1="-100" y1="0" x2="-38" y2="0"/><line x1="38" y1="0" x2="100" y2="0"/>
+    <path d="M0 -22 L13 -9 13 9 0 22 -13 9 -13 -9 Z"/>
+    <path d="M0 -13 L8 -5 8 5 0 13 -8 5 -8 -5 Z" fill="url(#gold-ahmad)" stroke="none"/>
+    <circle cx="-110" cy="0" r="2.8" fill="url(#gold-ahmad)" stroke="none"/>
+    <circle cx="110" cy="0" r="2.8" fill="url(#gold-ahmad)" stroke="none"/>
+  </g>
+
+  <text class="ar-t" x="300" y="392" text-anchor="middle" direction="rtl" unicode-bidi="isolate"
+        font-family="Amiri, 'Traditional Arabic', 'Segoe UI', 'Times New Roman', serif"
+        font-size="92" font-weight="700" fill="#FFF8EA">مسند أحمد</text>
+
+  <text class="lt-t" x="300" y="462" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif"
+        font-size="46" font-weight="700" letter-spacing="0.6" fill="#FFF8EA">Musnad Ahmad</text>
+
+  <g stroke="url(#gold-ahmad)" stroke-width="1.3">
+    <line x1="206" y1="500" x2="394" y2="500" opacity="0.92"/>
+    <path d="M300 492 l8 8 -8 8 -8 -8 z" fill="url(#gold-ahmad)" stroke="none"/>
+  </g>
+
+  <g transform="translate(300 572)" fill="none" stroke="url(#gold-ahmad)" stroke-width="1.2" opacity="0.8">
+    <line x1="0" y1="-44" x2="0" y2="44"/>
+    <path d="M0 -9 L9 0 0 9 -9 0 Z" fill="url(#gold-ahmad)" stroke="none"/>
+    <circle cx="0" cy="-52" r="2.5" fill="url(#gold-ahmad)" stroke="none"/>
+    <circle cx="0" cy="52" r="2.5" fill="url(#gold-ahmad)" stroke="none"/>
+  </g>
+
+  <g transform="translate(300 696)">
+    <path d="M0 -42 L38 -25 V14 C38 33 18 46 0 54 C-18 46 -38 33 -38 14 V-25 Z" fill="url(#gold-ahmad)" stroke="#7A5621" stroke-width="1.4"/>
+    <path d="M0 -34 L30 -20 V12 C30 27 14 38 0 45 C-14 38 -30 27 -30 12 V-20 Z" fill="none" stroke="#7A5621" stroke-width="0.9" opacity="0.6"/>
+    <text x="0" y="18" text-anchor="middle" font-family="Georgia, serif" font-size="28" font-weight="700" fill="#1A2733">7/9</text>
+  </g>
+
+  <g transform="translate(300 790)" fill="none" stroke="url(#gold-ahmad)" stroke-width="1.4">
+    <circle r="13"/><circle r="6" opacity="0.7"/>
+    <path d="M0 -20 L4 -6 18 0 4 6 0 20 -4 6 -18 0 -4 -6 Z" fill="url(#gold-ahmad)" stroke="none" opacity="0.9"/>
+  </g>
+
+  <g transform="rotate(14 300 420)" clip-path="url(#clip-ahmad)">
+    <rect class="shine" x="-280" y="-80" width="160" height="1000" fill="#FFFFFF" opacity="0"/>
+  </g>
+  <text class="ph-seal" x="300" y="822" text-anchor="middle" font-family="Georgia, serif" font-size="0" fill="none">Musnad Ahmad</text>
+</svg><h4>Musnad Ahmad</h4><div class="ar">مسند أحمد</div><p>Imam Ahmad</p><span class="n num">26,363</span></article>
+      <article class="book rv"><svg class="cover" viewBox="0 0 600 840" width="600" height="840" role="img" aria-label="Sunan ad-Darimi">
+  <defs>
+    <linearGradient id="bg-darimi" x1="0" y1="0" x2="0.25" y2="1">
+      <stop offset="0" stop-color="#3b62a2"/><stop offset="0.55" stop-color="#314C79"/><stop offset="1" stop-color="#0b111a"/>
+    </linearGradient>
+    <linearGradient id="gold-darimi" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6E2B6"/><stop offset="0.42" stop-color="#DFBB74"/><stop offset="0.78" stop-color="#C1964B"/><stop offset="1" stop-color="#9C7130"/>
+    </linearGradient>
+    <linearGradient id="spine-darimi" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#000000"/><stop offset="1" stop-color="#314C79" stop-opacity="0.15"/>
+    </linearGradient>
+    <linearGradient id="hl-darimi" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.14"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sh-darimi" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#06101A" stop-opacity="0"/><stop offset="1" stop-color="#06101A" stop-opacity="0.26"/>
+    </linearGradient>
+    <radialGradient id="focus-darimi" cx="50%" cy="43%" r="66%">
+      <stop offset="0" stop-color="#08121A" stop-opacity="0.42"/><stop offset="0.66" stop-color="#08121A" stop-opacity="0.12"/><stop offset="1" stop-color="#08121A" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="girih-darimi" width="120" height="120" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="#F7EDDA" stroke-width="1">
+        <path d="M60 6 L114 60 L60 114 L6 60 Z"/><path d="M60 24 L96 60 L60 96 L24 60 Z"/>
+        <path d="M6 60 H114 M60 6 V114"/><circle cx="60" cy="60" r="27"/>
+      </g>
+    </pattern>
+    <clipPath id="clip-darimi"><rect width="600" height="840" rx="10"/></clipPath>
+  </defs>
+
+  <rect width="600" height="840" fill="url(#bg-darimi)"/>
+  <rect width="600" height="840" fill="url(#girih-darimi)" opacity="0.12"/>
+  <rect width="600" height="840" fill="url(#focus-darimi)"/>
+  <rect width="600" height="300" fill="url(#hl-darimi)"/>
+  <rect y="590" width="600" height="250" fill="url(#sh-darimi)"/>
+
+  <rect x="0" y="0" width="30" height="840" fill="url(#spine-darimi)"/>
+  <path d="M26 0 V840" stroke="#06101A" stroke-width="3" opacity="0.38"/>
+  <path d="M31 0 V840" stroke="#F6E2B6" stroke-width="1.6" opacity="0.22"/>
+  <path d="M14 0 V840" stroke="#06101A" stroke-width="1" opacity="0.30"/>
+
+  <rect x="18" y="18" width="564" height="804" rx="12" fill="none" stroke="url(#gold-darimi)" stroke-width="3.2"/>
+  <rect x="31" y="31" width="538" height="778" rx="8" fill="none" stroke="url(#gold-darimi)" stroke-width="1.2" opacity="0.7"/>
+
+  <g transform="translate(46 46) scale(1 1)" fill="none" stroke="url(#gold-darimi)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-darimi)" stroke="none"/>
+  </g> <g transform="translate(554 46) scale(-1 1)" fill="none" stroke="url(#gold-darimi)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-darimi)" stroke="none"/>
+  </g> <g transform="translate(46 794) scale(1 -1)" fill="none" stroke="url(#gold-darimi)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-darimi)" stroke="none"/>
+  </g> <g transform="translate(554 794) scale(-1 -1)" fill="none" stroke="url(#gold-darimi)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-darimi)" stroke="none"/>
+  </g>
+
+  <g transform="translate(300 108)" fill="none" stroke="url(#gold-darimi)" stroke-width="1.5">
+    <line x1="-100" y1="0" x2="-38" y2="0"/><line x1="38" y1="0" x2="100" y2="0"/>
+    <path d="M0 -22 L13 -9 13 9 0 22 -13 9 -13 -9 Z"/>
+    <path d="M0 -13 L8 -5 8 5 0 13 -8 5 -8 -5 Z" fill="url(#gold-darimi)" stroke="none"/>
+    <circle cx="-110" cy="0" r="2.8" fill="url(#gold-darimi)" stroke="none"/>
+    <circle cx="110" cy="0" r="2.8" fill="url(#gold-darimi)" stroke="none"/>
+  </g>
+
+  <text class="ar-t" x="300" y="392" text-anchor="middle" direction="rtl" unicode-bidi="isolate"
+        font-family="Amiri, 'Traditional Arabic', 'Segoe UI', 'Times New Roman', serif"
+        font-size="92" font-weight="700" fill="#FFF8EA">سنن الدارمي</text>
+
+  <text class="lt-t" x="300" y="462" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif"
+        font-size="46" font-weight="700" letter-spacing="0.6" fill="#FFF8EA">Sunan ad-Darimi</text>
+
+  <g stroke="url(#gold-darimi)" stroke-width="1.3">
+    <line x1="206" y1="500" x2="394" y2="500" opacity="0.92"/>
+    <path d="M300 492 l8 8 -8 8 -8 -8 z" fill="url(#gold-darimi)" stroke="none"/>
+  </g>
+
+  <g transform="translate(300 572)" fill="none" stroke="url(#gold-darimi)" stroke-width="1.2" opacity="0.8">
+    <line x1="0" y1="-44" x2="0" y2="44"/>
+    <path d="M0 -9 L9 0 0 9 -9 0 Z" fill="url(#gold-darimi)" stroke="none"/>
+    <circle cx="0" cy="-52" r="2.5" fill="url(#gold-darimi)" stroke="none"/>
+    <circle cx="0" cy="52" r="2.5" fill="url(#gold-darimi)" stroke="none"/>
+  </g>
+
+  <g transform="translate(300 696)">
+    <path d="M0 -42 L38 -25 V14 C38 33 18 46 0 54 C-18 46 -38 33 -38 14 V-25 Z" fill="url(#gold-darimi)" stroke="#7A5621" stroke-width="1.4"/>
+    <path d="M0 -34 L30 -20 V12 C30 27 14 38 0 45 C-14 38 -30 27 -30 12 V-20 Z" fill="none" stroke="#7A5621" stroke-width="0.9" opacity="0.6"/>
+    <text x="0" y="18" text-anchor="middle" font-family="Georgia, serif" font-size="28" font-weight="700" fill="#1A2733">8/9</text>
+  </g>
+
+  <g transform="translate(300 790)" fill="none" stroke="url(#gold-darimi)" stroke-width="1.4">
+    <circle r="13"/><circle r="6" opacity="0.7"/>
+    <path d="M0 -20 L4 -6 18 0 4 6 0 20 -4 6 -18 0 -4 -6 Z" fill="url(#gold-darimi)" stroke="none" opacity="0.9"/>
+  </g>
+
+  <g transform="rotate(14 300 420)" clip-path="url(#clip-darimi)">
+    <rect class="shine" x="-280" y="-80" width="160" height="1000" fill="#FFFFFF" opacity="0"/>
+  </g>
+  <text class="ph-seal" x="300" y="822" text-anchor="middle" font-family="Georgia, serif" font-size="0" fill="none">Sunan ad-Darimi</text>
+</svg><h4>Sunan ad-Darimi</h4><div class="ar">سنن الدارمي</div><p>Imam ad-Darimi</p><span class="n num">3,367</span></article>
+      <article class="book rv"><svg class="cover" viewBox="0 0 600 840" width="600" height="840" role="img" aria-label="Muwatta’ Malik">
+  <defs>
+    <linearGradient id="bg-malik" x1="0" y1="0" x2="0.25" y2="1">
+      <stop offset="0" stop-color="#977b50"/><stop offset="0.55" stop-color="#725F42"/><stop offset="1" stop-color="#1e1912"/>
+    </linearGradient>
+    <linearGradient id="gold-malik" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6E2B6"/><stop offset="0.42" stop-color="#DFBB74"/><stop offset="0.78" stop-color="#C1964B"/><stop offset="1" stop-color="#9C7130"/>
+    </linearGradient>
+    <linearGradient id="spine-malik" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#040302"/><stop offset="1" stop-color="#725F42" stop-opacity="0.15"/>
+    </linearGradient>
+    <linearGradient id="hl-malik" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.14"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sh-malik" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#06101A" stop-opacity="0"/><stop offset="1" stop-color="#06101A" stop-opacity="0.26"/>
+    </linearGradient>
+    <radialGradient id="focus-malik" cx="50%" cy="43%" r="66%">
+      <stop offset="0" stop-color="#08121A" stop-opacity="0.42"/><stop offset="0.66" stop-color="#08121A" stop-opacity="0.12"/><stop offset="1" stop-color="#08121A" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="girih-malik" width="120" height="120" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="#F7EDDA" stroke-width="1">
+        <path d="M60 6 L114 60 L60 114 L6 60 Z"/><path d="M60 24 L96 60 L60 96 L24 60 Z"/>
+        <path d="M6 60 H114 M60 6 V114"/><circle cx="60" cy="60" r="27"/>
+      </g>
+    </pattern>
+    <clipPath id="clip-malik"><rect width="600" height="840" rx="10"/></clipPath>
+  </defs>
+
+  <rect width="600" height="840" fill="url(#bg-malik)"/>
+  <rect width="600" height="840" fill="url(#girih-malik)" opacity="0.12"/>
+  <rect width="600" height="840" fill="url(#focus-malik)"/>
+  <rect width="600" height="300" fill="url(#hl-malik)"/>
+  <rect y="590" width="600" height="250" fill="url(#sh-malik)"/>
+
+  <rect x="0" y="0" width="30" height="840" fill="url(#spine-malik)"/>
+  <path d="M26 0 V840" stroke="#06101A" stroke-width="3" opacity="0.38"/>
+  <path d="M31 0 V840" stroke="#F6E2B6" stroke-width="1.6" opacity="0.22"/>
+  <path d="M14 0 V840" stroke="#06101A" stroke-width="1" opacity="0.30"/>
+
+  <rect x="18" y="18" width="564" height="804" rx="12" fill="none" stroke="url(#gold-malik)" stroke-width="3.2"/>
+  <rect x="31" y="31" width="538" height="778" rx="8" fill="none" stroke="url(#gold-malik)" stroke-width="1.2" opacity="0.7"/>
+
+  <g transform="translate(46 46) scale(1 1)" fill="none" stroke="url(#gold-malik)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-malik)" stroke="none"/>
+  </g> <g transform="translate(554 46) scale(-1 1)" fill="none" stroke="url(#gold-malik)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-malik)" stroke="none"/>
+  </g> <g transform="translate(46 794) scale(1 -1)" fill="none" stroke="url(#gold-malik)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-malik)" stroke="none"/>
+  </g> <g transform="translate(554 794) scale(-1 -1)" fill="none" stroke="url(#gold-malik)" stroke-width="1.6">
+    <path d="M0 30 V0 H30"/><path d="M2 18 L18 2"/>
+    <path d="M9 9 l7 7 -7 7 -7 -7 z" fill="url(#gold-malik)" stroke="none"/>
+  </g>
+
+  <g transform="translate(300 108)" fill="none" stroke="url(#gold-malik)" stroke-width="1.5">
+    <line x1="-100" y1="0" x2="-38" y2="0"/><line x1="38" y1="0" x2="100" y2="0"/>
+    <path d="M0 -22 L13 -9 13 9 0 22 -13 9 -13 -9 Z"/>
+    <path d="M0 -13 L8 -5 8 5 0 13 -8 5 -8 -5 Z" fill="url(#gold-malik)" stroke="none"/>
+    <circle cx="-110" cy="0" r="2.8" fill="url(#gold-malik)" stroke="none"/>
+    <circle cx="110" cy="0" r="2.8" fill="url(#gold-malik)" stroke="none"/>
+  </g>
+
+  <text class="ar-t" x="300" y="392" text-anchor="middle" direction="rtl" unicode-bidi="isolate"
+        font-family="Amiri, 'Traditional Arabic', 'Segoe UI', 'Times New Roman', serif"
+        font-size="92" font-weight="700" fill="#FFF8EA">موطأ مالك</text>
+
+  <text class="lt-t" x="300" y="462" text-anchor="middle" font-family="Newsreader, Georgia, 'Times New Roman', serif"
+        font-size="46" font-weight="700" letter-spacing="0.6" fill="#FFF8EA">Muwatta’ Malik</text>
+
+  <g stroke="url(#gold-malik)" stroke-width="1.3">
+    <line x1="206" y1="500" x2="394" y2="500" opacity="0.92"/>
+    <path d="M300 492 l8 8 -8 8 -8 -8 z" fill="url(#gold-malik)" stroke="none"/>
+  </g>
+
+  <g transform="translate(300 572)" fill="none" stroke="url(#gold-malik)" stroke-width="1.2" opacity="0.8">
+    <line x1="0" y1="-44" x2="0" y2="44"/>
+    <path d="M0 -9 L9 0 0 9 -9 0 Z" fill="url(#gold-malik)" stroke="none"/>
+    <circle cx="0" cy="-52" r="2.5" fill="url(#gold-malik)" stroke="none"/>
+    <circle cx="0" cy="52" r="2.5" fill="url(#gold-malik)" stroke="none"/>
+  </g>
+
+  <g transform="translate(300 696)">
+    <path d="M0 -42 L38 -25 V14 C38 33 18 46 0 54 C-18 46 -38 33 -38 14 V-25 Z" fill="url(#gold-malik)" stroke="#7A5621" stroke-width="1.4"/>
+    <path d="M0 -34 L30 -20 V12 C30 27 14 38 0 45 C-14 38 -30 27 -30 12 V-20 Z" fill="none" stroke="#7A5621" stroke-width="0.9" opacity="0.6"/>
+    <text x="0" y="18" text-anchor="middle" font-family="Georgia, serif" font-size="28" font-weight="700" fill="#1A2733">9/9</text>
+  </g>
+
+  <g transform="translate(300 790)" fill="none" stroke="url(#gold-malik)" stroke-width="1.4">
+    <circle r="13"/><circle r="6" opacity="0.7"/>
+    <path d="M0 -20 L4 -6 18 0 4 6 0 20 -4 6 -18 0 -4 -6 Z" fill="url(#gold-malik)" stroke="none" opacity="0.9"/>
+  </g>
+
+  <g transform="rotate(14 300 420)" clip-path="url(#clip-malik)">
+    <rect class="shine" x="-280" y="-80" width="160" height="1000" fill="#FFFFFF" opacity="0"/>
+  </g>
+  <text class="ph-seal" x="300" y="822" text-anchor="middle" font-family="Georgia, serif" font-size="0" fill="none">Muwatta’ Malik</text>
+</svg><h4>Muwatta' Malik</h4><div class="ar">موطأ مالك</div><p>Imam Malik</p><span class="n num">1,594</span></article>
+      <article class="book rv" style="display:grid;place-items:center;border-style:dashed">
+        <div style="text-align:center">
+          <div class="n num" style="font-size:1.5rem;margin:0">62,169</div>
+          <p data-i18n="bk-tot" style="margin-top:6px">jumlah hadis<br>keseluruhan</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KEDUDUKAN JUJUR ============ -->
+<section class="sec" id="bukan" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <span class="kicker" data-i18n="k5">Kedudukan Jujur</span>
+      <h2 data-i18n="h5">Apa yang PustakaHadith bukan</h2>
+      <p data-i18n="p5">Untuk bahan agama, jangkaan yang salah lebih berbahaya daripada ciri yang kurang.</p>
+    </div>
+    <div class="honest">
+      <article class="card rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v18M5 8h14M7 21h10"/></svg></div>
+        <h3 data-i18n="o1h">Bukan Sumber Fatwa</h3>
+        <p data-i18n="o1p">Aplikasi ini tidak memberi hukum dan tidak menjawab persoalan fiqh. Untuk keputusan agama, rujuk ulama bertauliah.</p>
+        <div class="no" data-i18n="o1n">Teks sahaja</div>
+      </article>
+      <article class="card rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4a7 7 0 1 0 6.3 10.4L21 18"/><path d="m17 18 4-4-4-4"/></svg></div>
+        <h3 data-i18n="o2h">Bukan Alat Semakan Palsu</h3>
+        <p data-i18n="o2p">Terhad kepada 9 kitab yang disebut. Hadis yang beredar di media sosial mungkin bukan daripada koleksi ini.</p>
+        <div class="no" data-i18n="o2n">9 kitab sahaja</div>
+      </article>
+      <article class="card rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20v-1.5A3.5 3.5 0 0 0 12.5 15h-5A3.5 3.5 0 0 0 4 18.5V20"/><circle cx="10" cy="8" r="3.2"/><path d="M19 20v-1.5a3.5 3.5 0 0 0-2.6-3.4"/></svg></div>
+        <h3 data-i18n="o3h">Bukan Pengganti Guru</h3>
+        <p data-i18n="o3p">Memahami hadis memerlukan ilmu alat — konteks, sanad dan kaedah usul. Aplikasi menyediakan teks; ulama yang membimbing pemahaman.</p>
+        <div class="no" data-i18n="o3n">Bimbingan pakar</div>
+      </article>
+    </div>
+    <div class="note rv">
+      <span data-i18n="note">Darjat hadis: ulama boleh berbeza pendapat tentang hadis yang sama. Aplikasi memaparkan <b>setiap penilaian sebagaimana adanya</b>, tanpa memilih antara mereka. Carian makna dijana mesin — ia alat carian, bukan tafsiran.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STAT BAND ============ -->
+<div class="band">
+  <div class="wrap band-grid num">
+    <div><b data-count="62169">62,169</b><span data-i18n="b1">Hadis Lengkap</span></div>
+    <div><b data-count="63930">63,930</b><span data-i18n="b2">Rekod Darjat</span></div>
+    <div><b data-count="31322">31,322</b><span data-i18n="b3">Pembahagian Bab</span></div>
+    <div><b data-count="4237">4,237</b><span data-i18n="b4">Huraian Ringkas</span></div>
+  </div>
+</div>
+
+<!-- ============ KEMAS KINI ============ -->
+<section class="sec" id="kemas-kini">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="kicker" data-i18n="k6">Kemas Kini</span>
+      <h2 data-i18n="h6">Yang baharu dalam v1.2.1</h2>
+    </div>
+    <div class="rel">
+      <article class="card rel-main rv">
+        <div class="rel-top"><span class="pill">v1.2.1</span><span class="pill ghost">LIVE</span><time datetime="2026-12-12">12 Disember 2026</time></div>
+        <h3 data-i18n="h6b">Carian lebih tepat, skop lebih ketat</h3>
+        <ul class="tl">
+          <li data-i18n="r1">Carian ikut <b>kitab</b> — pilih Bukhari, hasil Bukhari sahaja; hanya "Semua" menggabungkan kitab</li>
+          <li data-i18n="r2">Carian ikut <b>bab</b> — bab yang dipilih dalam halaman kitab kekal sebagai skop hasil dan sidebar</li>
+          <li data-i18n="r3">Padanan kata <b>tepat dahulu</b> — "zina" tidak lagi memaparkan "Abu az-Zinad"</li>
+          <li data-i18n="r4">Pakej <b>1.2.1</b> — EXE, ZIP, MSIX (manifest 1.2.1.0) dan Setup dibina semula</li>
+        </ul>
+      </article>
+      <aside class="card rel-side rv">
+        <h4 data-i18n="r5">Keluaran lepas</h4>
+        <ul class="tl-d">
+          <li><b>v1.2.0</b><span>24 Nov</span></li>
+          <li><b>v1.1.0</b><span>9 Okt</span></li>
+          <li><b>v1.0.3</b><span>30 Sep</span></li>
+          <li><b>v1.0.2</b><span>22 Sep</span></li>
+          <li><b>v1.0.1</b><span>12 Sep</span></li>
+          <li><b>v1.0.0</b><span>2 Sep</span></li>
+        </ul>
+        <a class="btn btn-g btn-sm" href="https://github.com/PustakaHadith/PustakaHadith/releases" target="_blank" rel="noopener">
+          <span data-i18n="r6">Semua keluaran di GitHub</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ANDROID (BETA) — MOCKUP ============ -->
+<section class="sec" id="android">
+  <div class="wrap">
+    <div class="android-wrap">
+      <div class="android-copy rv">
+        <span class="kicker" data-i18n="k-and">Android · Beta</span>
+        <div class="beta-row">
+          <span class="pill beta" data-i18n="and-badge1">BETA AWAM</span>
+          <span class="pill ghost" data-i18n="and-badge2">Dalam pembinaan &amp; ujian</span>
+        </div>
+        <h2 data-i18n="h-and">Kini di telefon anda — <span class="grad">beta</span></h2>
+        <p data-i18n="p-and">Versi Android PustakaHadith sedang dalam pembinaan dan ujian beta. APK beta sudah boleh dimuat turun sekarang; Google Play akan datang.</p>
+        <ul class="and-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span data-i18n="and-l1">Carian Kata &amp; Makna AI, 9 kitab dan 31,322 bab</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span data-i18n="and-l2">Luar talian selepas muat turun data (292 MB) dan aset carian makna (161 MB) melalui Tetapan</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span data-i18n="and-l3">Percuma — tiada akaun, tiada iklan, tiada analitik</span></li>
+        </ul>
+        <div class="and-cta">
+          <a class="btn btn-p" href="https://data.pustakahadith.my/android/PustakaHadith-Beta-0.1.0-beta.2.apk" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19h16"/></svg>
+            <span data-i18n="and-cta1">Muat Turun APK Beta (1.5 MB)</span>
+          </a>
+          <a class="btn btn-g" href="https://app.pustakahadith.my" target="_blank" rel="noopener">
+            <span data-i18n="and-cta2">Buka versi web (PWA)</span>
+          </a>
+        </div>
+        <p class="and-note" data-i18n="and-note">Untuk Android 7.0+. Pasang dari fail APK — benarkan "Install unknown apps". Versi beta: mungkin ada pepijat, maklum balas amat dialu-alukan. <b>Google Play: akan datang.</b></p>
+      </div>
+      <div class="android-phones rv" aria-hidden="true">
+        <div class="phone belakang"><div class="layar"><img src="img/mock-butiran.png" alt=""></div></div>
+        <div class="phone depan"><div class="layar"><img src="img/mock-utama.png" alt=""></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MUAT TURUN ============ -->
+<section class="sec" id="muat-turun" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <span class="kicker" data-i18n="k7">Muat Turun</span>
+      <h2 data-i18n="h7">Pasang dalam sekejap</h2>
+      <p data-i18n="p7">Pasang di Windows 10/11, atau cuba versi Android beta. Versi macOS (Apple Silicon) sedang dalam pembangunan. Data dikekalkan semasa naik taraf.</p>
+    </div>
+
+    <article class="card and-banner rv">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.6"/><path d="M10.5 18.5h3"/></svg></div>
+      <div class="txt">
+        <b><span data-i18n="and-b-title">Android — Beta 0.1.0-beta.2</span><span class="pill beta" data-i18n="and-b-tag">BETA</span></b>
+        <p data-i18n="and-b-p">Sedang dalam pembinaan &amp; ujian beta. APK 1.5 MB untuk Android 7.0+ — pasang dari fail APK (benarkan "Install unknown apps"). <b>Google Play akan datang.</b></p>
+      </div>
+      <div class="acts">
+        <a class="btn btn-p btn-sm" href="https://data.pustakahadith.my/android/PustakaHadith-Beta-0.1.0-beta.2.apk" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19h16"/></svg>
+          <span data-i18n="and-b-cta">Muat Turun APK Beta</span>
+        </a>
+        <a class="btn btn-g btn-sm" href="https://app.pustakahadith.my" target="_blank" rel="noopener">
+          <span data-i18n="and-b-cta2">Buka versi web (PWA)</span>
+        </a>
+      </div>
+    </article>
+
+    <div class="dl">
+      <article class="card dl-card hero rv">
+        <div class="dl-head">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18l-1.5 10.5A2 2 0 0 1 17.5 21h-11a2 2 0 0 1-2-1.5Z"/><path d="M8 9V6.5a4 4 0 0 1 8 0V9"/></svg></div>
+          <b data-i18n="d1h">Microsoft Store</b>
+        </div>
+        <p data-i18n="d1p">v1.2.1 telah disahkan (certified) &amp; tersedia di Microsoft Store dengan kemas kini automatik. MSIX 783.9 MB berserta data hadis penuh.</p>
+        <ul class="spec">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span data-i18n="d1a">Kemas kini automatik</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>783.9 MB</span></li>
+        </ul>
+        <a class="ms-badge" href="https://apps.microsoft.com/store/detail/9MWLXVH2ZC7Q?cid=DevShareMWAPCS" target="_blank" rel="noopener"><img src="../../landing-page/img/ms-badge-light.svg" alt="Dapatkan di Microsoft Store"></a>
+        <a class="btn btn-p btn-sm" style="margin-top:16px;align-self:flex-start" href="https://apps.microsoft.com/store/detail/9MWLXVH2ZC7Q?cid=DevShareMWAPCS" target="_blank" rel="noopener" data-i18n="d1b">Buka Microsoft Store</a>
+      </article>
+
+      <article class="card dl-card rv">
+        <div class="dl-head">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6"/></svg></div>
+          <b data-i18n="d2h">Setup EXE · v1.2.1</b>
+        </div>
+        <p data-i18n="d2p">Pemasang Inno Setup berbahasa Melayu. Pilih lokasi pemasangan, buat pintasan desktop, terus guna.</p>
+        <ul class="spec">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span data-i18n="d2a">Pemasang manual</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span data-i18n="d2b">Pintasan desktop</span></li>
+        </ul>
+        <a class="btn btn-g btn-sm" style="margin-top:auto;align-self:flex-start" href="https://github.com/PustakaHadith/PustakaHadith/releases/download/v1.2.1/PustakaHadith-Setup-1.2.1-x64.exe" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19h16"/></svg>
+          <span data-i18n="d2c">Muat Turun EXE</span>
+        </a>
+      </article>
+
+      <article class="card dl-card rv">
+        <div class="dl-head">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16v13H4z"/><path d="M9 7V4h6v3"/></svg></div>
+          <b data-i18n="d3h">Portable ZIP · v1.2.1</b>
+        </div>
+        <p data-i18n="d3p">Klik kanan → Extract All, jalankan PustakaHadith.exe. Tiada pemasangan — padam folder = selesai.</p>
+        <ul class="spec">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span data-i18n="d3a">Tiada pemasangan</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span data-i18n="d3b">Boleh dalam USB</span></li>
+        </ul>
+        <a class="btn btn-g btn-sm" style="margin-top:auto;align-self:flex-start" href="https://github.com/PustakaHadith/PustakaHadith/releases/download/v1.2.1/PustakaHadith-portable-1.2.1-x64.zip" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19h16"/></svg>
+          <span data-i18n="d3c">Muat Turun ZIP</span>
+        </a>
+        <a id="z7-link" class="z7-link" href="#z7-dialog" data-i18n="z7-link">Muat Turun 7-Zip</a>
+      </article>
+    </div>
+
+    <div class="note rv" style="margin-top:32px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+      <span data-i18n="d4p"><b>macOS (Apple Silicon)</b> · <b>Sedang dalam pembangunan</b> — DMG akan disediakan tidak lama lagi, berserta panduan Gatekeeper.</span>
+      <span class="btn btn-g btn-sm" style="opacity:.55;cursor:not-allowed" aria-disabled="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19h16"/></svg>
+        <span data-i18n="d4c">Akan Datang · macOS</span>
+      </span>
+    </div>
+
+    <div class="note rv" style="margin-top:16px">
+      <span data-i18n="dl-note">Windows: v1.2.1 (0.7–1.1 GB) · Android: Beta 0.1.0-beta.2 (APK 1.5 MB) · macOS: akan datang. Semua berfungsi tanpa internet selepas muat turun.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="sec" id="soalan" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <span class="kicker" data-i18n="k8">Soalan Lazim</span>
+      <h2 data-i18n="h8">Jawapan ringkas</h2>
+      <p data-i18n="p8">Sebelum atau selepas anda memasang.</p>
+    </div>
+
+    <div class="faq rv">
+      <details open><summary><span data-i18n="q1">Adakah aplikasi ini benar-benar percuma?</span><i class="pm"></i></summary>
+        <div class="ans" data-i18n="q1a">Ya — <b>100% percuma</b>, tanpa iklan, tanpa akaun, tanpa langganan. Semua 62,169 hadis, terjemahan dan ciri dibuka sepenuhnya sejurus dipasang.</div></details>
+
+      <details><summary><span data-i18n="q2">Perlukah internet selepas pemasangan?</span><i class="pm"></i></summary>
+        <div class="ans" data-i18n="q2a">Tidak. Semua data disimpan tempatan (SQLite). Carian AI, terjemahan, darjat dan syarah <b>berfungsi penuh luar talian</b>.</div></details>
+
+      <details><summary><span data-i18n="q3">Berapa saiz dan keperluan sistem?</span><i class="pm"></i></summary>
+        <div class="ans" data-i18n="q3a">Muat turun <b>± 0.7–1.1 GB</b> (data hadis penuh). Perlukan <b>Windows 10/11 (64-bit)</b> dan <b>RAM minimum 4 GB</b>. Untuk <b>Android (beta)</b>: APK 1.5 MB; data penuh dimuat turun dalam aplikasi. Versi macOS (Apple Silicon) akan datang.</div></details>
+
+      <details><summary><span data-i18n="q4">Kitab mana yang termasuk?</span><i class="pm"></i></summary>
+        <div class="ans" data-i18n="q4a"><b>Kutub al-Tis'ah</b> — Sahih Bukhari, Sahih Muslim, Abu Daud, Tirmizi, Nasa'i, Ibnu Majah, Musnad Ahmad, Sunan Darimi dan Muwatta' Malik. Lengkap dengan <b>31,322 bab</b>.</div></details>
+
+      <details><summary><span data-i18n="q5">Apa beza Store (MSIX), EXE dan ZIP?</span><i class="pm"></i></summary>
+        <div class="ans" data-i18n="q5a"><b>Store</b> — kemas kini automatik. <b>EXE</b> — pemasang manual. <b>ZIP</b> — portable, tiada pemasangan (padam folder = selesai). Semua mengandungi data yang sama.</div></details>
+
+      <details><summary><span data-i18n="q6">Adakah aplikasi ini memberi hukum / fatwa?</span><i class="pm"></i></summary>
+        <div class="ans" data-i18n="q6a">Tidak. Ia <b>rujukan teks sahaja</b> — teks hadis, terjemahan, darjat dan huraian ringkas sebagaimana sumber. Untuk keputusan fiqh, rujuk ulama bertauliah.</div></details>
+
+      <details><summary><span data-i18n="q7">Ada versi Android?</span><i class="pm"></i></summary>
+        <div class="ans" data-i18n="q7a">Ya — tetapi masih <b>beta (dalam pembinaan &amp; ujian)</b>. Muat turun <b>APK beta (1.5 MB)</b> di bahagian Muat Turun, atau guna terus di pelayar telefon: <b>app.pustakahadith.my</b>. Versi Google Play akan datang.</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HUBUNGI ============ -->
+<section class="sec" id="hubungi" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="kicker" data-i18n="k9">Hubungi</span>
+      <h2 data-i18n="h9">Pertanyaan, cadangan atau masalah?</h2>
+      <p data-i18n="p9">Kami sedia membantu. Semua kod di GitHub — boleh fork, sumbang &amp; guna.</p>
+    </div>
+
+    <div class="ct">
+      <article class="card ct-card rv">
+        <div class="publisher">
+          <img src="../../landing-page/img/penerbit-hubungi.jpg" alt="M.K.A.W">
+          <div>
+            <b>M.K.A.W</b>
+            <span data-i18n="pt1">Pustaka Hadith · Selangor, Malaysia</span>
+            <p data-i18n="pt2">“Percaya pada Allah, percaya pada diri sendiri, dan jangan berhenti.”</p>
+          </div>
+        </div>
+        <div class="ct-row">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div>
+          <div><b data-i18n="ct1">Emel</b><a href="mailto:info2@pustakahadith.my">info2@pustakahadith.my</a></div>
+        </div>
+        <div class="ct-row">
+          <div class="ico"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></div>
+          <div><b data-i18n="ct2">GitHub</b><a href="https://github.com/PustakaHadith/PustakaHadith" target="_blank" rel="noopener">PustakaHadith/PustakaHadith</a></div>
+        </div>
+        <div class="ct-row">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
+          <div><b data-i18n="ct3">Sumber Terbuka</b><span data-i18n="ct3t">Kod berlesen MIT — guna, ubah, dan edar bebas dengan atribusi</span></div>
+        </div>
+      </article>
+
+      <form class="card ct-card rv" onsubmit="event.preventDefault();window.location.href=buildMailto(this)">
+        <label><span data-i18n="f-n">Nama</span><input type="text" name="name" required placeholder="Nama penuh"></label>
+        <label><span data-i18n="f-e">Emel</span><input type="email" name="email" required placeholder="nama@contoh.com"></label>
+        <label><span data-i18n="f-s">Tajuk</span><input type="text" name="subject" required placeholder="Tajuk mesej"></label>
+        <label><span data-i18n="f-m">Mesej</span><textarea name="message" rows="5" required placeholder="Tulis mesej anda…"></textarea></label>
+        <button class="btn btn-p" style="align-self:flex-start" type="submit" data-i18n="f-b">Hantar Mesej</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="foot-brand">
+        <img src="../../landing-page/img/logo-96.png" alt="PustakaHadith">
+        <b style="font-size:1.05rem">Pustaka<i style="font-style:normal;font-weight:400;color:var(--brand-hi)">Hadith</i></b>
+        <p data-i18n="ft1">Aplikasi desktop percuma yang berjalan sepenuhnya tanpa internet. Dibina atas data terbuka dengan atribusi.</p>
+      </div>
+      <div>
+        <h5 data-i18n="ft2">Produk</h5>
+        <ul>
+          <li><a href="#tampil" data-i18n="nav2">Antaramuka</a></li>
+          <li><a href="#ciri" data-i18n="nav3">Ciri</a></li>
+          <li><a href="#kitab" data-i18n="nav4">9 Kitab</a></li>
+          <li><a href="#muat-turun" data-i18n="nav5">Muat Turun</a></li>
+          <li><a href="#hubungi" data-i18n="nav7">Hubungi</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5 data-i18n="ft3">Khas</h5>
+        <ul>
+          <li><a href="#ciri" data-i18n="f1h">Carian Makna AI</a></li>
+          <li><a href="#ciri" data-i18n="f2h">Darjat Ulama</a></li>
+          <li><a href="#ciri" data-i18n="f3h">Pembahagian Bab</a></li>
+          <li><a href="#ciri" data-i18n="f5h">Penanda Buku</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5 data-i18n="ft4">Sumber</h5>
+        <ul>
+          <li><a href="https://github.com/PustakaHadith/PustakaHadith" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://github.com/PustakaHadith/PustakaHadith/tree/main/docs" target="_blank" rel="noopener" data-i18n="ft5">Dokumentasi</a></li>
+          <li><a href="#kemas-kini" data-i18n="ft6">Kemas Kini</a></li>
+          <li><a href="https://hadis.my" target="_blank" rel="noopener">hadis.my</a></li>
+          <li><a href="#" id="licLink" data-i18n="f-lic">Lesen Data</a></li>
+          <li><a href="#" id="bioLink" data-i18n="f-bio">Biodata Penerbit</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      © <span id="yr">2026</span> PustakaHadith · <span data-i18n="lg1">Perisian MIT</span> · <span data-i18n="lg2">Teks hadis kerjasama daripada hadis.my</span> <span data-i18n="lg3">· Terjemahan Inggeris &amp; darjat daripada koleksi domain awam · Huraian ringkas daripada sumber berautoriti dengan atribusi · Untuk kebenaran penyiaran komersial, hubungi <a href="mailto:info2@pustakahadith.my">info2@pustakahadith.my</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- ke atas -->
+<button id="toTop" aria-label="Ke atas" data-i18n-aria="toTop">↑</button>
+
+<dialog id="z7-dialog" aria-labelledby="z7-title">
+  <button id="z7-close" class="z7-close" type="button" aria-label="Tutup" data-i18n-aria="z7-close-aria">×</button>
+  <h3 id="z7-title" data-i18n="z7-title">Kenapa guna 7-Zip?</h3>
+  <p data-i18n="z7-body">Arkib ZIP ±1 GB kadang lambat atau gagal dengan 'Extract All' Windows. 7-Zip percuma dan sumber terbuka — ekstrak lebih laju, urus laluan panjang, dan boleh terus 'Extract to folder PustakaHadith'.</p>
+  <ol>
+    <li data-i18n="z7-step1">Muat turun dan pasang 7-Zip dari laman rasminya.</li>
+    <li data-i18n="z7-step2">Klik kanan fail ZIP → 7-Zip → Extract to folder 'PustakaHadith'.</li>
+    <li data-i18n="z7-step3">Buka folder itu dan jalankan <b>PustakaHadith.exe</b>. Padam folder = selesai.</li>
+  </ol>
+  <a id="z7-download" class="btn btn-p btn-sm" href="https://www.7-zip.org/download.html" target="_blank" rel="noopener" data-i18n="z7-cta">Buka muat turun 7-Zip</a>
+</dialog>
+
+<!-- modal Lesen Data -->
+<div class="lic-modal" id="licModal" aria-hidden="true">
+  <div class="lic-card" role="dialog" aria-modal="true" aria-labelledby="licTitle">
+    <button class="lic-x" id="licClose" aria-label="Tutup" data-i18n-aria="lic-close-aria">✕</button>
+    <div class="kicker" data-i18n="lic-kicker">Lesen</div>
+    <h3 id="licTitle" data-i18n="lic-title">Lesen Data &amp; Perisian</h3>
+    <div class="lic-rows">
+      <div class="lic-row"><b data-i18n="lic1-k">Perisian</b><span data-i18n="lic1-v">Kod sumber PustakaHadith berlesen <b>MIT</b> — guna, ubah, dan edar bebas dengan atribusi.</span></div>
+      <div class="lic-row"><b data-i18n="lic2-k">Teks Hadis</b><span data-i18n="lic2-v">62,169 petikan Arab daripada <b>hadis.my</b> (9 kitab Kutub al‑Tis'ah) untuk tujuan ilmu dan rujukan.</span></div>
+      <div class="lic-row"><b data-i18n="lic3-k">Terjemahan &amp; Darjat</b><span data-i18n="lic3-v">Terjemahan Inggeris dan klasifikasi darjat ulama daripada <b>koleksi domain awam</b>, dipaparkan sebagaimana adanya.</span></div>
+      <div class="lic-row"><b data-i18n="lic4-k">Huraian Ringkas</b><span data-i18n="lic4-v">Diambil daripada sumber berautoriti dengan <b>atribusi</b> — bukan gantian kepada rujukan asal.</span></div>
+    </div>
+    <p class="lic-note" data-i18n="lic-note">Untuk kebenaran pengedaran komersial, hubungi <b>info2@pustakahadith.my</b>. Gambar tangkap layar dan ikon laman adalah milik PustakaHadith.</p>
+  </div>
+</div>
+
+<!-- modal Biodata Penerbit (gaya sama pop-up Lesen Data) -->
+<div class="lic-modal" id="bioModal" aria-hidden="true">
+  <div class="lic-card" role="dialog" aria-modal="true" aria-labelledby="bioTitle">
+    <button class="lic-x" id="bioClose" aria-label="Tutup" data-i18n-aria="bio-close-aria">✕</button>
+    <div class="kicker" data-i18n="bio-kicker">Penerbit</div>
+    <h3 id="bioTitle" data-i18n="bio-title">Biodata Penerbit</h3>
+    <div class="bio-top">
+      <img class="bio-foto" src="../../landing-page/img/penerbit-bio.jpg" alt="M.K.A.W" width="132" height="176">
+      <div class="bio-id">
+        <b data-i18n="bio-name">M.K.A.W</b>
+        <span data-i18n="bio-role">PUSTAKA HADITH · Selangor, Malaysia</span>
+        <span class="bio-links"><a href="https://pustakahadith.my" target="_blank" rel="noopener">pustakahadith.my</a> · <a href="mailto:muhd.khairullah@pustakahadith.my">muhd.khairullah@pustakahadith.my</a></span>
+        <p class="bio-quote" data-i18n="bio-quote">“Percaya pada Allah, percaya pada diri sendiri, dan jangan berhenti.”</p>
+      </div>
+    </div>
+    <div class="lic-rows">
+      <div class="lic-row bio-row"><b data-i18n="bio1-k">Ringkasan</b><div data-i18n="bio1-v"><p>Lahir di Singapura pada 1969, membesar dan belajar di Malaysia. Lebih <b>37 tahun</b> berpengalaman dan berkecimpung dalam kejuruteraan, teknologi dan pengurusan projek:</p><p>Bermula sebagai jurutera pengeluaran di <b>Canon Opto Malaysia</b> (1989), jurutera pembangunan R&amp;D <b>Reverse Sensor</b> di syarikat pembekal <b>Proton</b>, menjadi pakar <b>SCADA dan instrumen</b> bagi loji rawatan air, pernah memimpin beberapa syarikat sebagai Pengarah Urusan dan Pengarah Kumpulan, <b>COO</b> sebuah syarikat perisian (2013). Pernah terlibat dengan syarikat perisian keselamatan 'antivirus' <b>1 Machine</b> yang mengeluarkan perisian antivirus pertama Malaysia, <b>PERISAI</b>.</p><p>Setelah mengharungi jatuh bangun dalam hidup, kini menghabiskan masa di atas katil pesakit setelah dikurniakan ujian. Ketika banyak mencari dan membaca teks hadis, timbullah idea untuk menerbitkan secara <b>percuma</b> — <b>PustakaHadith</b>: perpustakaan digital <b>62,169 hadis</b> daripada <b>9 kitab</b> (Kutub al-Tis'ah), teks Arab penuh, terjemahan <b>4 bahasa</b>, darjat ulama, huraian ringkas dan carian makna AI — <b>semuanya berjalan tanpa internet</b>.</p></div></div>
+      <div class="lic-row bio-row"><b data-i18n="bio2-k">Sejarah Pembikinan PustakaHadith</b><div data-i18n="bio2-v"><p>PustakaHadith lahir daripada penyelidikan peribadi yang dijalankan bertahun-tahun. Aplikasi desktop ini pula mula dibangunkan pada <b>Mei 2026</b> dan sampai ke <b>versi 1.0.3 di Microsoft Store</b> pada awal <b>Oktober 2026</b> — lebih kurang lima bulan daripada kod pertama hingga edaran awam.</p><p>Dibina dengan <b>Python + PyQt5</b> untuk antara muka desktop Windows, dengan data disimpan setempat dalam <b>SQLite + FTS5</b> (indeks teks penuh) dan indeks vektor <b>FAISS + e5-small</b> untuk carian makna. Ringkasnya:</p><table class="bio-stats"><tr><td>62,169 hadis</td><td>9 kitab Kutub al-Tis'ah, teks Arab + terjemahan BM/Indonesia/Inggeris</td></tr><tr><td>63,930 rekod darjat</td><td>Sahih / Hasan / Da'if mengikut penilaian ulama</td></tr><tr><td>31,322 pembahagian bab</td><td>navigasi tema</td></tr><tr><td>4,237 huraian</td><td>daripada SemakHadis.com (dengan atribusi)</td></tr><tr><td>2 lapis carian</td><td>kata kunci (FTS5) <b>dan</b> maksud (AI) berjalan serentak</td></tr><tr><td>0 kebergantungan internet</td><td>selepas pemasangan, semuanya berjalan luar talian</td></tr></table><p>Kualiti tidak diserahkan kepada nasib: setiap edaran melalui <b>381 semakan automatik</b> dalam <b>semak.py</b> (15 bahagian) — kiraan hadis, konsistensi peta data, ujian susun atur skrin, ujian regresi visual, hinggalah semakan bahasa supaya dokumentasi kekal dalam Bahasa Melayu Malaysia.</p></div></div>
+    </div>
+    <p class="lic-note" data-i18n="bio-note">Halaman ini disusun daripada profil LinkedIn penerbit dan sejarah pembangunan repo <b>PustakaHadith/PustakaHadith</b> (SESI.md, README.md).</p>
+  </div>
+</div>
+
+<script>
+/* ---------- mula di halaman utama ---------- */
+(function(){
+  const navEntry=performance.getEntriesByType?.('navigation')?.[0];
+  const isBackForward=navEntry?.type==='back_forward';
+  if('scrollRestoration' in history)history.scrollRestoration=isBackForward?'auto':'manual';
+  if(isBackForward)return;
+  if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+  scrollTo({top:0,behavior:'instant'});
+})();
+
+/* ---------- nav ---------- */
+const nav=document.getElementById('nav'),bar=document.getElementById('bar');
+const toTop=document.getElementById('toTop');
+const onScroll=()=>{
+  nav.classList.toggle('solid',scrollY>12);
+  const h=document.documentElement.scrollHeight-innerHeight;
+  bar.style.width=(h>0?scrollY/h*100:0)+'%';
+  toTop.classList.toggle('show',scrollY>400);
+};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+toTop.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+
+/* ---------- menu mudah alih ---------- */
+const burger=document.getElementById('burger'),mobile=document.getElementById('mobile');
+burger.onclick=()=>mobile.classList.toggle('open');
+mobile.querySelectorAll('a').forEach(a=>a.onclick=()=>mobile.classList.remove('open'));
+
+/* ---------- tab ---------- */
+const animOK=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('.tabs button').forEach(b=>{
+  b.onclick=()=>{
+    if(b.classList.contains('on'))return;
+    const prev=document.querySelector('.pane.on');
+    document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));
+    document.querySelectorAll('.pane').forEach(p=>p.classList.remove('on'));
+    document.querySelectorAll('.pane.out').forEach(p=>p.classList.remove('out'));
+    if(prev&&animOK){
+      prev.classList.add('out');
+      setTimeout(()=>prev.classList.remove('out'),500);
+    }
+    b.classList.add('on');
+    document.getElementById(b.dataset.pane).classList.add('on');
+  };
+});
+
+/* ---------- animasi masuk ---------- */
+const io=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
+},{threshold:.12,rootMargin:'0px 0px -40px'});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*60+'ms';io.observe(el)});
+
+/* ---------- kira naik ---------- */
+const fmt=n=>n.toLocaleString('en-US');
+const cio=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(!e.isIntersecting)return;
+    const el=e.target,to=+el.dataset.count;let cur=0;
+    const step=Math.max(1,Math.round(to/48));
+    const t=setInterval(()=>{cur=Math.min(to,cur+step);el.textContent=fmt(cur);
+      if(cur>=to)clearInterval(t)},22);
+    cio.unobserve(el);
+  });
+},{threshold:.6});
+document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+
+/* ---------- MS / EN ---------- */
+const I18N={
+  en:{
+    'nav1':'Quick Start','nav2':'Interface','nav3':'Features','nav4':'9 Books','nav5':'Download','nav6':'FAQ','nav7':'Contact','nav7b':'Changelog',
+    'cta-nav':'Download','cta-1':'Free Download','cta-2':'See the Interface',
+    'hero-badge':'v1.2.1 · Windows &amp; Android Beta','hero-t1':'The Hadith Library','hero-t2':'That Works Fully Offline',
+    'hero-lead':'<b>62,169 hadith</b> from the 9 books of Kutub al-Tis\'ah — full Arabic text, 4-language translations, scholar grading and short commentary. Keyword search <b>and</b> AI semantic search run side by side, working fully <b>offline</b>.',
+    'chip1':'AI meaning search','chip2':'Commentary &amp; grading',
+    'st1':'Hadith','st2':'Books','st3':'Languages','st4':'Grade Records',
+    'k1':'Quick Start','h1':'Three steps, ready','p1':'No sign-up, no Python, no configuration. Install, search, read.',
+    's1h':'Download &amp; Install','s1p':'Choose Store, EXE or ZIP. One click — the full hadith dataset (~1 GB) ships inside the download.','s2h':'Search by Meaning','s2p':'Ask a plain question. Keyword search (FTS5) and semantic AI search run together, even offline.','s3h':'Read &amp; Share','s3p':'Arabic + 4 languages, scholar grades, short commentary. Bookmark or share straight to WhatsApp.',
+    'k2':'Interface','h2':'Designed for reading, not just searching','p2':'Aqua Glass theme, an interactive digital shelf, side-by-side Arabic–Melay layout and clean statistics panels.',
+    't1':'Home','t2':'9-Book Shelf','t3':'Hadith List','t4':'Search','t5':'Hadith Detail',
+    'c1':'<b>Split Command Center</b> — search in the middle, quick paths &amp; book shelf on the side','c2':'<b>Interactive Digital Shelf</b> — browse all 9 books like a real bookshelf','c3':'<b>Hadith List</b> — chapter navigation, hadith numbers and bookmarks','c4':'<b>Keyword + AI Meaning</b> — two engines at once, drafted answer above','c5':'<b>Full detail</b> — Arabic · transliteration · 3 languages · grade · commentary',
+    'k3':'Features','h3':'Everything needed to study hadith','p3':'Modern search, authoritative sources and a layout comfortable for daily study and research.',
+    'f1h':'Search &amp; AI Meaning','f1p':'Ask for meaning, not just words. Keyword search (FTS5) and semantic AI search run <b>together</b> — search by intent, not spelling. The AI draft answer sits above the results.','f2h':'Scholar Grades &amp; Commentary','f2p':'63,930 Sahih/Hasan/Da\'if classifications following modern scholars — shown <b>as they stand</b>, without picking between differing opinions.','f3h':'31,322 Chapter Divisions','f3p':'Hierarchical theme navigation, fast jump to any hadith.','f4h':'4 Aligned Languages','f4p':'Two-column layout — translation on the left, Arabic quote (RTL) on the right, aligned line by line.','l1':'100% complete','l2':'100% complete','l3':'51% coverage','l4':'2 styles','f5h':'Bookmarks','f5p':'Save favourites, resume reading, jump straight with <b>Ctrl+G</b> or type <b>B433</b>.','f6h':'Offline &amp; Private','f6p':'All data in a local SQLite file. No account, no ads, no internet after install.','f7h':'Windows 10/11 &amp; Android (Beta)','f7p':'Store (auto-update), EXE installer or portable ZIP for Windows; beta APK for Android (7.0+).',
+    'k4':'Library','h4':'9 books, one shelf','p4':'The whole of Kutub al-Tis\'ah — from Sahih al-Bukhari to Muwatta\' Malik, browsable by chapter.',
+    'bk-tot':'hadith in<br>total','k5':'Honest Position','h5':'What PustakaHadith is not','p5':'For religious material, wrong expectations are more dangerous than missing features.',
+    'o1h':'Not a Fatwa Source','o1p':'It does not issue rulings and does not answer fiqh questions. For religious decisions, consult qualified scholars.','o1n':'Text reference only','o2h':'Not a Hadith Authenticity Checker','o2p':'Limited to the 9 listed books. Hadith circulating on social media may not be in this collection.','o2n':'9 books only','o3h':'Not a Replacement for a Teacher','o3p':'Understanding hadith needs tools — context, chain of narration and usul methodology. The app provides text; scholars guide understanding.','o3n':'Expert guidance',
+    'note':'Scholars may differ on the grade of the same hadith. Every assessment is shown <b>as it stands</b>, without choosing between them. Meaning search is machine-generated — a search tool, not interpretation.',
+    'b1':'Complete Hadith','b2':'Grade Records','b3':'Chapter Divisions','b4':'Short Commentary',
+    'k6':'Changelog','h6':'What\'s new in v1.2.1','h6b':'More precise search, tighter scope','r1':'Search within a <b>book</b> — pick Bukhari and get Bukhari only; only "All" mixes books','r2':'Search within a <b>chapter</b> — the chapter selected on the book page stays as the scope for results and sidebar','r3':'<b>Exact-word matching first</b> — "zina" no longer surfaces "Abu az-Zinad"','r4':'<b>1.2.1 packages</b> — EXE, ZIP, MSIX (manifest 1.2.1.0) and Setup rebuilt','r5':'Past releases','r6':'All releases on GitHub',
+    'k7':'Download','h7':'Install in seconds','p7':'Install on Windows 10/11, or try the Android beta. The macOS (Apple Silicon) version is coming soon. Your data is kept during upgrades.',
+    'd1h':'Microsoft Store','d1p':'v1.2.1 is certified &amp; available on Microsoft Store with automatic updates. 783.9 MB MSIX with the full hadith dataset.','d1a':'Automatic updates','d1b':'Open Microsoft Store','d2h':'Setup EXE · v1.2.1','d2p':'Inno Setup installer with interface in Bahasa Melayu. Choose the install folder, create a desktop shortcut, done.','d2a':'Manual installer','d2b':'Desktop shortcut','d2c':'Download EXE','d3h':'Portable ZIP · v1.2.1','d3p':'Right-click → Extract All, run PustakaHadith.exe. No installation — delete the folder to uninstall.','d3a':'No installation','d3b':'Runs from USB','d3c':'Download ZIP','d4p':'<b>macOS (Apple Silicon)</b> · <b>Coming soon</b> — the DMG will be available shortly, with a Gatekeeper guide.','d4c':'Coming soon · macOS','z7-link':'Download 7-Zip','z7-title':'Why use 7-Zip?','z7-body':'The ±1 GB ZIP can be slow or fail with Windows "Extract All". 7-Zip is free and open source — it extracts faster, handles long paths, and can extract straight into a "PustakaHadith" folder.','z7-step1':'Download and install 7-Zip from its official site.','z7-step2':'Right-click the ZIP → 7-Zip → Extract to a "PustakaHadith" folder.','z7-step3':'Open that folder and run <b>PustakaHadith.exe</b>. Delete the folder to uninstall.','z7-cta':'Open 7-Zip download','z7-close-aria':'Close','dl-note':'Windows: v1.2.1 (0.7–1.1 GB) · Android: Beta 0.1.0-beta.2 (1.5 MB APK) · macOS: coming soon. Everything works offline after download.',
+    'k8':'FAQ','h8':'Quick answers','p8':'Before or after you install.',
+    'q1':'Is it really free?','q1a':'Yes — <b>100% free</b>, no ads, no account, no subscription. All 62,169 hadith, translations and features unlock the moment you install.','q2':'Do I need internet after install?','q2a':'No. All data is stored locally (SQLite). AI search, translations, grades and commentary <b>work fully offline</b>.','q3':'How big, and what are the requirements?','q3a':'Download is <b>± 0.7–1.1 GB</b> (full dataset). Requires <b>Windows 10/11 (64-bit)</b> and <b>4 GB RAM minimum</b>. For <b>Android (beta)</b>: 1.5 MB APK; full data is downloaded inside the app. The macOS (Apple Silicon) version is coming soon.','q4':'Which books are included?','q4a':'<b>Kutub al-Tis\'ah</b> — Sahih Bukhari, Sahih Muslim, Abu Dawud, Tirmidhi, Nasa\'i, Ibn Majah, Musnad Ahmad, Sunan Darimi and Muwatta\' Malik. With <b>31,322 chapters</b>.','q5':'What is the difference between Store, EXE and ZIP?','q5a':'<b>Store</b> — automatic updates. <b>EXE</b> — manual installer. <b>ZIP</b> — portable, no installation (delete the folder to remove). All contain the same data.','q6':'Does it give fatwas or rulings?','q6a':'No. It is a <b>text reference only</b> — hadith text, translations, grades and short commentary as in the sources. For fiqh decisions, consult qualified scholars.',
+    'k9':'Contact','h9':'Questions, suggestions or issues?','p9':'We are happy to help. All code on GitHub — fork, contribute and use it.',
+    'pt1':'Pustaka Hadith · Selangor, Malaysia','pt2':'“Trust in Allah, trust in yourself, and never stop.”','ct1':'Email','ct2':'GitHub','ct3':'Open Source','ct3t':'MIT licensed — use, modify and redistribute with attribution',
+    'f-n':'Name','f-e':'Email','f-s':'Subject','f-m':'Message','f-b':'Send Message',
+    'ft1':'A free desktop app that runs fully without internet. Built on open data with attribution.','ft2':'Product','ft3':'Highlights','ft4':'Sources','ft5':'Documentation','ft6':'Updates','lg1':'MIT software','lg2':'Hadith text in collaboration with hadis.my','lg3':'· English translations &amp; grading from public domain collections · Brief commentary from authoritative sources with attribution · For commercial distribution permission, contact <a href="mailto:info2@pustakahadith.my">info2@pustakahadith.my</a>',
+    "lic-kicker":"License",
+    "lic-title":"Data &amp; Software License",
+    "lic1-k":"Software",
+    "lic1-v":"PustakaHadith source code is <b>MIT</b> licensed — use, modify and distribute freely with attribution.",
+    "lic2-k":"Hadith Texts",
+    "lic2-v":"62,169 Arabic quotations from <b>hadis.my</b> (9 Kutub al-Tis'ah books) for study and reference.",
+    "lic3-k":"Translations &amp; Grading",
+    "lic3-v":"English translations and scholar grading from <b>public domain collections</b>, displayed as-is.",
+    "lic4-k":"Brief Commentaries",
+    "lic4-v":"Taken from authoritative sources with <b>attribution</b> — not a substitute for the original references.",
+    "lic-note":"For commercial distribution permission, contact <b>info2@pustakahadith.my</b>. Screenshots and site icons are owned by PustakaHadith.",
+    "bio-kicker":"Publisher",
+    "bio-title":"Publisher Profile",
+    "bio-name":"M.K.A.W",
+    "bio-role":"PUSTAKA HADITH · Selangor, Malaysia",
+    "bio-quote":"“Believe in Allah, believe in yourself and never give up.”",
+    "bio1-k":"Summary",
+    "bio1-v":"<p>Born in Singapore in 1969, raised and educated in Malaysia. Over <b>37 years</b> of experience and involvement in engineering, technology and project management :</p><p>starting as a production engineer at <b>Canon Opto Malaysia</b> (1989), an R&amp;D development engineer for <b>Reverse Sensor</b> systems at a <b>Proton</b> supplier company, a <b>SCADA and instrumentation</b> specialist for water treatment plants, and head of several companies as Managing Director and Group Director, <b>COO</b> of a software company (2013). Previously involved with the security software company 'Antivirus' <b>1 Machine</b>, which produced Malaysia's first antivirus, <b>PERISAI</b>.</p><p>After going through life's ups and downs, now spending time on a sickbed after being given a test. While searching and reading many hadith texts, the idea arose to publish — <b>for free</b> — <b>PustakaHadith</b>: a digital library of <b>62,169 hadiths</b> from <b>9 books</b> (Kutub al-Tis'ah), full Arabic text, <b>4-language</b> translations, scholar grading, brief commentaries and AI meaning search — <b>all running offline</b>.</p>",
+    "bio2-k":"How PustakaHadith Was Built",
+    "bio2-v":"<p>PustakaHadith grew out of years of personal research. This desktop app itself was first developed in <b>May 2026</b> and reached <b>version 1.0.3 on the Microsoft Store</b> in early <b>October 2026</b> — about five months from first code to public release.</p><p>Built with <b>Python + PyQt5</b> for the Windows desktop interface, with data stored locally in <b>SQLite + FTS5</b> (full text index) and the <b>FAISS + e5-small</b> vector index for meaning search. In short:</p><table class=\"bio-stats\"><tr><td>62,169 hadiths</td><td>9 Kutub al-Tis'ah books, Arabic text + Malay/Indonesian/English translations</td></tr><tr><td>63,930 grading records</td><td>Sahih / Hasan / Da'if per scholars' assessment</td></tr><tr><td>31,322 chapter divisions</td><td>topic navigation</td></tr><tr><td>4,237 commentaries</td><td>from SemakHadis.com (with attribution)</td></tr><tr><td>2 search layers</td><td>keyword (FTS5) <b>and</b> meaning (AI) running together</td></tr><tr><td>0 internet dependency</td><td>after installation, everything runs offline</td></tr></table><p>Quality is never left to chance: every release passes <b>381 automatic checks</b> in <b>semak.py</b> (15 sections) — hadith counts, data map consistency, screen layout tests, visual regression tests, down to language checks so documentation stays in Malaysian Malay.</p>",
+    "bio-note":"This page was compiled from the publisher's LinkedIn profile and the development history of the <b>PustakaHadith/PustakaHadith</b> repo (SESI.md, README.md).",
+    'f-lic':'Data License','f-bio':'Publisher Profile','lic-close-aria':'Close','bio-close-aria':'Close',
+    'toTop':'Back to top',
+    'k-and':'Android · Beta',
+    'and-badge1':'PUBLIC BETA','and-badge2':'Under development &amp; testing',
+    'h-and':'Now on your phone — <span class="grad">beta</span>',
+    'p-and':'The Android version of PustakaHadith is under development and in beta testing. The beta APK is available to download now; Google Play is coming soon.',
+    'and-l1':'Keyword &amp; AI Meaning search, 9 books and 31,322 chapters',
+    'and-l2':'Offline after downloading data (292 MB) and meaning-search assets (161 MB) in Settings',
+    'and-l3':'Free — no account, no ads, no analytics',
+    'and-cta1':'Download Beta APK (1.5 MB)','and-cta2':'Open the web version (PWA)',
+    'and-note':'For Android 7.0+. Install from the APK file — allow "Install unknown apps". Beta version: bugs are possible, feedback is very welcome. <b>Google Play: coming soon.</b>',
+    'and-b-title':'Android — Beta 0.1.0-beta.2','and-b-tag':'BETA',
+    'and-b-p':'Under development &amp; beta testing. 1.5 MB APK for Android 7.0+ — install from the APK file (allow "Install unknown apps"). <b>Google Play coming soon.</b>',
+    'and-b-cta':'Download Beta APK','and-b-cta2':'Open web version (PWA)',
+    'q7':'Is there an Android version?',
+    'q7a':'Yes — but it is still <b>beta (under development &amp; testing)</b>. Download the <b>beta APK (1.5 MB)</b> in the Download section, or use it directly in your phone browser: <b>app.pustakahadith.my</b>. The Google Play version is coming soon.'
+  }
+};
+function setLang(l){
+  document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));
+  document.documentElement.lang=l;
+  if(l==='en'){
+    document.querySelectorAll('[data-i18n]').forEach(el=>{
+      const v=I18N.en[el.dataset.i18n];
+      if(v!==undefined) el.innerHTML=v;
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(el=>{
+      const v=I18N.en[el.dataset.i18nAria];
+      if(v!==undefined) el.setAttribute('aria-label',v);
+    });
+  }else{
+    location.reload();
+  }
+  try{localStorage.setItem('ph-lang',l)}catch(e){}
+}
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+try{if(localStorage.getItem('ph-lang')==='en')setLang('en')}catch(e){}
+
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+/* ---------- popup 7-Zip ---------- */
+(function(){
+  const link=document.getElementById('z7-link');
+  const dlg=document.getElementById('z7-dialog');
+  const close=document.getElementById('z7-close');
+  if(!link||!dlg||!close)return;
+  link.onclick=e=>{e.preventDefault();link.focus();dlg.showModal()};
+  close.onclick=()=>dlg.close();
+  dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+})();
+
+/* ---------- borang hubungi → mailto ---------- */
+window.buildMailto=function(form){
+  const val=n=>(form.elements[n]?.value||'').trim();
+  const name=val('name'),email=val('email'),subject=val('subject'),message=val('message');
+  const body='Nama: '+name+'\nEmel: '+email+'\n\n'+message;
+  return 'mailto:info2@pustakahadith.my?subject='+encodeURIComponent(subject||'PustakaHadith')+'&body='+encodeURIComponent(body);
+};
+
+/* ---------- modal Lesen Data & Biodata Penerbit ---------- */
+(function(){
+  const FOCUSABLE='a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
+  const lic=document.getElementById('licModal'),bio=document.getElementById('bioModal');
+  let lastFocus=null;
+  const items=m=>[...m.querySelectorAll(FOCUSABLE)].filter(el=>el.getClientRects().length>0||el===document.activeElement);
+  const open=m=>{
+    lastFocus=document.activeElement;
+    m.classList.add('open');m.setAttribute('aria-hidden','false');
+    void m.offsetHeight; /* pastikan visibility:visible dikira sebelum fokus */
+    (items(m)[0]||m).focus();
+  };
+  const close=m=>{
+    m.classList.remove('open');m.setAttribute('aria-hidden','true');
+    if(lastFocus&&typeof lastFocus.focus==='function')lastFocus.focus();
+    lastFocus=null;
+  };
+  const wire=(id,modal)=>{
+    const link=document.getElementById(id);
+    if(!link||!modal)return;
+    link.addEventListener('click',e=>{e.preventDefault();open(modal)});
+    modal.querySelector('.lic-x').addEventListener('click',()=>close(modal));
+    modal.addEventListener('click',e=>{if(e.target===modal)close(modal)});
+  };
+  wire('licLink',lic); wire('bioLink',bio);
+  document.addEventListener('keydown',e=>{
+    const active=[lic,bio].find(m=>m&&m.classList.contains('open'));
+    if(!active)return;
+    if(e.key==='Escape'){e.preventDefault();close(active);return;}
+    if(e.key!=='Tab')return;
+    const f=items(active);
+    if(!f.length)return;
+    const first=f[0],last=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+  });
+})();
+
+/* ---------- animasi interaktif ---------- */
+(()=>{
+  const motionOK=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hoverOK=matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if(!motionOK||!hoverOK)return;
+  const hero=document.querySelector('.hero'),win=document.querySelector('.hero .win'),
+        glow=document.querySelector('.bg-glow');
+  let raf=0,px=0,py=0;
+  hero.addEventListener('pointermove',e=>{
+    const r=hero.getBoundingClientRect();
+    px=((e.clientX-r.left)/r.width-.5)*16;   /* had ±8px */
+    py=((e.clientY-r.top)/r.height-.5)*12;   /* had ±6px */
+    if(!raf)raf=requestAnimationFrame(()=>{
+      raf=0;
+      win.style.translate=px.toFixed(1)+'px '+py.toFixed(1)+'px';
+      glow.style.translate=(-px*.4).toFixed(1)+'px '+(-py*.4).toFixed(1)+'px';
+    });
+  },{passive:true});
+  hero.addEventListener('pointerleave',()=>{
+    if(raf){cancelAnimationFrame(raf);raf=0}
+    win.style.translate='';glow.style.translate='';
+  });
+  /* Task 3: tilt */
+  document.querySelectorAll('.rak .book,.bento .feat').forEach(card=>{
+    const lift=card.classList.contains('book')?-6:-4;
+    let tr=0,ex=0,ey=0;
+    card.addEventListener('pointermove',e=>{
+      if(!card.classList.contains('in'))return;
+      ex=e.clientX;ey=e.clientY;
+      if(!tr)tr=requestAnimationFrame(()=>{
+        tr=0;
+        const r=card.getBoundingClientRect();
+        const rx=((ey-r.top)/r.height-.5)*-16;  /* had ±8° */
+        const ry=((ex-r.left)/r.width-.5)*16;   /* had ±8° */
+        card.style.transitionDuration='.12s';
+        card.style.transitionDelay='0ms';
+        card.style.transform=`perspective(900px) translateY(${lift}px) rotateX(${rx.toFixed(1)}deg) rotateY(${ry.toFixed(1)}deg)`;
+      });
+    },{passive:true});
+    card.addEventListener('pointerleave',()=>{
+      if(tr){cancelAnimationFrame(tr);tr=0}
+      card.style.transform='';
+      card.style.transitionDuration='';card.style.transitionDelay='';
+    });
+  });
+  /* Task 4: magnet */
+  document.querySelectorAll('.btn-p').forEach(btn=>{
+    let br=0,ex=0,ey=0;
+    btn.addEventListener('pointermove',e=>{
+      ex=e.clientX;ey=e.clientY;
+      if(!br)br=requestAnimationFrame(()=>{
+        br=0;
+        const r=btn.getBoundingClientRect();
+        const x=Math.max(-5,Math.min(5,(ex-(r.left+r.width/2))*.25));
+        const y=Math.max(-5,Math.min(5,(ey-(r.top+r.height/2))*.25));
+        btn.style.translate=x.toFixed(1)+'px '+y.toFixed(1)+'px';
+      });
+    },{passive:true});
+    btn.addEventListener('pointerleave',()=>{
+      if(br){cancelAnimationFrame(br);br=0}
+      btn.style.translate='';
+    });
+  });
+})();
+/* ---------- 22. AUTO-SLIDE GAMBAR ---------- */
+(function(){
+  const motionOK=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hoverOK=matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if(!motionOK||!hoverOK)return; // aksesibiliti: tab manual kekal berfungsi
+  const stage=document.querySelector('.stage');
+  const tabs=[...document.querySelectorAll('.tabs button')];
+  if(!stage||tabs.length<2)return;
+  let timer=0;
+  // Guna semula logik tab sedia ada: kelas .on pada butang + pane
+  const next=()=>{
+    const active=tabs.findIndex(b=>b.classList.contains('on'));
+    tabs[(active+1)%tabs.length].click();
+  };
+  const play=()=>{if(!timer)timer=setInterval(next,4000)};
+  const pause=()=>{if(timer){clearInterval(timer);timer=0}};
+  stage.addEventListener('pointerenter',pause);
+  stage.addEventListener('pointerleave',play);
+  if(!stage.matches(':hover'))play(); // elak auto-slide jika cursor sudah berada di dalam
+})();
+</script>
+</body>
+</html>
