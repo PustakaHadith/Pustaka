@@ -531,3 +531,13 @@ terjemahan dibuat.
   - Imej baharu `landing-page/img/android-utama.webp` (780x1688, 58.9 KB) & `android-butiran.webp` (106.6 KB) - tangkapan PWA mod DB penuh + M4 (tanpa pil `DATA CONTOH`), `loading=lazy`.
 - **Verifikasi:** `node --check` 3/3 skrip inline lulus; 0 FFFD; Playwright setempat 1400x900 & 390x844: 0 ralat konsol, 0 permintaan gagal, overflow sama seperti baseline; tukar EN memaparkan semua teks Android EN; live `5b245de` disahkan: `#android`/banner/FAQ/imej 200 (`image/webp`), CSP kekal, imej `780x1688` dimuat; 1 ralat konsol sedia ada (beacon Cloudflare vs CSP - belum berubah).
 - **Pending:** tiada untuk kemas kini ini. (Nota sedia ada: token API/beacon CSP belum selesai; Play Store Android menunggu penerbit.)
+### Sesi 46 - 20 Disember 2026 (draf post FB Android + penutup sesi)
+
+- **Draf Facebook disimpan:** `landing-src/FACEBOOK_POST.md` ditulis semula untuk Android beta - Idea A (utama, siap tampal), B (fokus PWA), C (jemput penguji beta), D (pilihan - cari penaja Play Store); draf lama desktop Windows diarkib di bahagian bawah fail. Gambar cadangan PNG: `landing-src/img/android-utama.png` & `android-butiran.png` (salinan tangkapan skrin penuh DB).
+- Tiada perubahan pada `landing-page/index.html` sesi ini; live kekal `8ac4479` (`5b245de` untuk landing).
+- **Pending (sambung esok):**
+  1. Tampal post Facebook Android beta (owner) - guna `landing-src/FACEBOOK_POST.md`.
+  2. Semak landing live di telefon sebenar (`https://pustakahadith.my`) - seksyen Android beta, butang APK berfungsi.
+  3. Nota sedia ada: putar token API lama; keputusan benarkan beacon `static.cloudflareinsights.com` dalam CSP atau matikan Web Analytics.
+  4. Play Store Android: menunggu penerbit/penderma (rujuk `pustaka_android/docs/PLAY_STORE.md`).
+  5. Bila UI PWA berubah, ambil semula tangkapan skrin `landing-page/img/android-utama.webp` & `android-butiran.webp`.
