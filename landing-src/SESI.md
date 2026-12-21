@@ -539,8 +539,9 @@ terjemahan dibuat.
 - **Keputusan owner (21 Dis 2026):** post FB Android beta **SELESAI**; ujian peranti SW v16 **LULUS**; ujian APK beta + UX Kitab/bab **LULUS BERSYARAT** (syarat belum dinyatakan); Play Store **T.B.A**; token keselamatan **tak jumpa di Cloudflare** (panduan: My Profile -> API Tokens `https://dash.cloudflare.com/profile/api-tokens` atau Account API Tokens; owner lapor hanya tinggal `Cloudflare Agent Token - 2026-12-15`); tangkapan skrin **belum**.
 - **Beacon CSP - pilihan owner: BENARKAN (21 Dis 2026):** `landing-page/_headers` dikemas kini - `script-src` + `https://static.cloudflareinsights.com`, `connect-src` + `https://cloudflareinsights.com` (commit `63bba6e`, live ~10 saat). Disahkan live: header CSP baharu aktif; Playwright live: `beacon.min.js` 200, **0 ralat konsol** (ralat CSP lama hilang).
 - **Token Cloudflare (21 Dis):** owner semak senarai API Tokens - `android dev` tidak lagi disenaraikan; hanya tinggal `Cloudflare Agent Token - 2026-12-15` (berkaitan login OAuth wrangler 15 Dis; nilai penuh tiada dalam repo). Keputusan revoke/kekalkan oleh owner.
+- **Kemas kini (21 Dis 2026, petang):** owner ada beberapa **komen pengguna** untuk ujian APK/UX (item "lulus bersyarat") — akan compile & tunjuk kemudian. Token `Cloudflare Agent Token - 2026-12-15` = kredensial CLI wrangler (bukan digunakan oleh live deploy GitHub → Cloudflare Pages); tiada proses aktif, selamat di-revoke. T.B.A = "to be advised".
 - **Pending:**
-  1. Syarat "lulus bersyarat" ujian APK beta/UX Kitab-bab (owner) - nyatakan syarat untuk tindakan susulan.
-  2. Token Cloudflare (owner): putuskan sama ada mahu revoke `Cloudflare Agent Token - 2026-12-15` (wrangler akan minta `npx wrangler login` semula bila perlu); `android dev` tiada dalam senarai API Tokens.
-  3. Play Store Android: T.B.A - menunggu penerbit/penderma (rujuk `pustaka_android/docs/PLAY_STORE.md`).
+  1. Komen pengguna untuk APK/UX beta (owner) — tunggu senarai komen yang dikumpul owner; tindakan susulan selepas diterima.
+  2. Token Cloudflare (owner): revoke `Cloudflare Agent Token - 2026-12-15` jika tidak mahu guna CLI wrangler lagi (login semula bila perlu); `android dev` tiada dalam senarai API Tokens.
+  3. Play Store Android: T.B.A ("to be advised") - menunggu nasihat/keputusan/penerbit (rujuk `pustaka_android/docs/PLAY_STORE.md`).
   4. Bila UI PWA berubah, ambil semula tangkapan skrin `landing-page/img/android-utama.webp` & `android-butiran.webp`.
