@@ -87,6 +87,9 @@ deployment di dashboard dan minta arahan.
 - `_headers` menetapkan CSP, HSTS 1 tahun, `X-Frame-Options: DENY`,
   `nosniff`, `Referrer-Policy` dan `Permissions-Policy`; URL `*.pages.dev`
   di-`noindex`.
+- CSP turut membenarkan beacon Cloudflare Web Analytics:
+  `script-src https://static.cloudflareinsights.com` dan
+  `connect-src https://cloudflareinsights.com` (21 Dis 2026, commit `63bba6e`).
 - `_redirects` menang atas aset/cache: semua laluan fail dalaman lama
   dihantar 302 ke `/tiada-halaman` (404). Ini perlu kerana cache dalaman
   Pages boleh menyajikan aset yang telah dipadam sehingga seminggu selepas
