@@ -535,9 +535,9 @@ terjemahan dibuat.
 
 - **Draf Facebook disimpan:** `landing-src/FACEBOOK_POST.md` ditulis semula untuk Android beta - Idea A (utama, siap tampal), B (fokus PWA), C (jemput penguji beta), D (pilihan - cari penaja Play Store); draf lama desktop Windows diarkib di bahagian bawah fail. Gambar cadangan PNG: `landing-src/img/android-utama.png` & `android-butiran.png` (salinan tangkapan skrin penuh DB).
 - Tiada perubahan pada `landing-page/index.html` sesi ini; live kekal `8ac4479` (`5b245de` untuk landing).
-- **Pending (sambung esok):**
-  1. Tampal post Facebook Android beta (owner) - guna `landing-src/FACEBOOK_POST.md`.
-  2. Semak landing live di telefon sebenar (`https://pustakahadith.my`) - seksyen Android beta, butang APK berfungsi.
-  3. Nota sedia ada: putar token API lama; keputusan benarkan beacon `static.cloudflareinsights.com` dalam CSP atau matikan Web Analytics.
-  4. Play Store Android: menunggu penerbit/penderma (rujuk `pustaka_android/docs/PLAY_STORE.md`).
-  5. Bila UI PWA berubah, ambil semula tangkapan skrin `landing-page/img/android-utama.webp` & `android-butiran.webp`.
+- **Kemas kini (21 Dis 2026):** owner tanya "belum update cloudflare?" - disemak live: Cloudflare Pages sudah auto-deploy `5b245de` (`https://pustakahadith.my/` 200, `Cache-Control: public, max-age=0, must-revalidate`, `cf-cache-status: DYNAMIC`, `id="android"` + lencana `Windows & Android Beta` ada, imej `android-*.webp` 200 `image/webp`, APK R2 200). Tiada purge/tindakan Cloudflare tambahan diperlukan; jika telefon nampak lama -> cache pelayar (`?v=2`/inkognito). Item semak live **DITUTUP**; owner jawab "ok" untuk item post FB.
+- **Pending:**
+  1. Tampal post Facebook Android beta (owner) - guna `landing-src/FACEBOOK_POST.md` (owner jawab "ok" 21 Dis).
+  2. Nota sedia ada: putar token API lama; keputusan benarkan beacon `static.cloudflareinsights.com` dalam CSP atau matikan Web Analytics.
+  3. Play Store Android: menunggu penerbit/penderma (rujuk `pustaka_android/docs/PLAY_STORE.md`).
+  4. Bila UI PWA berubah, ambil semula tangkapan skrin `landing-page/img/android-utama.webp` & `android-butiran.webp`.
