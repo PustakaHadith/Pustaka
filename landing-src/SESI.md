@@ -540,8 +540,8 @@ terjemahan dibuat.
 - **Beacon CSP - pilihan owner: BENARKAN (21 Dis 2026):** `landing-page/_headers` dikemas kini - `script-src` + `https://static.cloudflareinsights.com`, `connect-src` + `https://cloudflareinsights.com` (commit `63bba6e`, live ~10 saat). Disahkan live: header CSP baharu aktif; Playwright live: `beacon.min.js` 200, **0 ralat konsol** (ralat CSP lama hilang).
 - **Token Cloudflare (21 Dis):** owner semak senarai API Tokens - `android dev` tidak lagi disenaraikan; hanya tinggal `Cloudflare Agent Token - 2026-12-15` (berkaitan login OAuth wrangler 15 Dis; nilai penuh tiada dalam repo). Keputusan revoke/kekalkan oleh owner.
 - **Kemas kini (21 Dis 2026, petang):** owner ada beberapa **komen pengguna** untuk ujian APK/UX (item "lulus bersyarat") — akan compile & tunjuk kemudian. Token `Cloudflare Agent Token - 2026-12-15` = kredensial CLI wrangler (bukan digunakan oleh live deploy GitHub → Cloudflare Pages); tiada proses aktif, selamat di-revoke. T.B.A = "to be advised".
+- **Kemas kini (22 Dis 2026):** token `Cloudflare Agent Token - 2026-12-15` **di-revoke owner**; kredensial wrangler setempat dibersihkan (`wrangler logout` -> "Successfully logged out"; `wrangler whoami` -> "You are not authenticated"). Live tidak terjejas: landing 200, PWA 200, APK R2 200, `m4/m4.json` 200.
 - **Pending:**
-  1. Komen pengguna untuk APK/UX beta (owner) — tunggu senarai komen yang dikumpul owner; tindakan susulan selepas diterima.
-  2. Token Cloudflare (owner): revoke `Cloudflare Agent Token - 2026-12-15` jika tidak mahu guna CLI wrangler lagi (login semula bila perlu); `android dev` tiada dalam senarai API Tokens.
-  3. Play Store Android: T.B.A ("to be advised") - menunggu nasihat/keputusan/penerbit (rujuk `pustaka_android/docs/PLAY_STORE.md`).
-  4. Bila UI PWA berubah, ambil semula tangkapan skrin `landing-page/img/android-utama.webp` & `android-butiran.webp`.
+  1. Komen pengguna untuk APK/UX beta (owner) - tunggu senarai komen yang dikumpul owner; tindakan susulan selepas diterima.
+  2. Play Store Android: T.B.A ("to be advised") - menunggu nasihat/keputusan/penerbit (rujuk `pustaka_android/docs/PLAY_STORE.md`).
+  3. Bila UI PWA berubah, ambil semula tangkapan skrin `landing-page/img/android-utama.webp` & `android-butiran.webp`.
