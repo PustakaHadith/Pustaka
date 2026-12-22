@@ -546,3 +546,4 @@ terjemahan dibuat.
   1. Komen pengguna untuk APK/UX beta (owner) - tunggu senarai komen yang dikumpul owner; tindakan susulan selepas diterima.
   2. Play Store Android: T.B.A ("to be advised") - menunggu nasihat/keputusan/penerbit (rujuk `pustaka_android/docs/PLAY_STORE.md`).
   3. Tangkapan skrin landing (dipantau): disemak semula 22 Dis 2026 - masih sepadan dengan SW v16; ambil semula hanya bila UI PWA berubah.
+- **Jadual jeda:** owner arah **"sambung esok, update sesi"** (22 Dis 2026). Sesi seterusnya: baca Pending di atas, tunggu arahan owner.
