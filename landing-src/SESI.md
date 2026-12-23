@@ -542,8 +542,12 @@ terjemahan dibuat.
 - **Kemas kini (21 Dis 2026, petang):** owner ada beberapa **komen pengguna** untuk ujian APK/UX (item "lulus bersyarat") — akan compile & tunjuk kemudian. Token `Cloudflare Agent Token - 2026-12-15` = kredensial CLI wrangler (bukan digunakan oleh live deploy GitHub → Cloudflare Pages); tiada proses aktif, selamat di-revoke. T.B.A = "to be advised".
 - **Kemas kini (22 Dis 2026):** token `Cloudflare Agent Token - 2026-12-15` **di-revoke owner**; kredensial wrangler setempat dibersihkan (`wrangler logout` -> "Successfully logged out"; `wrangler whoami` -> "You are not authenticated"). Live tidak terjejas: landing 200, PWA 200, APK R2 200, `m4/m4.json` 200.
 - **Tangkapan skrin diambil semula (22 Dis 2026, atas permintaan owner):** Playwright terhadap PWA live SW v16 dengan DB penuh (62,169 hadis) + aset M4, viewport 390×844 DPR 2 - Utama & Butiran Bukhari #1 tanpa pil `DATA CONTOH`, WebP q82 (780×1688). Hasil **identik bait-demi-bait** dengan `landing-page/img/android-utama.webp` (58,898 bait) & `android-butiran.webp` (106,618 bait) sedia ada; PNG `landing-src/img/` juga sama. Tiada perubahan fail imej / tiada commit imej diperlukan; UI PWA tidak berubah sejak SW v16 (`54f5a4f`).
+- **Kemas kini (23 Dis 2026):**
+  - Play Store: owner jawab **KIV** (tiada tindakan).
+  - **Wordmark asal PustakaHadith (tanpa "v1.0.0"):** owner bekalkan wordmark asal dan pilih guna di **PWA + landing**. `landing-page/index.html`: `.brand b` → `color:#5CBF85` (800), `.brand b i` → `font-weight:300; color:#7FD39A` (commit `beca6fa`, live ~16s). PWA `app.css` sama + SW **v17** (`30b041a`), live ~40s. Disahkan live Playwright: landing `rgb(92, 191, 133)/800` + `rgb(127, 211, 154)/300`; PWA header sama, tiada `v1.0.0`, 0 ralat konsol.
+  - **Tangkapan skrin landing dikemas kini** (UI berubah): `android-utama.webp` 59,676 bait & `android-butiran.webp` 106,788 bait (780×1688, WebP q82) + PNG `landing-src/img/`; diambil dari PWA live SW v17, DB penuh + M4, tanpa pil `DATA CONTOH`.
 - **Pending:**
   1. Komen pengguna untuk APK/UX beta (owner) - tunggu senarai komen yang dikumpul owner; tindakan susulan selepas diterima.
   2. Play Store Android: T.B.A ("to be advised") - menunggu nasihat/keputusan/penerbit (rujuk `pustaka_android/docs/PLAY_STORE.md`). **Owner: KIV (23 Dis 2026)** - tiada tindakan buat masa ini.
-  3. Tangkapan skrin landing (dipantau): disemak semula 22 Dis 2026 - masih sepadan dengan SW v16; ambil semula hanya bila UI PWA berubah.
+  3. Tangkapan skrin landing (dipantau): dikemas kini 23 Dis 2026 (SW v17, wordmark teal asal); ambil semula hanya bila UI PWA berubah lagi.
 - **Jadual jeda:** owner arah **"sambung esok, update sesi"** (22 Dis 2026). Sesi seterusnya: baca Pending di atas, tunggu arahan owner.
