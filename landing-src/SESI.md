@@ -544,6 +544,6 @@ terjemahan dibuat.
 - **Tangkapan skrin diambil semula (22 Dis 2026, atas permintaan owner):** Playwright terhadap PWA live SW v16 dengan DB penuh (62,169 hadis) + aset M4, viewport 390×844 DPR 2 - Utama & Butiran Bukhari #1 tanpa pil `DATA CONTOH`, WebP q82 (780×1688). Hasil **identik bait-demi-bait** dengan `landing-page/img/android-utama.webp` (58,898 bait) & `android-butiran.webp` (106,618 bait) sedia ada; PNG `landing-src/img/` juga sama. Tiada perubahan fail imej / tiada commit imej diperlukan; UI PWA tidak berubah sejak SW v16 (`54f5a4f`).
 - **Pending:**
   1. Komen pengguna untuk APK/UX beta (owner) - tunggu senarai komen yang dikumpul owner; tindakan susulan selepas diterima.
-  2. Play Store Android: T.B.A ("to be advised") - menunggu nasihat/keputusan/penerbit (rujuk `pustaka_android/docs/PLAY_STORE.md`).
+  2. Play Store Android: T.B.A ("to be advised") - menunggu nasihat/keputusan/penerbit (rujuk `pustaka_android/docs/PLAY_STORE.md`). **Owner: KIV (23 Dis 2026)** - tiada tindakan buat masa ini.
   3. Tangkapan skrin landing (dipantau): disemak semula 22 Dis 2026 - masih sepadan dengan SW v16; ambil semula hanya bila UI PWA berubah.
 - **Jadual jeda:** owner arah **"sambung esok, update sesi"** (22 Dis 2026). Sesi seterusnya: baca Pending di atas, tunggu arahan owner.
